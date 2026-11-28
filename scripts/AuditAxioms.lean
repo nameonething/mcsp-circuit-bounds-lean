@@ -7,7 +7,7 @@ Run with:
 ```bash
 lake env lean scripts/AuditAxioms.lean
 ```
-Every headline theorem across all 19 modules must depend exclusively on a subset
+Every headline theorem across all 24 modules must depend exclusively on a subset
 of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sound]`
 (with pure constructive theorems reporting no axioms at all).
 -/
@@ -28,14 +28,26 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.R_t_requires_six_remaining
 #print axioms McspLean.witness7_R0
 #print axioms McspLean.witness7_sizeGe_12
+#print axioms McspLean.FiniteWitness.witness_weight
+#print axioms McspLean.FiniteWitness.witness_parity_deficit
+#print axioms McspLean.FiniteWitness.witness_odd_deficit
+#print axioms McspLean.FiniteWitness.seven_remaining_of_no_six
 
--- 3. Finite Fields GF(2^n), GF(2^18), & Inverse-Trace 2.5n Lower Bound
+-- 3. Finite Fields GF(2^n), GF(2^18), Inverse-Trace 2.5n Bound, & Single-Spectrum Certificate
 #print axioms McspLean.flat_sum_eq_annihilator_sum
 #print axioms McspLean.gf2_18_frobTrace
 #print axioms McspLean.invTrace_18_balanced
 #print axioms McspLean.invTrace_18_fails_R9
 #print axioms McspLean.theorem_v17_invTrace_lower_bound
 #print axioms McspLean.invTrace_18_sizeGe_38
+#print axioms McspLean.Reciprocal.T_add
+#print axioms McspLean.Reciprocal.T_kernel
+#print axioms McspLean.Reciprocal.two_all_points
+#print axioms McspLean.Reciprocal.four_off_poles
+#print axioms McspLean.Reciprocal.single_spectrum_implies_Rt
+#print axioms McspLean.Reciprocal.single_spectrum_implies_sizeGe
+#print axioms McspLean.Reciprocal.invTrace_18_sizeGe_38_of_walsh
+#print axioms McspLean.Reciprocal.theorem_v26_invTrace_kloosterman_bound
 
 -- 4. Exact Counting, Shannon Exponential Lower Bound, & Verified MCSP Decider
 #print axioms McspLean.shannon_hard_function_exists
@@ -58,7 +70,7 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.theorem_v18_griesmer_blocking
 #print axioms McspLean.no_R3_le_ten
 
--- 7. Weighted Quadratic-Variety 3.05n (61/20 n) Lower Bound, Existence, & Hamming-Ball Robustness
+-- 7. Weighted Quadratic-Variety 3.05n Lower Bound, Existence, Robustness, & Symmetric Kraft Ceiling
 #print axioms McspLean.minimalSC_goodBranch
 #print axioms McspLean.weighted_quad_elim_bound
 #print axioms McspLean.theorem_quad_disperser_305n
@@ -68,6 +80,8 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.exists_305n_hard_via_quad_disperser
 #print axioms McspLean.quad_extractor_hamming_ball_305n_log
 #print axioms McspLean.quad_extractor_hamming_ball_305n
+#print axioms McspLean.Kraft.symmetric_ceiling
+#print axioms McspLean.Kraft.fixed_drops_cannot_reach_103
 
 -- 8. Structural & Complexity Barriers on Explicit Total B_2-MCSP (Levin's Question)
 #print axioms McspLean.circuit_lipschitz_gap
@@ -84,3 +98,12 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.theorem_v22_4_uniform_rank
 #print axioms McspLean.theorem_v22_5_separated_linear_log
 #print axioms McspLean.theorem_v22_5_formula_dependent_bound
+
+-- 9. Partial Multi-Output B_2-MCSP & Certified Ascon S-Box Multiplicative Complexity
+#print axioms McspLean.Partial.weaken
+#print axioms McspLean.Partial.feasible_iff_completion
+#print axioms McspLean.Partial.one_output_iff
+#print axioms McspLean.Partial.component_bound
+#print axioms McspLean.Ascon.lower_bound
+#print axioms McspLean.Ascon.five_gates
+#print axioms McspLean.Ascon.upper_correct
