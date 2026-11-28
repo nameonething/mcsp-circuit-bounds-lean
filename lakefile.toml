@@ -1,0 +1,6 @@
+name = "mcsp_lean"
+version = "0.1.0"
+defaultTargets = ["McspLean"]
+
+[[lean_lib]]
+name = "McspLean"

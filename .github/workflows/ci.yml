@@ -1,0 +1,30 @@
+name: Lean 4 Build & Axiom Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4 toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+
+      - name: Build McspLean (zero errors, zero warnings)
+        run: |
+          lake build 2>&1 | tee build.log
+          if grep -E "warning:" build.log; then
+            echo "Compiler warnings found in McspLean build."
+            exit 1
+          fi
+
+      - name: Run static trust-base & kernel axiom audit
+        run: python3 scripts/check_trust_base.py --check-axioms
