@@ -1,4 +1,4 @@
-# McspLean
+# Minimum Circuit Size Problem (MCSP): Lean 4 Formalization of Boolean Circuit Complexity
 
 [![Lean 4 Build & Axiom Audit](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](./lean-toolchain)
