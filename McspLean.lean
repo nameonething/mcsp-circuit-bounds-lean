@@ -9,6 +9,9 @@ import McspLean.GF2Field
 import McspLean.GF2_18
 import McspLean.InvTraceBound
 import McspLean.ReciprocalShifts
+import McspLean.PackedWalsh
+import McspLean.InverseTraceCertificate
+import McspLean.InverseTraceFlat
 import McspLean.CircuitCounting
 import McspLean.LocalReductionBarrier
 import McspLean.KarpDichotomy

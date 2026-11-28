@@ -7,7 +7,7 @@ Run with:
 ```bash
 lake env lean scripts/AuditAxioms.lean
 ```
-Every headline theorem across all 24 modules must depend exclusively on a subset
+Every headline theorem across all 27 modules must depend exclusively on a subset
 of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sound]`
 (with pure constructive theorems reporting no axioms at all).
 -/
@@ -48,6 +48,12 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.Reciprocal.single_spectrum_implies_sizeGe
 #print axioms McspLean.Reciprocal.invTrace_18_sizeGe_38_of_walsh
 #print axioms McspLean.Reciprocal.theorem_v26_invTrace_kloosterman_bound
+#print axioms McspLean.PackedWalsh.ordinary_walsh
+#print axioms McspLean.InverseTraceCertificate.walsh_interval
+#print axioms McspLean.InverseTraceCertificate.walsh_extrema
+#print axioms McspLean.InverseTraceCertificate.invTrace_18_sizeGe_38
+#print axioms McspLean.InverseTraceFlat.no_parity_square
+#print axioms McspLean.InverseTraceFlat.invTrace_18_fails_R7
 
 -- 4. Exact Counting, Shannon Exponential Lower Bound, & Verified MCSP Decider
 #print axioms McspLean.shannon_hard_function_exists
