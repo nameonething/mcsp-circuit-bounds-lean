@@ -50,7 +50,7 @@ theorem T_product {n : Nat} (F : GF2Field n) {u : Vec n} (hu : u ≠ zeroVec n) 
 theorem T_zero {n : Nat} (F : GF2Field n) (u : Vec n) : T F u (zeroVec n) = zeroVec n := by
   simp [T, F.mul_zero, xorVec_self]
 
-private theorem inv_unique {n : Nat} (F : GF2Field n) {p b : Vec n} (h : F.mul p b = F.one) :
+theorem inv_unique {n : Nat} (F : GF2Field n) {p b : Vec n} (h : F.mul p b = F.one) :
     b = F.inv p := by
   have hp : p ≠ zeroVec n := by intro hp; rw [hp, F.zero_mul] at h; exact F.one_ne_zero h.symm
   calc
