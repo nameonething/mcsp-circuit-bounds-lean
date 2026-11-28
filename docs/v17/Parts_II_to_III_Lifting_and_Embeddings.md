@@ -1,5 +1,8 @@
 # Version 17 Monograph — Parts II–III (§4–§5): Compressed Fourier-Dictionary Lifting & Triply Promised Embeddings
 
+> [!IMPORTANT]
+> **Archived notes — read together with [Scope & Errata](../README.md#scope--errata).** Nothing in this part is machine-checked: it contains no Lean-verified theorem, and all of its claims are unverified prose.
+
 [← Part Ib (§3.7–§3.9)](./Part_Ib_Shannon_SharpR0_and_Counting.md) · [Master Overview](../MCSP_Compressed_Fourier_Dictionary_Lifting_Roadmap_v17_Master.md) · [Next: Parts IV–V & Appendix A →](./Parts_IV_to_V_Levin_Barriers_and_Appendix.md)
 
 ---

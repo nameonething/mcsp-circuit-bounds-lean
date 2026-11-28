@@ -35,6 +35,11 @@ Theorem I-v12B's pure-algebraic Griesmer blocking ceiling for `R_t`:
    - Complete inductive binary Griesmer bound `griesmerSum k d ≤ P.length`.
    - Unconditional pure-algebraic theorem: **`R_t t f → 2 ≤ t → t + 2 ≤ n → 8 ≤ n - t`**,
      ruling out `R_3(f)` for all `n ≤ 10` with zero computer search.
+
+**Scope:** items 2 and 3 are SOUNDNESS theorems for certificates. This library exhibits no
+function carrying a `FullRMRank` pair or a `GroupedRMRankCert`, so non-vacuity of those
+hypotheses is not formalized here; the circuit bounds they imply are conditional on a
+certificate being supplied.
 -/
 
 namespace McspLean
@@ -964,7 +969,8 @@ theorem fullRMRank_implies_affineDisperser {n d : Nat} (hd : d ≤ n)
   rw [hy1, hy2, hx1_t, hx2_f]; decide
 
 /-- Composing `fullRMRank_implies_affineDisperser` with `theorem_affine_disperser_3n_sizeGe`:
-    full `RM(n, D)` rank on both `f` and `!f` certifies `C_{B_2}(f) ≥ 4D + 1 - n`. -/
+    full `RM(n, D)` rank on both `f` and `!f` certifies `C_{B_2}(f) ≥ 4D + 1 - n`.
+    (Soundness only: no function with such a rank pair is exhibited in this library.) -/
 theorem fullRMRank_implies_sizeGe {n D : Nat} (hD : D ≤ n)
     {f : (Fin n → Bool) → Bool}
     (hR1 : FullRMRank n D f) (hR0 : FullRMRank n D (fun x => !(f x))) :
@@ -1010,7 +1016,8 @@ def fiberPar {n k m : Nat} (f : (Fin n → Bool) → Bool)
 /-- **v21 Theorem I-v15 $k$-Space Grouped Reed–Muller Rank Certificate:**
     On every linear split `B : 𝔽₂^{2 + k + m} → 𝔽₂ⁿ` (`B(0) = 0`, `m = n - 2 - k`),
     both fiber-OR marked sets `fiberOdd f B` and `fiberPar f B` have full $\mathrm{RM}(m, t)$
-    column rank. -/
+    column rank. (No function satisfying this certificate is exhibited in this library; the
+    theorems below prove that the certificate is sound, not that it is attainable.) -/
 def GroupedRMRankCert {n : Nat} (k t : Nat) (f : (Fin n → Bool) → Bool) : Prop :=
   ∀ (B : AffineEmb (2 + k + (n - 2 - k)) n),
     B.eval (zeroVec (2 + k + (n - 2 - k))) = zeroVec n →

@@ -36,9 +36,17 @@ Semi-Circuits and an exact integer potential `Φ = 20 * s + 41 * v - 10 * M_le1`
      **`61 * n ≤ 20 * g + 102 * t`** (`C_{B_2}(f) ≥ 3.05n - 5.1t`).
 5. **Probabilistic Existence & Hamming-Ball Robustness:**
    - Exact finite counting of all `≤ K`-tuples of `QuadPoly n` proves `quad_disperser_exists`
-     with `s = O(n^3)`, yielding unconditional **`3.05n - O(log n)`** hardness.
+     with `s = O(n^3)`, yielding unconditional **`3.05n - O(log n)`** hardness. This is an
+     existence statement by counting (no explicit disperser is constructed), and as a bare
+     existence statement it is weaker than Shannon's bound (`shannon_exponential_lb`); its
+     purpose is to show that the hypothesis of the `3.05n` theorem is satisfiable.
    - Hamming-ball robustness (`quad_extractor_hamming_ball_305n`): every `f` with
      `hammingDist f h < b` around a balanced `QuadExtractor K s b h` inherits the `3.05n` bound.
+   - Extractors exist at every radius (`quadExtractor_succ`, `quad_extractor_exists`,
+     `exists_305n_hard_hamming_ball`): a `(K + j, s)`-disperser is a balanced
+     `(K, extractorThreshold n s j, j + 1)`-extractor with
+     `extractorThreshold n s j ≤ (n + 2)^j * s`, so some `h` has every function within Hamming
+     distance `≤ j` requiring `3.05n - O(log n)` gates (for constant `j`).
 -/
 
 namespace McspLean
@@ -15952,5 +15960,209 @@ theorem quad_extractor_hamming_ball_305n {n K s b t : Nat} {f h : (Fin n → Boo
     (hK : 102 * n + 50 ≤ 50 * K) (hs : 1 ≤ s) (ht : 4 * s ≤ 2 ^ t) :
     Circuit.SizeGe f ((61 * n - 102 * t + 19) / 20) :=
   theorem_quad_disperser_305n_sizeGe (quadDisperser_of_hammingDist_lt hE hdist) hK hs ht
+
+/-! ### Non-Vacuity of `QuadExtractor` at Every Hamming Radius -/
+
+private theorem varPoints_filter_length {n : Nat} (ps : List (QuadPoly n))
+    (p : (Fin n → Bool) → Bool) :
+    ((varPoints ps).filter p).length =
+      ((allAssignments n).filter (fun x => inVariety ps x && p x)).length := by
+  unfold varPoints
+  rw [List.filter_filter]
+  have hcomm : (fun a => p a && inVariety ps a) = (fun a => inVariety ps a && p a) :=
+    funext (fun a => Bool.and_comm (p a) (inVariety ps a))
+  rw [hcomm]
+
+private theorem filter_length_succ_le_of_imp {α : Type} (P Q : α → Bool) (l : List α) (x0 : α)
+    (hPQ : ∀ a, P a = true → Q a = true) (hx : x0 ∈ l)
+    (hQ : Q x0 = true) (hP : P x0 = false) :
+    (l.filter P).length + 1 ≤ (l.filter Q).length := by
+  induction l with
+  | nil => simp at hx
+  | cons a tl ih =>
+    have hmono := filter_length_le_of_imp P Q tl (fun a _ => hPQ a)
+    simp only [List.filter_cons]
+    rcases List.mem_cons.mp hx with rfl | hx'
+    · simp [hQ, hP]; omega
+    · have hrec := ih hx'
+      cases hPa : P a
+      · cases hQa : Q a <;> simp <;> omega
+      · have hQa := hPQ a hPa
+        simp [hQa]; omega
+
+/-- A radius-`1` balanced extractor is exactly a quadratic disperser. -/
+theorem quadExtractor_one_of_quadDisperser {n K s : Nat} {h : (Fin n → Bool) → Bool}
+    (hD : QuadDisperser K s h) : QuadExtractor K s 1 h := by
+  intro ps hlen hcard
+  rcases hD ps hlen hcard with ⟨x, y, hx, hy, hne⟩
+  have hpos : ∀ (z : Fin n → Bool) (val : Bool), inVariety ps z = true → h z = val →
+      1 ≤ ((varPoints ps).filter (fun u => h u == val)).length := by
+    intro z val hz hval
+    have hmem : z ∈ (varPoints ps).filter (fun u => h u == val) :=
+      List.mem_filter.mpr ⟨List.mem_filter.mpr ⟨mem_allAssignments n z, hz⟩, by simp [hval]⟩
+    exact List.length_pos_of_mem hmem
+  cases hxv : h x <;> cases hyv : h y
+  · exact absurd (hxv.trans hyv.symm) hne
+  · exact ⟨hpos x false hx hxv, hpos y true hy hyv⟩
+  · exact ⟨hpos y false hy hyv, hpos x true hx hxv⟩
+  · exact absurd (hxv.trans hyv.symm) hne
+
+/-- Affine-linear polynomial whose zero set is the half-space `{x : x i ≠ x0 i}`. -/
+private def coordSplitPoly {n : Nat} (x0 : Fin n → Bool) (i : Fin n) : QuadPoly n :=
+  QuadPoly.ofAff ⟨fun r => r == i, !(x0 i)⟩
+
+private theorem eval_coordSplitPoly {n : Nat} (x0 x : Fin n → Bool) (i : Fin n) :
+    (coordSplitPoly x0 i).eval x = (!(x0 i) ^^ x i) := by
+  unfold coordSplitPoly
+  rw [QuadPoly.eval_ofAff]
+  show (!(x0 i) ^^ xorMask (fun r => r == i) x) = _
+  rw [xorMask_single]
+
+/-- **One-Step Radius Amplification (`quadExtractor_succ`):** spending one extra polynomial and a
+    factor `n + 1` in the size threshold raises the guaranteed multiplicity of both values by one.
+    Proof: pick a point `x0` of the required value, cover `V ∖ {x0}` by the `n` half-spaces
+    `{x : x i ≠ x0 i}`, and apply the hypothesis to a half-space slice of size `≥ s`. -/
+theorem quadExtractor_succ {n K s b : Nat} {h : (Fin n → Bool) → Bool}
+    (hs : 1 ≤ s) (hb : 1 ≤ b) (hE : QuadExtractor (K + 1) s b h) :
+    QuadExtractor K ((n + 1) * s + 1) (b + 1) h := by
+  intro ps hlen hcard
+  have hexp : (n + 1) * s = n * s + s := by rw [Nat.add_mul, Nat.one_mul]
+  have hbase := hE ps (by omega) (by omega)
+  have hval : ∀ val : Bool, b ≤ ((varPoints ps).filter (fun x => h x == val)).length →
+      b + 1 ≤ ((varPoints ps).filter (fun x => h x == val)).length := by
+    intro val hbv
+    have hpos : 0 < ((varPoints ps).filter (fun x => h x == val)).length := by omega
+    rcases List.exists_mem_of_length_pos hpos with ⟨x0, hx0⟩
+    rw [List.mem_filter] at hx0
+    have hx0V : inVariety ps x0 = true := (List.mem_filter.mp hx0.1).2
+    have hx0val : (h x0 == val) = true := hx0.2
+    have hex : ∃ i : Fin n, s ≤ varCard (coordSplitPoly x0 i :: ps) := by
+      refine Classical.byContradiction (fun hno => ?_)
+      have hsmall : ∀ i : Fin n, varCard (coordSplitPoly x0 i :: ps) ≤ s - 1 := by
+        intro i
+        exact Classical.byContradiction (fun hgt => hno ⟨i, by omega⟩)
+      have hcov : ∀ x ∈ varPoints ps,
+          ∃ c ∈ x0 :: (List.finRange n).flatMap (fun i => varPoints (coordSplitPoly x0 i :: ps)),
+            id c = x := by
+        intro x hx
+        have hxV : inVariety ps x = true := (List.mem_filter.mp hx).2
+        by_cases hxe : x = x0
+        · exact ⟨x0, List.mem_cons_self, hxe.symm⟩
+        · have hdiff : ∃ i : Fin n, x i ≠ x0 i := by
+            refine Classical.byContradiction (fun hall => hxe (funext (fun i => ?_)))
+            exact Classical.byContradiction (fun hne => hall ⟨i, hne⟩)
+          rcases hdiff with ⟨i, hi⟩
+          refine ⟨x, List.mem_cons_of_mem _
+            (List.mem_flatMap.mpr ⟨i, List.mem_finRange i, ?_⟩), rfl⟩
+          refine List.mem_filter.mpr ⟨mem_allAssignments n x, ?_⟩
+          rw [inVariety_cons_iff]
+          refine ⟨?_, hxV⟩
+          rw [eval_coordSplitPoly]
+          revert hi; cases x i <;> cases x0 i <;> simp
+      have hnd : (varPoints ps).Nodup := nodup_filter_wq _ _ (nodup_allAssignments n)
+      have hle := nodup_length_le_of_cover' id (varPoints ps) _ hnd hcov
+      rw [List.length_cons] at hle
+      have hflat := length_flatMap_le_const (List.finRange n)
+        (fun i => varPoints (coordSplitPoly x0 i :: ps)) (s - 1) (fun i _ => hsmall i)
+      rw [List.length_finRange] at hflat
+      have hmul : n * (s - 1) ≤ n * s := Nat.mul_le_mul_left n (by omega)
+      unfold varCard at hcard
+      omega
+    rcases hex with ⟨i, hi⟩
+    have hsub := hE (coordSplitPoly x0 i :: ps) (by rw [List.length_cons]; omega) hi
+    have hbi : b ≤ ((varPoints (coordSplitPoly x0 i :: ps)).filter
+        (fun x => h x == val)).length := by
+      cases val
+      · exact hsub.1
+      · exact hsub.2
+    rw [varPoints_filter_length] at hbi ⊢
+    have hstrict := filter_length_succ_le_of_imp
+      (fun x => inVariety (coordSplitPoly x0 i :: ps) x && (h x == val))
+      (fun x => inVariety ps x && (h x == val)) (allAssignments n) x0
+      (fun a ha => by
+        rw [Bool.and_eq_true] at ha ⊢
+        exact ⟨((inVariety_cons_iff _ _ _).mp ha.1).2, ha.2⟩)
+      (mem_allAssignments n x0)
+      (by simp [hx0V, hx0val])
+      (by
+        show (inVariety (coordSplitPoly x0 i :: ps) x0 && (h x0 == val)) = false
+        rw [inVariety_cons, eval_coordSplitPoly]
+        cases x0 i <;> simp)
+    omega
+  exact ⟨hval false hbase.1, hval true hbase.2⟩
+
+/-- Size threshold reached after `j` amplification steps of `quadExtractor_succ`. -/
+def extractorThreshold (n s : Nat) : Nat → Nat
+  | 0 => s
+  | j + 1 => (n + 1) * extractorThreshold n s j + 1
+
+theorem extractorThreshold_pos {n s : Nat} (hs : 1 ≤ s) (j : Nat) :
+    1 ≤ extractorThreshold n s j := by
+  cases j with
+  | zero => exact hs
+  | succ j =>
+    show 1 ≤ (n + 1) * extractorThreshold n s j + 1
+    omega
+
+/-- Closed form: `extractorThreshold n s j ≤ (n + 2)^j * s`, polynomial in `n` for constant `j`. -/
+theorem extractorThreshold_le {n s : Nat} (hs : 1 ≤ s) (j : Nat) :
+    extractorThreshold n s j ≤ (n + 2) ^ j * s := by
+  induction j with
+  | zero => simp [extractorThreshold]
+  | succ j ih =>
+    have hpos := extractorThreshold_pos (n := n) hs j
+    have hsplit : (n + 2) * extractorThreshold n s j =
+        (n + 1) * extractorThreshold n s j + extractorThreshold n s j :=
+      Nat.succ_mul (n + 1) (extractorThreshold n s j)
+    have hmono : (n + 2) * extractorThreshold n s j ≤ (n + 2) * ((n + 2) ^ j * s) :=
+      Nat.mul_le_mul_left _ ih
+    have hpow : (n + 2) * ((n + 2) ^ j * s) = (n + 2) ^ (j + 1) * s := by
+      rw [Nat.pow_succ, Nat.mul_comm ((n + 2) ^ j) (n + 2), Nat.mul_assoc]
+    show (n + 1) * extractorThreshold n s j + 1 ≤ (n + 2) ^ (j + 1) * s
+    omega
+
+/-- **Dispersers with Spare Polynomials Are Robust Extractors (`quadExtractor_of_quadDisperser`):**
+    a `(K + j, s)`-quadratic disperser is a balanced `(K, extractorThreshold n s j, j + 1)`
+    extractor. -/
+theorem quadExtractor_of_quadDisperser {n s : Nat} {h : (Fin n → Bool) → Bool} (hs : 1 ≤ s) :
+    ∀ (j K : Nat), QuadDisperser (K + j) s h →
+      QuadExtractor K (extractorThreshold n s j) (j + 1) h := by
+  intro j
+  induction j with
+  | zero =>
+    intro K hD
+    exact quadExtractor_one_of_quadDisperser hD
+  | succ j ih =>
+    intro K hD
+    have hD' : QuadDisperser ((K + 1) + j) s h := by
+      have he : K + 1 + j = K + (j + 1) := by omega
+      rw [he]; exact hD
+    exact quadExtractor_succ (extractorThreshold_pos hs j) (by omega) (ih (K + 1) hD')
+
+/-- **Non-Vacuity of `QuadExtractor` at Every Radius (`quad_extractor_exists`):**
+    whenever `(K + j) * (n² + n + 1) + 1 < s ≤ 2ⁿ` there is a balanced
+    `QuadExtractor K (extractorThreshold n s j) (j + 1)`, so the hypothesis of
+    `quad_extractor_hamming_ball_305n` is satisfiable for every Hamming radius `b = j + 1`. -/
+theorem quad_extractor_exists {n K s : Nat} (j : Nat) (hs_le : s ≤ 2 ^ n)
+    (hbound : (K + j) * (n * n + n + 1) + 1 < s) :
+    ∃ h : (Fin n → Bool) → Bool, QuadExtractor K (extractorThreshold n s j) (j + 1) h := by
+  rcases quad_disperser_exists hs_le hbound with ⟨h, hD⟩
+  exact ⟨h, quadExtractor_of_quadDisperser (by omega) j K hD⟩
+
+/-- **Existential Hamming-Ball `3.05n` Hardness (`exists_305n_hard_hamming_ball`):**
+    there is a function `h` such that EVERY `f` within truth-table Hamming distance `≤ j` of `h`
+    needs at least `⌈(61n - 102t) / 20⌉` gates, where `4 * extractorThreshold n s j ≤ 2ᵗ`.
+    For constant `j`, `extractorThreshold n s j ≤ (n + 2)^j * s` is polynomial in `n`, so
+    `t = O(log n)` and the bound is `3.05n - O(log n)`. Existence is by counting; no explicit
+    extractor is constructed. -/
+theorem exists_305n_hard_hamming_ball {n K s t : Nat} (j : Nat)
+    (hK : 102 * n + 50 ≤ 50 * K) (hs_le : s ≤ 2 ^ n)
+    (hbound : (K + j) * (n * n + n + 1) + 1 < s)
+    (ht : 4 * extractorThreshold n s j ≤ 2 ^ t) :
+    ∃ h : (Fin n → Bool) → Bool, ∀ f : (Fin n → Bool) → Bool,
+      funcHammingDist f h < j + 1 → Circuit.SizeGe f ((61 * n - 102 * t + 19) / 20) := by
+  rcases quad_extractor_exists (K := K) j hs_le hbound with ⟨h, hE⟩
+  exact ⟨h, fun f hdist =>
+    quad_extractor_hamming_ball_305n hE hdist hK (extractorThreshold_pos (by omega) j) ht⟩
 
 end McspLean

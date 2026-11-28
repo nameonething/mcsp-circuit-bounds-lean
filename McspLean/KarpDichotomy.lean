@@ -6,7 +6,7 @@ import McspLean.CircuitCounting
 import McspLean.LocalReductionBarrier
 
 /-!
-# Complete Two-Sided Karp Barrier, Universal Linear Hash Compression, & `P = NP` Converse
+# Two-Sided Uniform-Parameter Karp Dichotomy, Linear Hash Compression, & Trivial-Reduction Converse
 
 Zero-dependency Lean 4 formalization completing both sides of the complexity barrier
 surrounding Levin's 50-Year Question ("Is Explicit Total $B_2$-MCSP NP-Complete?"):
@@ -24,12 +24,19 @@ surrounding Levin's 50-Year Question ("Is Explicit Total $B_2$-MCSP NP-Complete?
    - **Or (B)** `R.outBudget v m < T`, the entire YES-set of `MCSP[q, s]` has cardinality
      `≤ circuitCountBound q (T - 1)`, and every `L`-bit linear hash with
      `4 * circuitCountBound q (T - 1) ≤ 2^L` yields a one-sided-error `L`-bit compression
-     of `(v, m)` 3-SAT (error `0` on SAT, `≤ 1/4` on UNSAT — collapsing `coNP ⊆ NP/poly`
-     for sub-cubic `T` by Dell–van Melkebeek).
-3. **Converse `P = NP` Barrier (`decidable_3sat_implies_mcsp_karp_complete`):**
+     of `(v, m)` 3-SAT (error `0` on SAT, `≤ 1/4` on UNSAT).
+   Case (A) is an immediate unfolding of `R.sound` on one UNSAT formula; the mathematical content
+   is the counting and hashing bound of Case (B). The complexity-theoretic reading of Case (B)
+   (a `coNP ⊆ NP/poly` collapse for sub-cubic `T` via Dell–van Melkebeek) is informal commentary
+   and is NOT formalized here.
+3. **Trivial Reductions from Deciders (`decidable_3sat_implies_mcsp_karp_complete`,
+   `uniformParamKarpReduction_exists`):**
    Any decider for 3-SAT yields a `UniformParamKarpReduction` to Exact Total `B₂`-MCSP with
-   constant parameters `(q = 2, s = 0)`, proving formally that an unconditional refutation of
-   Total `B₂`-MCSP NP-completeness implies `P ≠ NP`.
+   constant parameters `(q = 2, s = 0)`. `UniformParamKarpReduction` carries NO efficiency
+   constraint, so classically such a reduction always exists (`uniformParamKarpReduction_exists`);
+   the Lean statements contain no notion of polynomial time. The familiar remark "`P = NP` makes
+   MCSP NP-complete, so refuting its NP-completeness would separate `P` from `NP`" is the informal
+   specialisation to polynomial-time deciders and is NOT formalized here.
 -/
 
 namespace McspLean
@@ -335,7 +342,12 @@ theorem length_mcspYesSet_le (q s : Nat) :
       cardinality `≤ circuitCountBound q (T - 1)`, every SAT `(v, m)` 3-CNF hashes into `A(Y)`
       with probability `1`, and for every UNSAT `(v, m)` 3-CNF and every hash length `L` with
       `4 * circuitCountBound q (T - 1) ≤ 2^L`, at most `1/4` of all `L`-bit linear hashes
-      collide with `A(Y)` (`4 * badCount ≤ totalMatrices`). -/
+      collide with `A(Y)` (`4 * badCount ≤ totalMatrices`).
+
+    **Scope:** Case A is a direct unfolding of `R.sound` on the fixed UNSAT formula
+    `trivUnsat3CNF` (see `uniform_param_karp_forces_explicit_lower_bound`); the substantive part
+    is Case B. `R` ranges over ALL exact reductions with `(v, m)`-uniform parameters, with no
+    efficiency constraint (`uniformParamKarpReduction_exists`). -/
 theorem uniform_karp_exact_dichotomy
     (R : UniformParamKarpReduction) (v m T : Nat) (hv : 3 ≤ v) (hm : 8 ≤ m) (hT_pos : 1 ≤ T) :
     let q := R.outArity v m
@@ -397,7 +409,7 @@ theorem uniform_karp_exact_dichotomy
         exact Nat.mul_pos (by omega) (Nat.mul_pos (by omega) (Nat.pow_pos hbase_pos))
       exact Nat.le_of_mul_le_mul_right h3 hbound_pos
 
-/-! ### Part 3: The Converse `P = NP` Barrier to Disproving MCSP NP-Completeness -/
+/-! ### Part 3: Trivial Reductions from Deciders (Informal `P = NP` Converse) -/
 
 /-- Canonical YES instance of `B₂`-MCSP (`q = 2, s = 0`): constant `false`. -/
 def yesTable2 : (Fin 2 → Bool) → Bool := fun _ => false
@@ -438,11 +450,16 @@ theorem noTable2_sizeGe_one : Circuit.SizeGe noTable2 1 := by
         simp [hw0, noTable2] at h00 h10
         rw [h00] at h10; cases h10
 
-/-- **Converse `P = NP` Barrier (`decidable_3sat_implies_mcsp_karp_complete`):**
-    If 3-SAT admits ANY decider `dec`, then Exact Total `B₂`-MCSP admits a constant-parameter
-    (`q = 2, s = 0`) `UniformParamKarpReduction` from 3-SAT.
-    In particular, any unconditional proof that Exact Total `B₂`-MCSP is NOT NP-complete under
-    polynomial-time reductions resolves `P ≠ NP`. -/
+/-- **Trivial Reduction from a Decider (`decidable_3sat_implies_mcsp_karp_complete`):**
+    If `dec` is ANY function deciding 3-SAT, then Exact Total `B₂`-MCSP admits a constant-parameter
+    (`q = 2, s = 0`) `UniformParamKarpReduction` from 3-SAT (SAT formulas map to the constant
+    table, UNSAT formulas to 2-input XOR).
+
+    **Scope:** this statement has no complexity content. `dec` is an arbitrary function and
+    `UniformParamKarpReduction` has no running-time field, so the hypothesis is always satisfiable
+    classically (`uniformParamKarpReduction_exists`). Instantiating `dec` with a polynomial-time
+    decider gives the standard informal remark that `P = NP` makes MCSP NP-complete under
+    polynomial-time reductions; polynomial time is not formalized in this library. -/
 theorem decidable_3sat_implies_mcsp_karp_complete
     (dec : ∀ v _m : Nat, DCNF v 3 → Bool)
     (hdec : ∀ v m (φ : DCNF v 3), φ.length = m → (dec v m φ = true ↔ IsSatDCNF φ)) :
@@ -464,5 +481,18 @@ theorem decidable_3sat_implies_mcsp_karp_complete
         · simp only [↓reduceIte]
           exact ⟨fun _ => yesTable2_sizeLe_zero, fun _ => (hdec v m φ hlen).mp hd⟩ }
   exact ⟨R, fun _ _ => rfl, fun _ _ => rfl⟩
+
+/-- **`UniformParamKarpReduction` Is Unconditionally Inhabited (`uniformParamKarpReduction_exists`):**
+    Classically 3-SAT has a decider, so a constant-parameter `UniformParamKarpReduction` exists
+    outright. This records inside Lean that the reduction structure imposes no efficiency
+    requirement: every theorem in this library that quantifies over `UniformParamKarpReduction`
+    is a statement about ALL exact reductions with `(v, m)`-uniform parameters (even uncomputable
+    ones), and none of them can by itself single out polynomial-time reductions. -/
+theorem uniformParamKarpReduction_exists :
+    ∃ R : UniformParamKarpReduction,
+      (∀ v m, R.outArity v m = 2) ∧ (∀ v m, R.outBudget v m = 0) := by
+  classical
+  exact decidable_3sat_implies_mcsp_karp_complete
+    (fun _ _ φ => decide (IsSatDCNF φ)) (fun _ _ _ _ => by simp)
 
 end McspLean

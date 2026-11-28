@@ -1,13 +1,17 @@
 import McspLean.SharpR0Boundary
 
 /-!
-# Six-Input Extremizing `R₀` Witness & `t + 7 ≤ n` Ceiling Corollary
+# Six-Input Near-`R₀` Function (Parity Deficit `12`) & Conditional `t + 7 ≤ n` Ceiling
 
 Direct Lean 4 kernel evaluation of the weight-27 six-variable Boolean function
-`0xa714e2e24dd48822` attaining the minimum possible parity deficit (`12 / 1,953`) and zero
-odd-weight deficit (`0 / 1,953`) using `McspLean.isParity` and `McspLean.isOddWeight`,
-together with the ceiling implication `seven_remaining_of_no_six` (`R_t t f → t + 7 ≤ n`
-given the six-variable exclusion hypothesis).
+`0xa714e2e24dd48822`: its parity deficit is `12 / 1,953` and its odd-weight deficit is
+`0 / 1,953` (computed with `McspLean.isParity` and `McspLean.isOddWeight` over all `1,953`
+unordered pairs of distinct nonzero directions).
+
+**Scope:** only these three numerical values are verified here. That `12` is the MINIMUM parity
+deficit over all `2^64` six-input functions (equivalently, that no six-input function satisfies
+`R_0`) comes from an external exhaustive search and is NOT proved in Lean. It therefore enters
+`seven_remaining_of_no_six` (`R_t t f → t + 7 ≤ n`) as an explicit hypothesis `noSix`.
 -/
 
 namespace McspLean.FiniteWitness

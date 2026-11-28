@@ -22,8 +22,10 @@ against local reductions to **Exact Total $B_2$-MCSP** (without any approximatio
    For any reduction `x ↦ (f_x, s(x))` from `PARITY_n` to Exact Total `B₂`-MCSP where every
    truth-table bit is `d`-local and `s(x)` depends on at most `L` coordinates, if `f_{0ⁿ}` has
    circuit size `≤ U`, then `2^(n - L - d) ≤ (circuitCountBound q (U - 1))^d`.
-   This unconditionally rules out all `NC⁰` reductions with small baseline `f_{0ⁿ}` and all
-   `O(n^(1/2 - ε))`-time local reductions (`d · U · log(q + U) ≪ n - L`).
+   This rules out every local reduction whose parameters satisfy `d · U · log(q + U) ≪ n - L`.
+   The baseline bound `U` on `f_{0ⁿ}` is a HYPOTHESIS of the theorem: in the Murray–Williams
+   setting it is supplied by the reduction's own uniformity (an `NC⁰` or `O(n^(1/2 - ε))`-time
+   reduction outputs a low-complexity table on a fixed input), and that step is not formalized.
 6. **1-Local Tseitin Reduction (`parityTo3SAT`) & 3-SAT Barrier (`local_reduction_3sat_to_mcsp_barrier`):**
    Lifts the unconditional barrier directly from `PARITY_n` to `3-SAT` (`DCNF (n + 1) 3`).
 -/
@@ -1894,9 +1896,13 @@ theorem local_reduction_3sat_to_mcsp_barrier {n q d L U : Nat} (hd : 1 ≤ d)
     No `d`-clause-local exact reduction from `(n + 1)`-variable, `(2n + 2)`-clause 3-SAT to
     `q`-input Exact Total `B₂`-MCSP with `L`-clause-local budget and baseline UNSAT complexity `≤ U`
     (`q + U ≤ 2^q`) can exist whenever `L + d + d * (2 * q + 4) * U < n`.
-    In particular, ALL uniform `NC⁰` reductions (`d = O(1), L, q = O(log n), U = poly(log n)`)
-    and ALL `O(n^(1/2 - ε))`-time local reductions (`d, U = O~(n^(1/2 - ε))`) are unconditionally
-    impossible! -/
+
+    **Scope:** the baseline bound `hbase` (the image of the fixed UNSAT formula
+    `parityTo3SAT 0ⁿ` has circuit size `≤ U`) is a hypothesis, so the theorem excludes exactly
+    the local reductions in the regime `L + d + d * (2 * q + 4) * U < n`. Reading this as "no
+    uniform `NC⁰` reduction (`d = O(1)`, `L, q = O(log n)`) and no `O(n^(1/2 - ε))`-time local
+    reduction exists" additionally uses the Murray–Williams observation that such reductions
+    force `U = poly(log n)` resp. `U = Õ(n^(1/2 - ε))`; that observation is not formalized. -/
 theorem local_reduction_3sat_impossible {n q d L U : Nat} (hd : 1 ≤ d)
     (hsmall : q + U ≤ 2 ^ q)
     (hgap : L + d + d * (2 * q + 4) * U < n)

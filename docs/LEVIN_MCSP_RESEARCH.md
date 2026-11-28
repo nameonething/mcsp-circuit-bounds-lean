@@ -1,5 +1,8 @@
 # Levin's 50-Year Question: Unconditional Barriers, Local-Reduction Impossibility, Karp Dichotomies, and Sharp Affine Lower-Bound Boundaries for Explicit Total $B_2$-MCSP
 
+> [!IMPORTANT]
+> **Archived notes — read together with [Scope & Errata](./README.md#scope--errata).** Only statements that name a Lean theorem are machine-checked, and only exactly as stated in Lean. All other claims here, including every complexity-class interpretation, are unverified prose.
+
 > **Status:** Complete self-contained research monograph paired with a zero-dependency Lean 4 formalization (`McspLean`, 11 modules, 10,237 lines, Lean `v4.36.0`). Every theorem marked **[Lean 4]** below is machine-checked with zero `sorry`, zero `native_decide`, zero custom axioms, and audited `#print axioms` depending exclusively on Lean's standard logical axioms `[propext, Classical.choice, Quot.sound]`.
 
 ---
@@ -300,7 +303,7 @@ For reductions attempting a constant approximation gap $p/r > 1$, `LevinHardness
 **Theorem 4.3 ($\mathsf{P} = \mathsf{NP}$ Barrier to Disproving MCSP NP-Completeness) [Lean 4: `KarpDichotomy.lean`, `decidable_3sat_implies_mcsp_karp_complete`].**
 Given any Boolean decider $\mathrm{dec} : \forall v, m,\; \mathrm{DCNF}(v, 3) \to \mathbb{B}$ deciding satisfiability of `3-SAT`, there exists a `UniformParamKarpReduction` from `3-SAT` to Exact Total $B_2$-MCSP with constant output arity $q(v, m) = 2$ and constant budget $s(v, m) = 0$ (mapping SAT formulas to `const false`, size $0$, and UNSAT formulas to $x_0 \oplus x_1$, exact size $1$).
 
-Thus, **an unconditional proof that Explicit Total $B_2$-MCSP is NOT $\mathsf{NP}$-complete (under polynomial-time many-one or Turing reductions) unconditionally proves $\mathsf{P} \neq \mathsf{NP}$.**
+**Scope (erratum).** The Lean statement has no complexity content: $\mathrm{dec}$ is an arbitrary function and `UniformParamKarpReduction` has no running-time field, so such a reduction exists classically with no assumption (`uniformParamKarpReduction_exists`). Taking $\mathrm{dec}$ to be a polynomial-time decider gives the standard informal remark that an unconditional proof that Explicit Total $B_2$-MCSP is NOT $\mathsf{NP}$-complete under polynomial-time reductions would prove $\mathsf{P} \neq \mathsf{NP}$; polynomial time is not formalized, so Lean does not verify that remark.
 
 ---
 

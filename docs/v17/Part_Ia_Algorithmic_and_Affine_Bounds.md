@@ -1,5 +1,8 @@
 # Version 17 Monograph — Part Ia (§3.1–§3.6): Algorithmic Breakthroughs & Affine-Flat Certificates
 
+> [!IMPORTANT]
+> **Archived notes — read together with [Scope & Errata](../README.md#scope--errata).** Only statements that name a Lean theorem are machine-checked, and only exactly as stated in Lean. All other claims here, including the algorithmic and smoothed-analysis results, are unverified prose.
+
 [← Master Overview & Ledger](../MCSP_Compressed_Fourier_Dictionary_Lifting_Roadmap_v17_Master.md) · [Next: Part Ib (§3.7–§3.9) →](./Part_Ib_Shannon_SharpR0_and_Counting.md)
 
 ---

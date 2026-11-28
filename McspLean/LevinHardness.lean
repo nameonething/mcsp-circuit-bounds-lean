@@ -22,8 +22,9 @@ Zero-dependency Lean 4 formalization of:
    `uniform_param_karp_forces_explicit_lower_bound`): any deterministic many-one reduction
    from 3-SAT to total $B_2$-MCSP whose `(q, s)` depend only on `(v, m)` forces explicit
    circuit lower bounds `> s` on the trivial UNSAT family `trivUnsat3CNF v m` (and on the
-   single uniform combined function `L_R`), linking Karp hardness directly to exponential
-   `E`-computable $B_2$ circuit lower bounds via the Dell–van Melkebeek density theorem.
+   single uniform combined function `L_R`). The first half is a direct unfolding of soundness
+   on one UNSAT formula. The informal link from Karp hardness to `E`-computable circuit lower
+   bounds via the Dell–van Melkebeek density theorem is commentary and is NOT formalized.
 -/
 
 namespace McspLean
@@ -820,8 +821,11 @@ theorem restrictMany_sizeLe {q : Nat} (hq : 1 ≤ q) :
     rw [← hF2_eq]
     exact ih pref' F2 s hF2_le
 
-/-- A deterministic exact Karp reduction from `3`-CNF SAT to Explicit Total $B_2$-MCSP
-    whose output parameters `(q, s)` depend only on `(v, m)`. -/
+/-- A deterministic exact many-one reduction from `3`-CNF SAT to Explicit Total $B_2$-MCSP
+    whose output parameters `(q, s)` depend only on `(v, m)`.
+    **Scope:** there is no efficiency (running-time or computability) field, so this structure
+    models ALL exact reductions with uniform parameters, not only polynomial-time ones; it is
+    classically inhabited (`uniformParamKarpReduction_exists` in `KarpDichotomy.lean`). -/
 structure UniformParamKarpReduction where
   outArity  : Nat → Nat → Nat
   outBudget : Nat → Nat → Nat
@@ -832,13 +836,17 @@ structure UniformParamKarpReduction where
 
 /-- **Uniform-Parameter Karp Reduction Barrier (Levin's Question → Explicit Circuit Lower Bounds):**
     For ANY `(v, m)`-uniform exact Karp reduction `R` from 3-CNF SAT to Explicit Total $B_2$-MCSP,
-    at EVERY bin `(v, m)` (`v ≥ 3`, `m ≥ 8`) whose threshold satisfies `T ≤ R.outBudget v m`
-    (for instance, the `T = v^(3 - η)` bins forced infinitely often by Dell–van Melkebeek under
-    `coNP ⊈ NP/poly`):
+    at EVERY bin `(v, m)` (`v ≥ 3`, `m ≥ 8`) whose threshold satisfies `T ≤ R.outBudget v m`:
     1. The explicit single truth table `f_triv := R.toTable v m (trivUnsat3CNF v m hv)` satisfies
-       `Circuit.SizeGe f_triv (T + 1)` unconditionally!
+       `Circuit.SizeGe f_triv (T + 1)`.
     2. Any uniform combined family `L_R : (Fin (r + q) → Bool) → Bool` realizing `f_triv` at some
-       prefix `pref : Fin r → Bool` ALSO satisfies `Circuit.SizeGe L_R (T + 1)` unconditionally! -/
+       prefix `pref : Fin r → Bool` also satisfies `Circuit.SizeGe L_R (T + 1)`.
+
+    **Scope:** part 1 is an immediate unfolding of `R.sound` (an UNSAT formula must map to a
+    table of complexity above the budget); part 2 adds that restriction cannot increase size.
+    Which bins satisfy `T ≤ R.outBudget v m` is a hypothesis: the remark that `T = v^(3 - η)`
+    bins are forced infinitely often by Dell–van Melkebeek under `coNP ⊈ NP/poly` is informal
+    and not formalized. -/
 theorem uniform_param_karp_forces_explicit_lower_bound
     (R : UniformParamKarpReduction) (v m T : Nat) (hv : 3 ≤ v) (hm : 8 ≤ m)
     (hT : T ≤ R.outBudget v m) :
