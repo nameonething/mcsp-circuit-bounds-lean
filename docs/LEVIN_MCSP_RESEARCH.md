@@ -10,15 +10,15 @@ Since Leonid Levin delayed publishing his foundational 1973 paper on universal s
 
 This monograph gives a self-contained mathematical exposition and machine-verified Lean 4 formalization establishing both **why an unconditional resolution in either direction collides with Millennium-grade complexity barriers** and **what can be settled unconditionally right now** over the full binary basis $B_2$:
 
-1. **Unconditional Impossibility of Local Reductions to Exact Total $B_2$-MCSP (No Gap Needed):** Via self-contained proofs of pure-natural-number AM-GM, an exact binary decision-tree forced-bit identity, permutation transposition symmetry, the **Paturi–Pudlák–Zane (PPZ) Satisfiability Coding Lemma** ($|F|^d \le 2^{n(d-1)}$), exact $B_2$-circuit enumeration, and a 1-local Tseitin reduction from $\mathrm{PARITY}_n$ to `3-SAT`, we prove unconditionally that no $d$-clause-local exact many-one reduction from $(n+1)$-variable, $(2n+2)$-clause `3-SAT` to $q$-input Exact Total $B_2$-MCSP with $L$-clause-local budget and baseline UNSAT circuit complexity $\le U$ ($q + U \le 2^q$) can exist whenever
+1. **Unconditional Impossibility of Local Reductions to Exact Total $B_2$-MCSP (No Gap Needed):** Via self-contained proofs of pure-natural-number AM-GM, an exact binary decision-tree forced-bit identity, permutation transposition symmetry, the **Paturi–Pudlák–Zane (PPZ) Satisfiability Coding Lemma** ($`|F|^d \le 2^{n(d-1)}`$), exact $B_2$-circuit enumeration, and a 1-local Tseitin reduction from $\mathrm{PARITY}_n$ to `3-SAT`, we prove unconditionally that no $d$-clause-local exact many-one reduction from $(n+1)$-variable, $(2n+2)$-clause `3-SAT` to $q$-input Exact Total $B_2$-MCSP with $L$-clause-local budget and baseline UNSAT circuit complexity $\le U$ ($q + U \le 2^q$) can exist whenever
    $$L + d + d(2q + 4)U < n.$$
    This unconditionally rules out all uniform $\mathrm{NC}^0$ reductions and all $O(n^{1/2-\varepsilon})$-time local reductions, recovering and generalizing the Murray–Williams local-reduction barrier inside a pure proof assistant kernel.
 2. **Complete Two-Sided Barrier on Uniform-Parameter Karp Reductions:**
-   - *Positive-direction barrier (Exact Dichotomy):* For every $(v, m)$-uniform exact Karp reduction $R$ from `3-SAT` to Exact Total $B_2$-MCSP and every threshold $T \ge 1$, **either** the single explicit UNSAT truth table $f_{\mathrm{triv}} = R(\mathrm{trivUnsat3CNF}_{v,m})$ (and every combined family $L_R$ realizing it) unconditionally requires $C_{B_2} \ge T + 1$ (forcing explicit exponential $2^{\Omega(q)}$ circuit lower bounds when $T = v^{3-\eta}$), **or** the YES-set of $\mathrm{MCSP}[q, s]$ has size $\le \mathrm{circuitCountBound}(q, T - 1)$ and admits one-sided-error $L$-bit $\mathbb{F}_2$-linear hash compression of $(v, m)$ `3-SAT` (error $0$ on SAT, $\le 1/4$ on UNSAT whenever $2^L \ge 4 \cdot \mathrm{circuitCountBound}(q, T - 1)$, collapsing $\mathsf{coNP} \subseteq \mathsf{NP/poly}$ and $\mathsf{PH} = \Sigma_3^P$ for sub-cubic $T$ by Dell–van Melkebeek).
+   - *Positive-direction barrier (Exact Dichotomy):* For every $(v, m)$-uniform exact Karp reduction $R$ from `3-SAT` to Exact Total $B_2$-MCSP and every threshold $T \ge 1$, **either** the single explicit UNSAT truth table $f_{\mathrm{triv}} = R(\mathrm{trivUnsat3CNF}_{v,m})$ (and every combined family $L_R$ realizing it) unconditionally requires $`C_{B_2} \ge T + 1`$ (forcing explicit exponential $2^{\Omega(q)}$ circuit lower bounds when $T = v^{3-\eta}$), **or** the YES-set of $\mathrm{MCSP}[q, s]$ has size $\le \mathrm{circuitCountBound}(q, T - 1)$ and admits one-sided-error $L$-bit $\mathbb{F}_2$-linear hash compression of $(v, m)$ `3-SAT` (error $0$ on SAT, $\le 1/4$ on UNSAT whenever $2^L \ge 4 \cdot \mathrm{circuitCountBound}(q, T - 1)$, collapsing $\mathsf{coNP} \subseteq \mathsf{NP/poly}$ and $\mathsf{PH} = \Sigma_3^P$ for sub-cubic $T$ by Dell–van Melkebeek).
    - *Negative-direction barrier ($\mathsf{P} = \mathsf{NP}$ converse):* Any decider for `3-SAT` yields a constant-parameter $(q = 2, s = 0)$ uniform Karp reduction to Exact Total $B_2$-MCSP. Hence proving unconditionally that Total $B_2$-MCSP is *not* $\mathsf{NP}$-complete implies $\mathsf{P} \neq \mathsf{NP}$.
-3. **Exact $B_2$ Counting, Exponential Shannon Lower Bounds, & Linear-Size MCSP Tractability:** We give a complete computable enumeration of all $B_2$-circuits of size $\le s$ bounded by $\mathrm{circuitCountBound}(q, s) = (s+1) \cdot 2(q+s+1) \cdot (16(q+s)^2)^s$, prove Shannon's explicit exponential lower bound ($\forall q \ge 6,\; \exists f : \{0,1\}^q \to \{0,1\},\; C_{B_2}(f) \ge \lfloor 2^q / (4q) \rfloor + 1$), and verify an exact computable decision procedure `decideMCSP` certifying $\mathrm{MCSP}[s(q)] \in \mathsf{P}$ for $s = O(q / \log q)$ and $\mathrm{MCSP}[c \cdot q] \in \mathsf{DTIME}(N^{O(\log\log N)})$ ($N = 2^q$) for all linear size regimes (so linear-size Total $B_2$-MCSP cannot be $\mathsf{NP}$-complete under poly-time reductions unless ETH fails).
-4. **Structural Sensitivity & Counterexamples:** We establish the exact Hamming-Lipschitz bound $|C_{B_2}(f) - C_{B_2}(g)| \le q \cdot d_H(f, g)$, an unconditional constant-gap one-clause sensitivity lower bound, and a block-balanced UNSAT 3-SAT clause-presence table $f(a,b,c,\sigma) = \sigma_0 \oplus b_0$ of exact $B_2$ complexity $1$.
-5. **Exact Structural Ceiling & Sharp Finite Onset of Demenkov–Kulikov Affine Gate Elimination ($R_t$):** We prove $R_t(f) \implies C_{B_2}(f) \ge 2n + t - 2$ (hence $C_{B_2}(f) \le 2n \implies \neg R_3(f)$), prove $\neg R_0(f)$ for all $n \in \{2, 3, 4, 5\}$, deduce the exact ceiling $R_t(f) \implies t + 6 \le n$ (capping the criterion at $3n - 8$), and verify an explicit 128-bit 7-input $R_0$ witness directly inside the Lean 4 kernel (`decide`), certifying $C_{B_2}(\mathrm{witness7}) \ge 12$ and narrowing the sharp onset threshold of $R_0$ to $n \in \{6, 7\}$.
+3. **Exact $B_2$ Counting, Exponential Shannon Lower Bounds, & Linear-Size MCSP Tractability:** We give a complete computable enumeration of all $B_2$-circuits of size $\le s$ bounded by $\mathrm{circuitCountBound}(q, s) = (s+1) \cdot 2(q+s+1) \cdot (16(q+s)^2)^s$, prove Shannon's explicit exponential lower bound ($`\forall q \ge 6,\; \exists f : \{0,1\}^q \to \{0,1\},\; C_{B_2}(f) \ge \lfloor 2^q / (4q) \rfloor + 1`$), and verify an exact computable decision procedure `decideMCSP` certifying $\mathrm{MCSP}[s(q)] \in \mathsf{P}$ for $s = O(q / \log q)$ and $\mathrm{MCSP}[c \cdot q] \in \mathsf{DTIME}(N^{O(\log\log N)})$ ($N = 2^q$) for all linear size regimes (so linear-size Total $B_2$-MCSP cannot be $\mathsf{NP}$-complete under poly-time reductions unless ETH fails).
+4. **Structural Sensitivity & Counterexamples:** We establish the exact Hamming-Lipschitz bound $`|C_{B_2}(f) - C_{B_2}(g)| \le q \cdot d_H(f, g)`$, an unconditional constant-gap one-clause sensitivity lower bound, and a block-balanced UNSAT 3-SAT clause-presence table $f(a,b,c,\sigma) = \sigma_0 \oplus b_0$ of exact $B_2$ complexity $1$.
+5. **Exact Structural Ceiling & Sharp Finite Onset of Demenkov–Kulikov Affine Gate Elimination ($R_t$):** We prove $`R_t(f) \implies C_{B_2}(f) \ge 2n + t - 2`$ (hence $`C_{B_2}(f) \le 2n \implies \neg R_3(f)`$), prove $\neg R_0(f)$ for all $n \in \{2, 3, 4, 5\}$, deduce the exact ceiling $R_t(f) \implies t + 6 \le n$ (capping the criterion at $3n - 8$), and verify an explicit 128-bit 7-input $R_0$ witness directly inside the Lean 4 kernel (`decide`), certifying $`C_{B_2}(\mathrm{witness7}) \ge 12`$ and narrowing the sharp onset threshold of $R_0$ to $n \in \{6, 7\}$.
 
 ---
 
@@ -34,10 +34,10 @@ Let $\mathbb{B} = \{0, 1\}$ (`Bool`) and $[n] = \{0, 1, \dots, n-1\}$ (`Fin n`).
   - *Degenerate* (`isDegenerate`): constant or unary operations ($6$ operations).
 - **Acyclic $B_2$ circuit (`Circuit n g`):** Consists of $g$ fan-in-2 gates indexed by $k \in [g]$, where gate $k$ specifies $\mathrm{op}_k \in B_2$ and two earlier wires $\ell_k, r_k \in [n + k]$ (primary inputs occupy wires $0, \dots, n-1$, gate $k$ outputs wire $n + k$), together with a circuit output `OutRef n g` that is either a free constant $b \in \mathbb{B}$ or a (possibly negated) wire $w \in [n + g]$.
 - **Exact $B_2$ complexity:**
-  - `SizeLe f s` ($\iff C_{B_2}(f) \le s$): $\exists g \le s,\; \exists c \in \mathrm{Circuit}(n, g),\; \forall x \in \mathbb{B}^n,\; c(x) = f(x)$.
-  - `SizeGe f s` ($\iff C_{B_2}(f) \ge s$): $\forall g,\; \forall c \in \mathrm{Circuit}(n, g),\; (\forall x,\; c(x) = f(x)) \implies s \le g$.
+  - `SizeLe f s` ($`\iff C_{B_2}(f) \le s`$): $\exists g \le s,\; \exists c \in \mathrm{Circuit}(n, g),\; \forall x \in \mathbb{B}^n,\; c(x) = f(x)$.
+  - `SizeGe f s` ($`\iff C_{B_2}(f) \ge s`$): $\forall g,\; \forall c \in \mathrm{Circuit}(n, g),\; (\forall x,\; c(x) = f(x)) \implies s \le g$.
 
-**Definition 1.1 (Explicit Total $B_2$-MCSP).** Given the complete $2^q$-bit truth table of a total Boolean function $f : \mathbb{B}^q \to \mathbb{B}$ and a budget $s \in \mathbb{N}$ (in unary or binary, since $s \le 2^q$), decide whether $C_{B_2}(f) \le s$.
+**Definition 1.1 (Explicit Total $B_2$-MCSP).** Given the complete $2^q$-bit truth table of a total Boolean function $f : \mathbb{B}^q \to \mathbb{B}$ and a budget $s \in \mathbb{N}$ (in unary or binary, since $s \le 2^q$), decide whether $`C_{B_2}(f) \le s`$.
 
 ### 1.2 Gate-Deletion Surgery, Pin Counting, AND-Padding, and Hamming-Lipschitz Stability
 
@@ -48,7 +48,7 @@ The core structural lemmas on $B_2$ circuits formalized in `McspLean` are:
   $$\sum_{w \in [n + g]} \mathrm{fanout}_c(w) = 2g.$$
 - **Exact AND-Padding Identity (Theorem I-v7A) [Lean 4: `AndPadding.lean`, `andPad_sizeLe`, `andPad_sizeGe`]:** For every non-constant Boolean function $f : \mathbb{B}^q \to \mathbb{B}$, appending a fresh variable $z$ via $F(x, z) = f(x) \wedge z$ increases exact $B_2$-complexity by strictly $1$:
   $$C_{B_2}(f \wedge z) = C_{B_2}(f) + 1.$$
-  *Proof idea:* Upper bound adds one final AND gate. For the lower bound, since $f$ is non-constant, $z$ must feed at least one gate $k$ of any circuit $c$ computing $f \wedge z$. Restricting $z = 1$ yields a circuit $c_1$ of size $g$ computing $f$ in which gate $k$ becomes degenerate and can be eliminated via `elimGate`, giving $C_{B_2}(f) \le g - 1$. $\square$
+  *Proof idea:* Upper bound adds one final AND gate. For the lower bound, since $f$ is non-constant, $z$ must feed at least one gate $k$ of any circuit $c$ computing $f \wedge z$. Restricting $z = 1$ yields a circuit $c_1$ of size $g$ computing $f$ in which gate $k$ becomes degenerate and can be eliminated via `elimGate`, giving $`C_{B_2}(f) \le g - 1`$. $\square$
 - **Point-Toggle & Hamming-Lipschitz Theorem [Lean 4: `LevinHardness.lean`, `sizeLe_toggle`, `sizeLe_hamming`, `circuit_lipschitz_gap`]:** For any $q \ge 1$ and $a \in \mathbb{B}^q$, the point indicator $\mathbb{1}[x = a]$ has a $B_2$ circuit of size $q - 1$ (`pointIndicatorCircuit`). XORing it with $c$ flips a single truth-table row at cost $+q$ gates. Inducting over the Hamming support $\{x \mid f(x) \neq g(x)\}$ gives, for all $f, g : \mathbb{B}^q \to \mathbb{B}$:
   $$|C_{B_2}(f) - C_{B_2}(g)| \le q \cdot d_H(f, g).$$
 
@@ -79,7 +79,7 @@ $$|L| \le \mathrm{circuitCountBound}(q, s).$$
 Constructing the duplicate-free complete enumeration `allBoolFuns q` of all $2^{2^q}$ Boolean functions on $\mathbb{B}^q$ yields:
 
 **Theorem 2.3 (Shannon's Existence Theorem) [Lean 4: `CircuitCounting.lean`, `shannon_hard_function_exists`].**
-If $\mathrm{circuitCountBound}(q, s) < 2^{2^q}$, then there exists $f : \mathbb{B}^q \to \mathbb{B}$ with $C_{B_2}(f) \ge s + 1$.
+If $\mathrm{circuitCountBound}(q, s) < 2^{2^q}$, then there exists $f : \mathbb{B}^q \to \mathbb{B}$ with $`C_{B_2}(f) \ge s + 1`$.
 
 **Corollary 2.4 (Explicit Exponential Shannon Lower Bound) [Lean 4: `CircuitCounting.lean`, `shannon_exponential_lb`].**
 For every $q \ge 6$, there exists $f : \mathbb{B}^q \to \mathbb{B}$ satisfying
@@ -127,15 +127,15 @@ $$N^N \prod_{j=1}^{N} a_j \le \left(\sum_{j=1}^{N} a_j\right)^N.$$
 
 ### 3.2 Exact Binary Decision-Tree Forced-Bit Identity
 
-For any variable ordering $\pi = (v_1, \dots, v_n)$ of $[n]$, any nonempty subset $F \subseteq \mathbb{B}^n$, and any $x \in F$, let $f(\pi, F, x)$ (`forcedCount`) count the steps $t \in [n]$ at which $x_{v_t}$ is *forced* inside $F$ given the prefix $(x_{v_1}, \dots, x_{v_{t-1}})$ — i.e., no $y \in F$ agrees with $x$ on $\{v_1, \dots, v_{t-1}\}$ while taking $y_{v_t} = \neg x_{v_t}$.
+For any variable ordering $\pi = (v_1, \dots, v_n)$ of $[n]$, any nonempty subset $F \subseteq \mathbb{B}^n$, and any $x \in F$, let $f(\pi, F, x)$ (`forcedCount`) count the steps $t \in [n]$ at which $`x_{v_t}`$ is *forced* inside $F$ given the prefix $`(x_{v_1}, \dots, x_{v_{t-1}})`$ — i.e., no $y \in F$ agrees with $x$ on $\{v_1, \dots, v_{t-1}\}$ while taking $`y_{v_t} = \neg x_{v_t}`$.
 
 **Lemma 3.2 (Exact Binary Decision-Tree Identity) [Lean 4: `LocalReductionBarrier.lean`, `forcedCount_sum_eq`].**
 For every nonempty duplicate-free $F \subseteq \mathbb{B}^n$ and every ordering $\pi$ separating $F$,
 $$\sum_{x \in F} 2^{f(\pi, F, x)} = 2^{|\pi|}.$$
 
 *Proof:* Induction on $|\pi|$. If $|\pi| = 0$, $|F| = 1$ and $2^0 = 1$. For $\pi = v :: \pi'$, partition $F = F_0 \sqcup F_1$ by the value of coordinate $v$:
-- If both $F_0, F_1 \neq \emptyset$, step $v$ is not forced for any $x \in F$, so the sum equals $\sum_{x \in F_0} 2^{f(\pi', F_0, x)} + \sum_{x \in F_1} 2^{f(\pi', F_1, x)} = 2^{|\pi'|} + 2^{|\pi'|} = 2^{|\pi'| + 1}$.
-- If only one branch (say $F_0$) is nonempty, step $v$ is forced for every $x \in F_0$, contributing a factor of $2$, so the sum equals $2 \cdot \sum_{x \in F_0} 2^{f(\pi', F_0, x)} = 2 \cdot 2^{|\pi'|} = 2^{|\pi'|+1}$. $\square$
+- If both $F_0, F_1 \neq \emptyset$, step $v$ is not forced for any $x \in F$, so the sum equals $`\sum_{x \in F_0} 2^{f(\pi', F_0, x)} + \sum_{x \in F_1} 2^{f(\pi', F_1, x)} = 2^{|\pi'|} + 2^{|\pi'|} = 2^{|\pi'| + 1}`$.
+- If only one branch (say $F_0$) is nonempty, step $v$ is forced for every $x \in F_0$, contributing a factor of $2$, so the sum equals $`2 \cdot \sum_{x \in F_0} 2^{f(\pi', F_0, x)} = 2 \cdot 2^{|\pi'|} = 2^{|\pi'|+1}`$. $\square$
 
 ### 3.3 The Paturi–Pudlák–Zane (PPZ) Satisfiability Coding Lemma
 
@@ -168,15 +168,15 @@ Say a truth-table map $R : \mathbb{B}^n \to (\mathbb{B}^q \to \mathbb{B})$ is **
 Let $n, d \ge 1$. If $R : \mathbb{B}^n \to (\mathbb{B}^q \to \mathbb{B})$ is $d$-local and separates $\mathrm{PARITY}_n^{-1}(1)$ from $\mathrm{PARITY}_n^{-1}(0)$, then the set of distinct YES truth tables $Y = R(\mathrm{PARITY}_n^{-1}(1))$ satisfies
 $$2^{n - d} \le |Y|^d.$$
 
-*Proof:* For each $z \in Y$, consider its fiber $F_z = \{x \in \mathrm{PARITY}_n^{-1}(1) \mid R(x) = z\}$. For any $x \in F_z$ and $i \in [n]$, $\mathrm{PARITY}_n(x \oplus e_i) = 0$, so $R(x \oplus e_i) \neq z = R(x)$. Thus some output bit $y_0 \in \mathbb{B}^q$ satisfies $R(x)(y_0) \neq R(x \oplus e_i)(y_0)$. Its $d$-local dependency set $S_{y_0}$ must contain $i$, has $|S_{y_0}| \le d$, and rules out any $u \in F_z$ agreeing with $x \oplus e_i$ on $S_{y_0}$. Hence $F_z$ is $d$-locally isolated, so $|F_z|^d \le 2^{n(d-1)}$ by Theorem 3.3. Since $\sum_{z \in Y} |F_z| = |\mathrm{PARITY}_n^{-1}(1)| = 2^{n-1}$, choosing $z_{\max} \in Y$ maximizing $|F_z|$ gives
+*Proof:* For each $z \in Y$, consider its fiber $F_z = \{x \in \mathrm{PARITY}_n^{-1}(1) \mid R(x) = z\}$. For any $x \in F_z$ and $i \in [n]$, $\mathrm{PARITY}_n(x \oplus e_i) = 0$, so $R(x \oplus e_i) \neq z = R(x)$. Thus some output bit $y_0 \in \mathbb{B}^q$ satisfies $R(x)(y_0) \neq R(x \oplus e_i)(y_0)$. Its $d$-local dependency set $`S_{y_0}`$ must contain $i$, has $`|S_{y_0}| \le d`$, and rules out any $u \in F_z$ agreeing with $x \oplus e_i$ on $`S_{y_0}`$. Hence $F_z$ is $d$-locally isolated, so $|F_z|^d \le 2^{n(d-1)}$ by Theorem 3.3. Since $\sum_{z \in Y} |F_z| = |\mathrm{PARITY}_n^{-1}(1)| = 2^{n-1}$, choosing $z_{\max} \in Y$ maximizing $|F_z|$ gives
 $$2^{d(n-1)} = (2^{n-1})^d \le |Y|^d \cdot |F_{z_{\max}}|^d \le |Y|^d \cdot 2^{n(d-1)}.$$
 Cancelling $2^{n(d-1)}$ leaves $2^{n-d} \le |Y|^d$. $\square$
 
 **Theorem 3.5 (Unconditional Local-Reduction Barrier for Exact Total $B_2$-MCSP) [Lean 4: `LocalReductionBarrier.lean`, `local_reduction_parity_to_mcsp_barrier`].**
-Let $x \mapsto (f_x, s(x))$ be any exact many-one reduction from $\mathrm{PARITY}_n$ to $q$-input Exact Total $B_2$-MCSP such that every truth-table bit $f_x(y)$ is $d$-local ($d \ge 1$) and the budget $s(x)$ depends on a set $S_{\mathrm{bud}}$ of at most $L$ coordinates ($L + 1 \le n$). If the baseline UNSAT truth table $f_{0^n}$ satisfies $C_{B_2}(f_{0^n}) \le U$, then
+Let $x \mapsto (f_x, s(x))$ be any exact many-one reduction from $\mathrm{PARITY}_n$ to $q$-input Exact Total $B_2$-MCSP such that every truth-table bit $f_x(y)$ is $d$-local ($d \ge 1$) and the budget $s(x)$ depends on a set $S_{\mathrm{bud}}$ of at most $L$ coordinates ($L + 1 \le n$). If the baseline UNSAT truth table $f_{0^n}$ satisfies $`C_{B_2}(f_{0^n}) \le U`$, then
 $$2^{n - L - d} \le \left(\mathrm{circuitCountBound}(q, U - 1)\right)^d.$$
 
-*Proof:* Fix all coordinates in $S_{\mathrm{bud}}$ to $0$, leaving $n' \ge n - L \ge 1$ free coordinates. On this subcube, $\mathrm{PARITY}_n$ restricts to $\mathrm{PARITY}_{n'}$, $0^{n'}$ maps to $0^n$, $s(x) \equiv s_0 = s(0^n)$ is constant, and $f_x$ remains $d$-local. Because $0^n$ is a NO instance, $C_{B_2}(f_{0^n}) \ge s_0 + 1$, so $s_0 \le U - 1$. Every YES image $z \in Y'$ on the subcube has $C_{B_2}(z) \le s_0 \le U - 1$, so by Theorem 2.2, $|Y'| \le \mathrm{circuitCountBound}(q, U - 1)$. Combining with Theorem 3.4 gives $2^{n - L - d} \le 2^{n' - d} \le |Y'|^d \le (\mathrm{circuitCountBound}(q, U - 1))^d$. $\square$
+*Proof:* Fix all coordinates in $S_{\mathrm{bud}}$ to $0$, leaving $n' \ge n - L \ge 1$ free coordinates. On this subcube, $\mathrm{PARITY}_n$ restricts to $\mathrm{PARITY}_{n'}$, $0^{n'}$ maps to $0^n$, $s(x) \equiv s_0 = s(0^n)$ is constant, and $f_x$ remains $d$-local. Because $0^n$ is a NO instance, $`C_{B_2}(f_{0^n}) \ge s_0 + 1`$, so $s_0 \le U - 1$. Every YES image $z \in Y'$ on the subcube has $`C_{B_2}(z) \le s_0 \le U - 1`$, so by Theorem 2.2, $|Y'| \le \mathrm{circuitCountBound}(q, U - 1)$. Combining with Theorem 3.4 gives $2^{n - L - d} \le 2^{n' - d} \le |Y'|^d \le (\mathrm{circuitCountBound}(q, U - 1))^d$. $\square$
 
 ### 3.5 Lifting Directly to `3-SAT` via 1-Local Tseitin Reduction
 
@@ -208,7 +208,7 @@ For a Boolean matrix $A \in \mathbb{F}_2^{L \times N}$ and $x \in \mathbb{F}_2^N
 
 **Theorem 4.1 (Exact $\mathbb{F}_2$ Linear Hash Isolation) [Lean 4: `KarpDichotomy.lean`, `dotVec_eq_count`, `linear_hash_pair_collisions`, `linear_hash_collision_bound`].**
 Let $N \ge 1$, $Y \subseteq \mathbb{F}_2^N$, and $x \notin Y$.
-1. For any fixed $y \neq x$, flipping one coordinate $i_0$ where $x_{i_0} \neq y_{i_0}$ is a fixed-point-free involution showing $\Pr_{r \in \mathbb{F}_2^N}[\langle r, x \rangle = \langle r, y \rangle] = \frac{1}{2}$, hence over all $2^{LN}$ matrices $A \in \mathbb{F}_2^{L \times N}$, exactly $(2^{N-1})^L$ matrices satisfy $Ax = Ay$.
+1. For any fixed $y \neq x$, flipping one coordinate $i_0$ where $`x_{i_0} \neq y_{i_0}`$ is a fixed-point-free involution showing $\Pr_{r \in \mathbb{F}_2^N}[\langle r, x \rangle = \langle r, y \rangle] = \frac{1}{2}$, hence over all $2^{LN}$ matrices $A \in \mathbb{F}_2^{L \times N}$, exactly $(2^{N-1})^L$ matrices satisfy $Ax = Ay$.
 2. By a union bound over $y \in Y$,
    $$2^L \cdot \left|\{A \in \mathbb{F}_2^{L \times N} \mid \exists y \in Y,\; Ax = Ay\}\right| \le |Y| \cdot 2^{LN}.$$
    In particular, whenever $4|Y| \le 2^L$, at most $1/4$ of all $L$-bit linear hashes map $x$ into $h_A(Y)$.
@@ -218,17 +218,17 @@ Let $N \ge 1$, $Y \subseteq \mathbb{F}_2^N$, and $x \notin Y$.
 Let $\mathrm{trivUnsat3CNF}_{v,m}$ ($v \ge 3, m \ge 8$) be the explicit trivial UNSAT 3-CNF containing all $8$ sign clauses on $(x_0, x_1, x_2)$ padded with $m - 8$ copies of $(x_0 \vee x_0 \vee x_0)$.
 
 **Theorem 4.2 (Unconditional Uniform-Parameter Karp Dichotomy) [Lean 4: `KarpDichotomy.lean`, `uniform_karp_exact_dichotomy`; `LevinHardness.lean`, `uniform_param_karp_forces_explicit_lower_bound`].**
-Let $R$ be any $(v, m)$-uniform exact Karp reduction from `3-SAT` to Exact Total $B_2$-MCSP. For every bin $(v, m)$ with $v \ge 3, m \ge 8$ and every target threshold $T \ge 1$, letting $q = q(v, m)$, $s = s(v, m)$, $f_{\mathrm{triv}} = R_{v,m}(\mathrm{trivUnsat3CNF}_{v,m})$, and $Y = \{f : \mathbb{B}^q \to \mathbb{B} \mid C_{B_2}(f) \le s\}$, **at least one of the following holds unconditionally:**
+Let $R$ be any $(v, m)$-uniform exact Karp reduction from `3-SAT` to Exact Total $B_2$-MCSP. For every bin $(v, m)$ with $v \ge 3, m \ge 8$ and every target threshold $T \ge 1$, letting $q = q(v, m)$, $s = s(v, m)$, $f_{\mathrm{triv}} = R_{v,m}(\mathrm{trivUnsat3CNF}_{v,m})$, and $`Y = \{f : \mathbb{B}^q \to \mathbb{B} \mid C_{B_2}(f) \le s\}`$, **at least one of the following holds unconditionally:**
 
 - **(A) Explicit $B_2$-Circuit Lower Bound:**
   $$C_{B_2}(f_{\mathrm{triv}}) \ge T + 1,$$
-  and every uniform combined family $L_R : \mathbb{B}^{r + q} \to \mathbb{B}$ realizing $f_{\mathrm{triv}}$ on any fixed prefix $\mathrm{pref} \in \mathbb{B}^r$ also satisfies $C_{B_2}(L_R) \ge T + 1$ (since fixing primary inputs never increases $B_2$ circuit size, `restrictMany_sizeLe`).
+  and every uniform combined family $L_R : \mathbb{B}^{r + q} \to \mathbb{B}$ realizing $f_{\mathrm{triv}}$ on any fixed prefix $\mathrm{pref} \in \mathbb{B}^r$ also satisfies $`C_{B_2}(L_R) \ge T + 1`$ (since fixing primary inputs never increases $B_2$ circuit size, `restrictMany_sizeLe`).
 - **(B) Extreme YES-Set Sparsity & One-Sided-Error Hash Compression of `3-SAT`:**
   $s < T$, $|Y| \le \mathrm{circuitCountBound}(q, T - 1)$, every satisfiable $(v, m)$ `3-CNF` satisfies $R_{v,m}(\varphi) \in Y$ (completeness $1$ under every hash $A$), and for every unsatisfiable $(v, m)$ `3-CNF` and every $L$ with $4 \cdot \mathrm{circuitCountBound}(q, T - 1) \le 2^L$, at most $1/4$ of all $L$-bit linear hashes $A \in \mathbb{F}_2^{L \times 2^q}$ collide with $h_A(Y)$.
 
 **Complexity-Theoretic Consequence:** Suppose $R$ runs in polynomial time, so $2^q \le \mathrm{poly}(v, m)$ and $q = O(\log v)$. Choosing $T = v^{3 - \eta}$ (for small $\eta > 0$):
 - If Case (B) holds for all large $v$ on $m \le 8\binom{v}{3}$, then $L = O(T \log(q + T)) = \tilde{O}(v^{3 - \eta})$ bits suffice for a one-sided-error oracle communication protocol compressing `3-SAT` (using succinct $\mathbb{F}_{2^L}$ polynomial evaluation hashes of description length $L$ bits), which collapses $\mathsf{coNP} \subseteq \mathsf{NP/poly}$ and hence $\mathsf{PH} = \Sigma_3^P$ by **Dell–van Melkebeek (STOC 2010 / JACM 2014)**.
-- Otherwise Case (A) holds infinitely often, producing an explicit $\mathsf{E}$-computable Boolean function family $f_{\mathrm{triv}}$ with **exponential** $B_2$-circuit lower bound $C_{B_2}(f_{\mathrm{triv}}) > v^{3-\eta} = 2^{\Omega(q)}$ — vastly beyond the 70-year world record of $(3 + 1/86)q - o(q)$ (Li–Yang 2022).
+- Otherwise Case (A) holds infinitely often, producing an explicit $\mathsf{E}$-computable Boolean function family $f_{\mathrm{triv}}$ with **exponential** $B_2$-circuit lower bound $`C_{B_2}(f_{\mathrm{triv}}) > v^{3-\eta} = 2^{\Omega(q)}`$ — vastly beyond the 70-year world record of $(3 + 1/86)q - o(q)$ (Li–Yang 2022).
 
 ### 4.3 Constant-Gap One-Clause Sensitivity & Clause-Table Counterexample
 
@@ -261,7 +261,7 @@ A Boolean function $f : \mathbb{B}^m \to \mathbb{B}$ is **coordinate-pair rich**
 - **Affine Pair Test $R_t(f)$ (`AffineMaps.lean`, `R_t`):** $R_t(f)$ holds if for every $m \ge n - t$ and every injective affine map $\varphi : \mathbb{F}_2^m \hookrightarrow \mathbb{F}_2^n$, $\mathrm{CoordPairRich}(f \circ \varphi)$ holds.
 - **Theorem I-v8A & Slope-Two Necessity [Lean 4: `AffineGateElim.lean`, `theorem_I_v8A`, `slope_two_necessity`]:** Each affine hyperplane substitution eliminates at least $3$ gates (`affine_elim_three_gates`) in a minimal reduced circuit, yielding by induction on $t$:
   $$R_t(f) \;\wedge\; t + 2 \le n \implies C_{B_2}(f) \ge 2n + t - 2.$$
-  In particular, for every $n \ge 5$, $C_{B_2}(f) \le 2n \implies \neg R_3(f)$.
+  In particular, for every $n \ge 5$, $`C_{B_2}(f) \le 2n \implies \neg R_3(f)`$.
 
 ### 5.2 Exact Structural Ceiling ($t + 6 \le n$) & Impossibility for $n \le 5$
 
@@ -304,11 +304,11 @@ $$C_{B_2}(\mathrm{witness7}) \ge 12.$$
 
 | Problem / Reduction Class | Status (as of 2026) | Key Result / Barrier |
 |---|---|---|
-| **Total $B_2$-MCSP** under $\mathrm{NC}^0$ or $O(n^{1/2-\varepsilon})$-time local reductions | **Unconditionally NOT $\mathsf{NP}$-hard** | Murray–Williams (2015/2017); generalized & machine-verified in **[`LocalReductionBarrier.lean`](McspLean/LocalReductionBarrier.lean)** |
-| **Total $B_2$-MCSP** at small size $s(q) = O(q/\log q)$ | **Unconditionally in $\mathsf{P}$** | Exhaustive search verified in **[`CircuitCounting.lean`](McspLean/CircuitCounting.lean)** |
-| **Total $B_2$-MCSP** at linear size $s(q) = c \cdot q$ | **In $\mathsf{DTIME}(N^{O(\log\log N)})$** (not $\mathsf{NP}$-hard under poly-time reductions unless ETH fails) | Verified search bound in **[`CircuitCounting.lean`](McspLean/CircuitCounting.lean)** |
-| **Total $B_2$-MCSP** under uniform-parameter Karp reductions | **OPEN** (implies $\mathsf{coNP} \subseteq \mathsf{NP/poly}$ OR $\mathsf{E} \not\subseteq \mathsf{SIZE}_{B_2}(2^{\delta n})$) | Kabanets–Cai (2000), Dell–van Melkebeek (2014); exact dichotomy verified in **[`KarpDichotomy.lean`](McspLean/KarpDichotomy.lean)** |
-| **Total $B_2$-MCSP** under general $\le_m^p$ or $\le_{tt}^p$ reductions | **OPEN** (YES $\implies \mathsf{EXP} \neq \mathsf{ZPP}$; NO $\implies \mathsf{P} \neq \mathsf{NP}$) | Murray–Williams (2015/2017), Hitchcock–Pavan (2015); $\mathsf{P} = \mathsf{NP}$ converse verified in **[`KarpDichotomy.lean`](McspLean/KarpDichotomy.lean)** |
+| **Total $B_2$-MCSP** under $\mathrm{NC}^0$ or $O(n^{1/2-\varepsilon})$-time local reductions | **Unconditionally NOT $\mathsf{NP}$-hard** | Murray–Williams (2015/2017); generalized & machine-verified in **[`LocalReductionBarrier.lean`](../McspLean/LocalReductionBarrier.lean)** |
+| **Total $B_2$-MCSP** at small size $s(q) = O(q/\log q)$ | **Unconditionally in $\mathsf{P}$** | Exhaustive search verified in **[`CircuitCounting.lean`](../McspLean/CircuitCounting.lean)** |
+| **Total $B_2$-MCSP** at linear size $s(q) = c \cdot q$ | **In $\mathsf{DTIME}(N^{O(\log\log N)})$** (not $\mathsf{NP}$-hard under poly-time reductions unless ETH fails) | Verified search bound in **[`CircuitCounting.lean`](../McspLean/CircuitCounting.lean)** |
+| **Total $B_2$-MCSP** under uniform-parameter Karp reductions | **OPEN** (implies $\mathsf{coNP} \subseteq \mathsf{NP/poly}$ OR $`\mathsf{E} \not\subseteq \mathsf{SIZE}_{B_2}(2^{\delta n})`$) | Kabanets–Cai (2000), Dell–van Melkebeek (2014); exact dichotomy verified in **[`KarpDichotomy.lean`](../McspLean/KarpDichotomy.lean)** |
+| **Total $B_2$-MCSP** under general $\le_m^p$ or $\le_{tt}^p$ reductions | **OPEN** (YES $\implies \mathsf{EXP} \neq \mathsf{ZPP}$; NO $\implies \mathsf{P} \neq \mathsf{NP}$) | Murray–Williams (2015/2017), Hitchcock–Pavan (2015); $\mathsf{P} = \mathsf{NP}$ converse verified in **[`KarpDichotomy.lean`](../McspLean/KarpDichotomy.lean)** |
 | **Total $B_2$-MCSP** under oracle-independent $\le_T^p$ reductions | **Unconditionally NOT $\mathsf{NP}$-hard** (unless $\mathsf{P} = \mathsf{NP}$) | Hirahara–Watanabe (CCC 2016) |
 | **Total $B_2$-MCSP** under parametrically honest $\le_T^p$ reductions | **OPEN** (implies $\mathsf{E}$ circuit lower bounds) | Saks–Santhanam (CCC 2020) |
 | **Partial MCSP** ($\mathrm{MCSP}^*$) under $\le_m^{\mathsf{BPP}}$ | **$\mathsf{NP}$-complete** | Hirahara (FOCS 2022); Ilango (SICOMP 2024) |
@@ -329,17 +329,17 @@ All proofs reside in `McspLean/` (Lean 4 `v4.36.0`, zero external dependencies /
 
 | Module | Lines | Core Formalized Results |
 |---|---:|---|
-| [`McspLean/B2Circuit.lean`](McspLean/B2Circuit.lean) | 642 | $B_2$ basis (`Op2`), `Circuit n g`, `SizeLe`/`SizeGe`, `elimGate`, `sum_fanout` |
-| [`McspLean/AndPadding.lean`](McspLean/AndPadding.lean) | 406 | Exact AND-padding identity: `andPad_sizeLe`, `andPad_sizeGe` |
-| [`McspLean/AffinePairTest.lean`](McspLean/AffinePairTest.lean) | 1,130 | 2-bit dichotomy, `Reduced` circuits, `starting_bound` ($2m - 2$) |
-| [`McspLean/AffineMaps.lean`](McspLean/AffineMaps.lean) | 1,040 | `AffineEmb`, `substEmb`, `R_t`, `restrictPrimary`, `inlinePrimaryParity` |
-| [`McspLean/AffineGateElim.lean`](McspLean/AffineGateElim.lean) | 1,536 | 3-gate Demenkov–Kulikov step, `theorem_I_v8A` ($2n + t - 2$), `slope_two_necessity` |
-| [`McspLean/LevinHardness.lean`](McspLean/LevinHardness.lean) | 866 | `sizeLe_hamming`, `badClauseTable`, `constant_gap_one_clause_sensitivity`, `uniform_param_karp_forces_explicit_lower_bound` |
-| [`McspLean/FiniteR0Impossibility.lean`](McspLean/FiniteR0Impossibility.lean) | 1,036 | `no_R0_of_pigeonhole_bound`, `no_four_input_R0`, `no_five_input_R0` |
-| [`McspLean/CircuitCounting.lean`](McspLean/CircuitCounting.lean) | 556 | `allCircuitsLe`, `circuitCountBound`, `card_sizeLe_funcs_le`, `shannon_hard_function_exists`, `shannon_exponential_lb`, `decideMCSP_eq_true_iff` |
-| [`McspLean/LocalReductionBarrier.lean`](McspLean/LocalReductionBarrier.lean) | 1,942 | `am_gm_nat`, `forcedCount_sum_eq`, `ppz_isolated_bound`, `d_local_parity_image_lb`, `local_reduction_parity_to_mcsp_barrier`, `parityTo3SAT_iff_parity`, `local_reduction_3sat_to_mcsp_barrier`, `local_reduction_3sat_impossible` |
-| [`McspLean/KarpDichotomy.lean`](McspLean/KarpDichotomy.lean) | 468 | `dotVec_eq_count`, `linear_hash_pair_collisions`, `linear_hash_collision_bound`, `uniform_karp_exact_dichotomy`, `decidable_3sat_implies_mcsp_karp_complete` |
-| [`McspLean/SharpR0Boundary.lean`](McspLean/SharpR0Boundary.lean) | 615 | `no_two_input_R0`, `no_three_input_R0`, `no_R0_le_five`, `R_t_requires_six_remaining`, `R_t_zero_of_all_squares`, `witness7_R0`, `witness7_sizeGe_12` |
+| [`McspLean/B2Circuit.lean`](../McspLean/B2Circuit.lean) | 642 | $B_2$ basis (`Op2`), `Circuit n g`, `SizeLe`/`SizeGe`, `elimGate`, `sum_fanout` |
+| [`McspLean/AndPadding.lean`](../McspLean/AndPadding.lean) | 406 | Exact AND-padding identity: `andPad_sizeLe`, `andPad_sizeGe` |
+| [`McspLean/AffinePairTest.lean`](../McspLean/AffinePairTest.lean) | 1,130 | 2-bit dichotomy, `Reduced` circuits, `starting_bound` ($2m - 2$) |
+| [`McspLean/AffineMaps.lean`](../McspLean/AffineMaps.lean) | 1,040 | `AffineEmb`, `substEmb`, `R_t`, `restrictPrimary`, `inlinePrimaryParity` |
+| [`McspLean/AffineGateElim.lean`](../McspLean/AffineGateElim.lean) | 1,536 | 3-gate Demenkov–Kulikov step, `theorem_I_v8A` ($2n + t - 2$), `slope_two_necessity` |
+| [`McspLean/LevinHardness.lean`](../McspLean/LevinHardness.lean) | 866 | `sizeLe_hamming`, `badClauseTable`, `constant_gap_one_clause_sensitivity`, `uniform_param_karp_forces_explicit_lower_bound` |
+| [`McspLean/FiniteR0Impossibility.lean`](../McspLean/FiniteR0Impossibility.lean) | 1,036 | `no_R0_of_pigeonhole_bound`, `no_four_input_R0`, `no_five_input_R0` |
+| [`McspLean/CircuitCounting.lean`](../McspLean/CircuitCounting.lean) | 556 | `allCircuitsLe`, `circuitCountBound`, `card_sizeLe_funcs_le`, `shannon_hard_function_exists`, `shannon_exponential_lb`, `decideMCSP_eq_true_iff` |
+| [`McspLean/LocalReductionBarrier.lean`](../McspLean/LocalReductionBarrier.lean) | 1,942 | `am_gm_nat`, `forcedCount_sum_eq`, `ppz_isolated_bound`, `d_local_parity_image_lb`, `local_reduction_parity_to_mcsp_barrier`, `parityTo3SAT_iff_parity`, `local_reduction_3sat_to_mcsp_barrier`, `local_reduction_3sat_impossible` |
+| [`McspLean/KarpDichotomy.lean`](../McspLean/KarpDichotomy.lean) | 468 | `dotVec_eq_count`, `linear_hash_pair_collisions`, `linear_hash_collision_bound`, `uniform_karp_exact_dichotomy`, `decidable_3sat_implies_mcsp_karp_complete` |
+| [`McspLean/SharpR0Boundary.lean`](../McspLean/SharpR0Boundary.lean) | 615 | `no_two_input_R0`, `no_three_input_R0`, `no_R0_le_five`, `R_t_requires_six_remaining`, `R_t_zero_of_all_squares`, `witness7_R0`, `witness7_sizeGe_12` |
 | **Total** | **10,237** | **Zero `sorry`, zero `axiom`, zero `native_decide`, zero warnings** |
 
 ### Reproducing the Verification
