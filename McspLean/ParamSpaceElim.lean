@@ -1284,7 +1284,7 @@ private theorem param_potential_affine_disperser :
     have hrec := ih (d + r') d rfl (fun z => f (ψ.eval z)) (affineDisperser_restrict hD ψ) m' g' pc' hc'
     omega
 
-/-- **World-First Machine-Verified `3n - 4d + 1` Unrestricted $B_2$ Circuit Lower Bound:**
+/-- **Machine-Verified `3n - 4d + 1` Unrestricted $B_2$ Circuit Lower Bound:**
     Every `d`-dimensional affine disperser `f : 𝔽₂ⁿ → {0, 1}` (`d ≤ n`) requires at least
     `3n - 4d + 1` gates over the full binary basis $B_2$ (written in subtraction-free form
     `3 * n + 1 ≤ g + 4 * d`). -/
@@ -1467,7 +1467,10 @@ private theorem param_potential_periodFree_disperser :
 
 /-- **Strengthened `3n - 2d - 1` Unrestricted $B_2$ Circuit Lower Bound:**
     Every `d`-dimensional period-free disperser `f : 𝔽₂ⁿ → {0, 1}` (`1 ≤ d ≤ n`) satisfies
-    `3 * n ≤ g + 2 * d + 1`, i.e. **`C_{B_2}(f) ≥ 3n - 2d - 1`** (exact equality at `n = d = 2`). -/
+    `3 * n ≤ g + 2 * d + 1`, i.e. **`C_{B_2}(f) ≥ 3n - 2d - 1`**.
+    The hypothesis is inhabited and the bound is attained at full dimension `d = n = 2m` by the
+    inner-product function (`innerProduct_periodFreeDisperser`, `innerProduct_sizeGe`); no instance
+    with `d < n` is formalized in this library. -/
 theorem theorem_periodFree_disperser_3n_minus_2d {n d : Nat} (hd1 : 1 ≤ d) (hd : d ≤ n)
     {f : (Fin n → Bool) → Bool} (hD : PeriodFreeDisperser d f) :
     ∀ g (c : Circuit n g), c.Computes f → 3 * n ≤ g + 2 * d + 1 := by
@@ -2328,5 +2331,65 @@ theorem innerProduct_affineDisperser (m : Nat) :
       rw [← Nat.pow_add, show (m + 1) + (m + 1) = 2 * m + 2 by omega, Nat.pow_add, Nat.mul_comm]
     have hpos : 1 ≤ 2 ^ (2 * m) := Nat.one_le_pow (2 * m) 2 (by omega)
     omega
+
+/-! ### Non-Vacuity & Tightness of the Period-Free Disperser Bound at Full Dimension (`d = n`) -/
+
+/-- At full dimension `d = n`, the period-free disperser property is just period-freeness:
+    every `AffineEmb n n` is an affine bijection and transports translation periods. -/
+theorem periodFreeDisperser_of_periodFree {n : Nat} {f : (Fin n → Bool) → Bool}
+    (hpf : PeriodFree f) : PeriodFreeDisperser n f := by
+  intro ψ v hv
+  have hshift : ∀ y : Fin n → Bool, ψ.eval (xorVec y v) =
+      xorVec (ψ.eval y) (xorVec (ψ.eval v) (ψ.eval (zeroVec n))) := by
+    intro y
+    funext r
+    have h := ψ.affine y v (zeroVec n) r
+    have harg : (fun i => (y i ^^ v i) ^^ zeroVec n i) = xorVec y v := by
+      funext i; simp [xorVec, zeroVec]
+    rw [harg] at h
+    rw [h]
+    simp only [xorVec, Bool.xor_assoc]
+  have hw : xorVec (ψ.eval v) (ψ.eval (zeroVec n)) ≠ zeroVec n := by
+    intro hw0
+    exact hv (ψ.inj v (zeroVec n) ((xorVec_eq_zero_iff _ _).mp hw0))
+  rcases hpf _ hw with ⟨z, hz⟩
+  rcases affineEmb_surj_of_ge (Nat.le_refl n) ψ z with ⟨y, hy⟩
+  refine ⟨y, ?_⟩
+  show f (ψ.eval (xorVec y v)) ≠ f (ψ.eval y)
+  rw [hshift y, hy]
+  exact hz
+
+/-- The inner-product function $I_m$ has no nonzero translation period
+    (non-degeneracy of the symplectic polar form `sympForm m`). -/
+theorem innerProduct_periodFree (m : Nat) : PeriodFree (innerProduct m) := by
+  intro v hv
+  rcases sympForm_nondeg m v hv with ⟨w, hw⟩
+  have hpol := innerProduct_polar m (zeroVec (2 * m)) w v
+  rw [hw] at hpol
+  by_cases h0 : innerProduct m (xorVec (zeroVec (2 * m)) v) = innerProduct m (zeroVec (2 * m))
+  · refine ⟨xorVec (zeroVec (2 * m)) w, fun heq => ?_⟩
+    rw [heq, h0] at hpol
+    generalize innerProduct m (zeroVec (2 * m)) = a at hpol
+    generalize innerProduct m (xorVec (zeroVec (2 * m)) w) = b at hpol
+    cases a <;> cases b <;> exact absurd hpol (by decide)
+  · exact ⟨zeroVec (2 * m), h0⟩
+
+/-- **Non-vacuity of `PeriodFreeDisperser` (`innerProduct_periodFreeDisperser`):**
+    $I_m$ is a full-dimensional (`d = n = 2m`) period-free disperser. -/
+theorem innerProduct_periodFreeDisperser (m : Nat) :
+    PeriodFreeDisperser (2 * m) (innerProduct m) :=
+  periodFreeDisperser_of_periodFree (innerProduct_periodFree m)
+
+/-- **Exact $B_2$ Complexity of Inner Product (`innerProduct_sizeGe`):**
+    `theorem_periodFree_disperser_3n_minus_2d` at `d = n = 2m` gives `C_{B_2}(I_m) ≥ 2m - 1`,
+    matching `innerProduct_sizeLe`, so `C_{B_2}(I_m) = 2m - 1 = n - 1` exactly. This coincides with
+    the elementary `n - 1` bound for functions depending on all `n` inputs; its role here is to
+    show that the period-free disperser bound is non-vacuous and tight at full dimension. -/
+theorem innerProduct_sizeGe (m : Nat) (hm : 1 ≤ m) :
+    Circuit.SizeGe (innerProduct m) (2 * m - 1) := by
+  intro g c hcomp
+  have h := theorem_periodFree_disperser_3n_minus_2d (n := 2 * m) (d := 2 * m) (by omega)
+    (Nat.le_refl _) (innerProduct_periodFreeDisperser m) g c hcomp
+  omega
 
 end McspLean

@@ -1,5 +1,8 @@
 # Version 17 Monograph — Part Ib (§3.7–§3.9): Shannon-Scale Expanders, Sharp Finite Rₜ Boundary, & Mechanized Counting
 
+> [!IMPORTANT]
+> **Archived notes — read together with [Scope & Errata](../README.md#scope--errata).** Only statements that name a Lean theorem are machine-checked, and only exactly as stated in Lean. All other claims here are unverified prose.
+
 [← Part Ia (§3.1–§3.6)](./Part_Ia_Algorithmic_and_Affine_Bounds.md) · [Master Overview](../MCSP_Compressed_Fourier_Dictionary_Lifting_Roadmap_v17_Master.md) · [Next: Parts II–III (§4–§5) →](./Parts_II_to_III_Lifting_and_Embeddings.md)
 
 ---

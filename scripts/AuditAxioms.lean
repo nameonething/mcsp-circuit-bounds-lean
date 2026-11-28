@@ -68,6 +68,8 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.exists_3n_hard_via_affine_disperser
 #print axioms McspLean.innerProduct_sizeLe
 #print axioms McspLean.innerProduct_affineDisperser
+#print axioms McspLean.innerProduct_periodFreeDisperser
+#print axioms McspLean.innerProduct_sizeGe
 
 -- 6. Grouped Reed-Muller Rank Soundness & Griesmer Blocking Bound
 #print axioms McspLean.fullRMRank_implies_sizeGe
@@ -86,6 +88,9 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.exists_305n_hard_via_quad_disperser
 #print axioms McspLean.quad_extractor_hamming_ball_305n_log
 #print axioms McspLean.quad_extractor_hamming_ball_305n
+#print axioms McspLean.quadExtractor_succ
+#print axioms McspLean.quad_extractor_exists
+#print axioms McspLean.exists_305n_hard_hamming_ball
 #print axioms McspLean.Kraft.symmetric_ceiling
 #print axioms McspLean.Kraft.fixed_drops_cannot_reach_103
 
@@ -97,6 +102,7 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.local_reduction_3sat_impossible
 #print axioms McspLean.uniform_karp_exact_dichotomy
 #print axioms McspLean.decidable_3sat_implies_mcsp_karp_complete
+#print axioms McspLean.uniformParamKarpReduction_exists
 #print axioms McspLean.theorem_4_mcsp_degree_rank
 #print axioms McspLean.theorem_4_affine_budget_linear_log
 #print axioms McspLean.theorem_4_fixed_count_degree_rank

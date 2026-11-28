@@ -77,6 +77,50 @@ theorem nodup_length_le_of_cover' {α β : Type} [DecidableEq α]
   classical
   exact nodup_length_le_of_cover eval L C hnd hcov
 
+/-- Pigeonhole surjectivity: an injective affine map `𝔽₂ᵐ → 𝔽₂ⁿ` with `n ≤ m` hits every target
+    (so `m = n` and the map is an affine bijection). -/
+theorem affineEmb_surj_of_ge {m n : Nat} (hmn : n ≤ m) (φ : AffineEmb m n) :
+    ∀ target : Fin n → Bool, ∃ y : Fin m → Bool, φ.eval y = target := by
+  intro target
+  exact Classical.byContradiction (fun hno => by
+    let U_m := allAssignments m
+    let img := U_m.map φ.eval
+    have himg_nd : img.Nodup := by
+      have hgen : ∀ l : List (Fin m → Bool), l.Nodup → (l.map φ.eval).Nodup := by
+        intro l hl; induction l with
+        | nil => simp
+        | cons a tl ih =>
+          rw [List.nodup_cons] at hl
+          simp only [List.map_cons, List.nodup_cons, List.mem_map]
+          exact ⟨fun ⟨y, hy, heq⟩ => hl.1 (φ.inj y a heq ▸ hy), ih hl.2⟩
+      exact hgen U_m (nodup_allAssignments m)
+    let withoutTarget := (allAssignments n).filter (fun z => z != target)
+    have hcov : ∀ z ∈ img, ∃ w ∈ withoutTarget, id w = z := by
+      intro z hz
+      rcases List.mem_map.mp hz with ⟨y, _, rfl⟩
+      have hne : φ.eval y ≠ target := fun h => hno ⟨y, h⟩
+      exact ⟨φ.eval y, List.mem_filter.mpr ⟨mem_allAssignments n _, by simp [bne_iff_ne, hne]⟩, rfl⟩
+    have hle := nodup_length_le_of_cover id img withoutTarget himg_nd hcov
+    have hlen_img : img.length = 2 ^ m := by rw [List.length_map, allAssignments_length]
+    have hlen_wt : withoutTarget.length + 1 = 2 ^ n := by
+      have hmem : target ∈ allAssignments n := mem_allAssignments n target
+      rcases list_split_mem target (allAssignments n) hmem with ⟨lA, lB, hsplit⟩
+      have hnd := (nodup_append_iff lA (target :: lB)).mp (hsplit ▸ nodup_allAssignments n)
+      have hnotB := (List.nodup_cons.mp hnd.2.1).1
+      have hnotA : target ∉ lA := fun h => hnd.2.2 target h List.mem_cons_self
+      have hfA : lA.filter (fun z => z != target) = lA := List.filter_eq_self.mpr (fun z hz => by
+        simp [bne_iff_ne]; exact fun h => hnotA (h ▸ hz))
+      have hfB : lB.filter (fun z => z != target) = lB := List.filter_eq_self.mpr (fun z hz => by
+        simp [bne_iff_ne]; exact fun h => hnotB (h ▸ hz))
+      have h1 : withoutTarget = lA ++ lB := by
+        simp only [withoutTarget, hsplit, List.filter_append, List.filter_cons, bne_self_eq_false,
+          Bool.false_eq_true, ↓reduceIte, hfA, hfB]
+      have h2 : lA.length + lB.length + 1 = 2 ^ n := by
+        rw [← allAssignments_length n, hsplit, List.length_append, List.length_cons]; omega
+      rw [h1, List.length_append]; omega
+    have hpow : 2 ^ n ≤ 2 ^ m := Nat.pow_le_pow_right (by omega) hmn
+    omega)
+
 /-! ### Complete Enumeration of All `B₂` Circuits -/
 
 def allBools : List Bool := [false, true]
