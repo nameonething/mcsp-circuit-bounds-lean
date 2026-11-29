@@ -21,9 +21,9 @@ The Version 17 research notes and roadmap that preceded the monograph are no lon
 
 ## Editing the monograph
 
-The chapter pages are generated. Edit the [single-file master](monograph/master/README.md), or a report in `research/reports/` for a change to Part 10, then run:
+The pages under `monograph/parts/` are the monograph. Edit them directly, then run:
 
 ~~~sh
-python scripts/check_monograph.py --write-reader   # regenerate the pages
+python scripts/check_monograph.py --write-reader   # refresh navigation and the contents page
 python scripts/check_monograph.py                  # check links, equations and manifests
 ~~~

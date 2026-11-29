@@ -25,8 +25,10 @@ The README and the [verification ledger](docs/monograph/verification.md) state t
 
 ## Documentation
 
-- **The monograph pages are generated.** Do not edit `docs/monograph/parts/`, the `sources-*.md` pages in `docs/monograph/master/`, or `docs/monograph/README.md`. Edit the [single-file master](docs/monograph/master/README.md), then run `python3 scripts/check_monograph.py --write-reader`.
-- **Part 10 comes from the reports.** To change it, edit the report in `research/reports/` and update that folder's `SHA256SUMS`.
+- **The monograph is the set of pages under `docs/monograph/parts/`.** Edit them directly. Each page begins and ends with a navigation block between `<!-- navigation:start -->` and `<!-- navigation:end -->`. Leave those blocks and `docs/monograph/README.md` to the script: run `python3 scripts/check_monograph.py --write-reader` after adding, splitting or retitling a page.
+- **A page may hold at most 850 formulas.** GitHub stops rendering equations once a page uses up a fixed budget, so the check fails above that count. Move part of a long page to a new `page-N.md` in the folder of its part.
+- **The source pages are pinned.** The four pages in `docs/monograph/sources/` hold the 76 embedded files, whose digests are listed in `research/embedded-sources.sha256`.
+- **Part 10 lists the reports.** To change a report, edit it in `research/reports/` and update that folder's `SHA256SUMS`.
 - **Links and anchors are checked** in every Markdown file in the repository.
 - **Equations follow GitHub's renderer.** Write inline math as `$x$`, or with backtick-protected delimiters next to a word, punctuation or TeX punctuation. Use a `math` fence for display equations, `\lt` in place of `<`, and `\mathrm{...}` in place of `\operatorname{...}`.
 

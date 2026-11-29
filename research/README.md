@@ -35,7 +35,7 @@ Each row pairs the reports on one question with the program that replays its fin
 
 The statements, tables, diagrams and citations of the sixteen reports come from the original authoring text and layout data. [Edition inventory and source hashes](reports/index.json)
 
-The replay catalog records each filename and SHA-256 digest. For archive-derived groups it also records the original ZIP's hash and the original paths and digests of guides and manifests changed for this Markdown edition. The program inputs and finite witness data retain their native formats. The report manifest covers all sixteen Markdown research reports. The embedded-source manifest covers the 76 files in the first eight parts of the master. [Replay catalog](replays/index.json) · [Report hashes](reports/SHA256SUMS) · [Embedded-source hashes](embedded-sources.sha256)
+The replay catalog records each filename and SHA-256 digest. For archive-derived groups it also records the original ZIP's hash and the original paths and digests of guides and manifests changed for this Markdown edition. The program inputs and finite witness data retain their native formats. The report manifest covers all sixteen Markdown research reports. The embedded-source manifest covers the 76 files cited by the first eight parts of the monograph. [Replay catalog](replays/index.json) · [Report hashes](reports/SHA256SUMS) · [Embedded-source hashes](embedded-sources.sha256)
 
 ## Reproduction
 
