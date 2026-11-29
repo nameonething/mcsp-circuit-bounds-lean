@@ -1,0 +1,98 @@
+[
+  {
+    "file": "Additive-generation-and-the-MCSP-open-questions.md",
+    "sections": 14,
+    "replay": "records-and-quadratics",
+    "source_sha256": "a62152bf47260cecc339623d54a7fa02f522f33b9447be96731fe55c126f7b68"
+  },
+  {
+    "file": "Minimum-circuits-for-code-membership.md",
+    "sections": 16,
+    "replay": "code-membership",
+    "source_sha256": "fc09b21430bf367684c0c26af3d130845fe00981f3455c755d4863dd98f46397"
+  },
+  {
+    "file": "Affine-decoder-costs-and-one-table-MCSP.md",
+    "sections": 16,
+    "replay": "affine-records",
+    "source_sha256": "ee35d0d2db2ceddb157ff13f6642d8d717bcaa924a3bce75439c9db8679a6f14"
+  },
+  {
+    "file": "Multiplexers-graph-masks-and-MCSP-evidence.md",
+    "sections": 19,
+    "replay": "circuit-evidence",
+    "source_sha256": "a8cdb438741da3dcba626191c795bb6f074c750b256944083955b2ba1a4414b0"
+  },
+  {
+    "file": "Linear-specifications-and-circuit-evidence.md",
+    "sections": 21,
+    "replay": "exact-multiplexer",
+    "source_sha256": "3958d4eda899db03fcc8dc61ad315e22cef4b20e99f04685a0ea63d2efa561c3"
+  },
+  {
+    "file": "Exact-size-of-the-eight-data-multiplexer.md",
+    "sections": 6,
+    "replay": "exact-multiplexer",
+    "source_sha256": "6d999cf46d5e18aa29f66cba198e099a40b30d03f3f8cee96ba52fd96f57b79b"
+  },
+  {
+    "file": "Exact-size-with-one-multiplexer-datum-fixed.md",
+    "sections": 8,
+    "replay": "masked-keys",
+    "source_sha256": "f0d0120217e938dbd4755c4c4cb6786c2e86ee7456a5fc88773a2ccc4df63b42"
+  },
+  {
+    "file": "Exact-gate-counts-for-all-6561-multiplexer-restrictions.md",
+    "sections": 12,
+    "replay": "masked-keys",
+    "source_sha256": "3bdb3208c0803e68c613d9fb1117605e29346a4560dbd1a1b656cb1196e6c197"
+  },
+  {
+    "file": "Recovering-completions-from-masked-key-observations.md",
+    "sections": 16,
+    "replay": "masked-keys",
+    "source_sha256": "cc55666ca763b06503c500a3c1b5c79bb898b030b71231873cda1ffabf21eda6"
+  },
+  {
+    "file": "Parity-clauses-and-affine-extraction.md",
+    "sections": 7,
+    "replay": "masked-keys",
+    "source_sha256": "242c1fa4e00279597fcce237765426d881012908f59b61aa3e7a4bd4a0787737"
+  },
+  {
+    "file": "Finding-the-inputs-of-a-hidden-circuit.md",
+    "sections": 19,
+    "replay": "hidden-support",
+    "source_sha256": "949a430f4e46ccdec586f016150d272dd5c525bb2174c67d7e6973c956594067"
+  },
+  {
+    "file": "Recovering-covers-from-compressed-circuit-inputs.md",
+    "sections": 20,
+    "replay": "cover-recovery",
+    "source_sha256": "2f47a31ee042348db7b3a13c80e609dfbc64a3b33a1093f093a271c3bb257c9f"
+  },
+  {
+    "file": "Graph-access-lower-bounds-for-one-MCSP-table.md",
+    "sections": 12,
+    "replay": "graph-cutoffs",
+    "source_sha256": "ffac1a42f3f8069837d053ce21c4a2f6c32ad97906ef07c333255fa9dec566fc"
+  },
+  {
+    "file": "Extracting-covers-from-nonlinear-addresses.md",
+    "sections": 14,
+    "replay": "graph-cutoffs",
+    "source_sha256": "9ea4280ae712e2f4824e90dbda8d86d8186e036a4a05608cd84df2b581b878b8"
+  },
+  {
+    "file": "Global-graph-queries-and-polynomial-mask-bounds.md",
+    "sections": 14,
+    "replay": "global-queries",
+    "source_sha256": "fc12dbdfc49158fcec518b69143398e35a57137044966a3acc82fe76e41d9534"
+  },
+  {
+    "file": "Hard-restrictions-for-ordinary-MCSP.md",
+    "sections": 17,
+    "replay": "hard-restrictions",
+    "source_sha256": "2ccb347456239c351aeeac35753f2be6519b6841cd855a60bea35f555009ea0c"
+  }
+]
