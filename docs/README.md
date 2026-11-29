@@ -1,32 +1,26 @@
 # Documentation
 
-[Repository overview](../README.md)
+[← Repository overview](../README.md)
 
-| Document | What it covers |
-|---|---|
-| [Monograph](monograph/README.md) | *Levin’s question and the Minimum Circuit Size Problem.* The ordinary circuit model, the all-budgets graph theorems, and the remaining single-budget and general hardness questions. |
-| [Verification ledger](monograph/verification.md) | Lean theorems, written arguments, finite evidence and open problems, claim by claim. |
-| [`McspLean` library reference](lean-library.md) | What the circuit library formalizes, the scope of each headline theorem, and the module index. |
-| [Research reports and replays](../research/README.md) | The sixteen reports, the replay programs and the LRAT certificates. |
-| [Version 17 archive](archive/v17/README.md) | The earlier research notes and roadmap, with their scope and errata. |
+| | What it is | Read it when you want… |
+|---|---|---|
+| 📖 | **[Monograph](monograph/README.md)** | the mathematics: the question, the constructions and the proofs |
+| ✅ | **[Verification ledger](monograph/verification.md)** | to know whether a claim is a Lean theorem, a written proof, a computation or open |
+| 🧮 | **[Lean library reference](lean-library.md)** | the exact scope of each formal result and an index of the modules |
+| 🔁 | **[Reports and replays](../research/README.md)** | the supporting studies and the programs that reproduce their checks |
+| 🗄️ | **[Archive](archive/v17/README.md)** | the earlier Version 17 notes, kept for the record with their errata |
 
-## Reading the monograph
+## Three good starting points
 
-The monograph is published as [pages that GitHub renders](monograph/README.md), each linked to the previous and the next. Three entry points:
+1. [The question, the circuit model and the main implications](monograph/chapters/00-question-and-circuit-model.md)
+2. [What the later proofs settle](monograph/chapters/09-what-the-later-proofs-settle.md)
+3. [Open proof obligations](monograph/chapters/11-open-proof-obligations.md)
 
-- [The question, the circuit model and the main implications](monograph/chapters/00-question-and-circuit-model.md)
-- [Part 9. What the later proofs settle](monograph/chapters/09-what-the-later-proofs-settle.md)
-- [Open proof obligations](monograph/chapters/11-open-proof-obligations.md)
+## Editing the monograph
 
-The pages are generated from one [single-file master](monograph/single-file/README.md), which is too large for GitHub to preview. The 76 original source files embedded in it are browsable [by source directory](monograph/README.md#embedded-sources-and-certificates).
-
-## Editing
-
-Edit the single-file master, or a standalone report for a change to Part 10, then regenerate the pages and run the checks:
+The chapter pages are generated. Edit the [single-file master](monograph/single-file/README.md), or a report in `research/reports/` for a change to Part 10, then run:
 
 ~~~sh
-python scripts/check_monograph.py --write-reader
-python scripts/check_monograph.py
+python scripts/check_monograph.py --write-reader   # regenerate the pages
+python scripts/check_monograph.py                  # check links, equations and manifests
 ~~~
-
-The check verifies every local link, anchor and equation convention in the repository’s Markdown, along with the source, report and replay manifests.

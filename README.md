@@ -1,111 +1,144 @@
-# MCSP circuit bounds in Lean 4
+<div align="center">
+
+# MCSP Circuit Bounds
+
+### How small can a Boolean circuit be — and how hard is it to find out?
+
+Machine-checked circuit lower bounds in Lean 4, and a research monograph on Levin’s question.
 
 [![Lean 4 Build & Axiom Audit](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](./lean-toolchain)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero%20(no%20Mathlib)-brightgreen)](./lakefile.toml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)](./LICENSE)
 
-A zero-dependency Lean 4 formalization of lower bounds for unrestricted Boolean circuits over the full binary basis $`B_2`$, together with a research monograph on **Levin's question**: whether the Minimum Circuit Size Problem (MCSP) is NP-complete. The repository also holds the research reports behind the monograph and the programs that reproduce its finite checks.
+**[📖 Read the monograph](docs/monograph/README.md)** &nbsp;·&nbsp;
+**[✅ What Lean verifies](docs/monograph/verification.md)** &nbsp;·&nbsp;
+**[🧮 Lean library](docs/lean-library.md)** &nbsp;·&nbsp;
+**[🔁 Reproduce](research/README.md)**
 
-**Levin's question remains open.** Each result here is labeled as a Lean theorem, a written proof, a finite computation, or an open problem.
+| 73 | 1,834 | 456 | 0 |
+|:---:|:---:|:---:|:---:|
+| Lean modules | theorems | axiom-audited declarations | external dependencies |
 
-## Start here
+</div>
 
-| If you want to… | Go to |
+## The problem
+
+The **Minimum Circuit Size Problem (MCSP)** asks: given the complete truth table of a Boolean function and a number `s`, is there a circuit with at most `s` gates that computes it?
+
+A proposed circuit is easy to check, so MCSP is in NP. **Levin’s question** is whether it is NP-complete. It has been open since the 1970s.
+
+This project works on that question from two directions:
+
+- **Proofs a computer has checked.** A Lean 4 library, with no Mathlib and no other dependency, that proves lower bounds on circuit size and limits on reductions to MCSP.
+- **A monograph.** A full written treatment of the question: a conditional reduction from SAT to a single MCSP instance, exact results for graph encodings, and a precise account of what is still missing.
+
+> [!IMPORTANT]
+> **Levin’s question remains open, and nothing here claims to settle it.** Every result is labeled as a Lean theorem, a written proof, a finite computation, or an open problem.
+
+## What we formalized and proved
+
+### ✅ Formalized in Lean
+
+Every statement in this section is checked by the Lean kernel. Circuits are unrestricted: all sixteen two-input gates (the full binary basis $`B_2`$), free negations and unbounded fan-out.
+
+**A ladder of circuit lower bounds.** Each rung is proved for a class of functions.
+
+```mermaid
+flowchart LR
+    A["<b>2n + t − 2</b><br/>functions passing the<br/>affine pair test"] --> B["<b>2n + ⌊n/2⌋ − 7</b><br/>inverse-trace family<br/><i>conditional</i>"] --> C["<b>3n − 4d + 1</b><br/>affine dispersers"] --> D["<b>3.05n</b><br/>quadratic dispersers"]
+```
+
+The second rung assumes a Kloosterman bound. Dispersers with the required parameters are shown to exist by counting. No explicit family is constructed.
+
+**Exact answers for concrete functions**
+
+| Function | Result |
 |---|---|
-| Read the mathematics | [The monograph](docs/monograph/README.md), beginning with [the question and the circuit model](docs/monograph/chapters/00-question-and-circuit-model.md) |
+| Ascon S-box (NIST SP 800-232) | Multiplicative complexity exactly 5 |
+| Inner product on $n=2m$ inputs | Exactly $n-1$ gates |
+| 18-bit inverse trace | At least 38 gates |
+| Seven-input `witness7` | At least 12 gates |
+| AND with one fresh input | Adds exactly one gate to any nonconstant function |
+
+**The circuit model itself**
+
+- A verified exact decider for MCSP on explicit tables.
+- Shannon’s exponential lower bound, by counting circuits.
+- Partial and multi-output variants of the problem.
+
+**Limits on reductions to MCSP**
+
+- No local reduction from 3-SAT exists in a stated parameter regime, under a hypothesis on the size of one unsatisfiable image. The proof uses PPZ coding.
+- Degree, rank and set-disjointness barriers for reductions that read the whole formula.
+- A two-sided counting dichotomy for uniform-parameter reductions.
+
+**Graph encodings with exact minima**
+
+- On a triangle-free graph with `m` edges and minimum vertex cover `τ`, the tagged incidence table has rectangle cost exactly `m + τ`.
+- On a matching of `2^r` edges, the circuit cost is exactly `2r + 1` gates and the rectangle cost exactly `2^(r+1)`.
+- For the 32-vertex Möbius ladder: minimum vertex cover 17, minimum rectangle cover 65, and between 13 and 52 gates.
+
+[Hypotheses, declaration names and caveats for every result](docs/lean-library.md#scope-of-each-result)
+
+### 📝 Proved in writing
+
+These have complete written proofs in the monograph. Lean checks supporting lemmas for some of them, but not the main statements. The library has no formal notion of polynomial time.
+
+- **A cutoff theorem equivalent to P = NP.** For the tagged graph table, a polynomial-time exact cutoff at every cover budget exists if and only if P = NP. This holds even on connected triangle-free cubic graphs. [Part 9](docs/monograph/chapters/09-what-the-later-proofs-settle.md)
+- **A conditional reduction from SAT to one MCSP instance.** One explicit truth table and one cutoff, under four stated hardness and proof-system assumptions. [Part 2](docs/monograph/chapters/02.1-conditional-reduction-to-one-instance.md)
+- **The exact size of the eight-data multiplexer** over AND and OR gates with free negations, with every one of its 6,561 restrictions, by written proof and exhaustive computation. [Reports](research/README.md)
+
+### 🔁 Checked by computation
+
+Fourteen replay suites and ten LRAT certificates reproduce the finite checks that the monograph cites. Their inputs are pinned by hash. [How to run them](research/README.md#reproduction)
+
+### ❓ Still open
+
+- Levin’s question: unconditional NP-hardness of MCSP under deterministic many-one reductions.
+- The same cutoff question at a single square-root budget, for an unrestricted cutoff.
+- An explicit family of quadratic dispersers at the parameters the 3.05n bound needs.
+- Whether a six-input function passes the full affine pair test.
+
+[All open proof obligations](docs/monograph/chapters/11-open-proof-obligations.md)
+
+## Where to go
+
+| If you want to… | Start here |
+|---|---|
+| Understand the question | [The question and the circuit model](docs/monograph/chapters/00-question-and-circuit-model.md) |
+| Read the monograph | [Contents](docs/monograph/README.md) |
 | See the newest results | [What the later proofs settle](docs/monograph/chapters/09-what-the-later-proofs-settle.md) |
-| Know exactly what Lean verifies | [Verification ledger](docs/monograph/verification.md) |
-| Browse the circuit library | [`McspLean` scope and module reference](docs/lean-library.md) |
-| Re-run the finite checks | [Research reports and replays](research/README.md) |
-| See what is still unproved | [Open proof obligations](docs/monograph/chapters/11-open-proof-obligations.md) |
-
-## What is in the repository
-
-| Component | Location | Contents |
-|---|---|---|
-| Circuit library | [`McspLean/`](McspLean/) | The $`B_2`$ circuit model, gate-elimination lower bounds, reduction barriers, tagged graph tables and exact matching minima. |
-| Monograph proofs | [`Monograph/`](Monograph/) | Archived and continuation proofs cited by the monograph, with a [declaration inventory](Monograph/LegacySources.md). |
-| Monograph | [`docs/monograph/`](docs/monograph/README.md) | Ten parts in GitHub-readable pages, a verification ledger and the 76 embedded source files. |
-| Research reports | [`research/reports/`](research/README.md) | Sixteen standalone reports. They form Part 10 of the monograph. |
-| Replays and certificates | [`research/replays/`](research/README.md#reproduction), [`research/lrat/`](research/lrat/README.md) | Fourteen portable replay groups and ten LRAT certificates. |
-| Archive | [`docs/archive/v17/`](docs/archive/v17/README.md) | The earlier Version 17 notes, with their errata. |
-
-## Results
-
-### Graph encodings and exact minima
-
-On a triangle-free graph with `m` edges and minimum vertex-cover size `τ`, the tagged incidence table has exact rectangle cost `m + τ`. On a matching of `2^r` edges, the exact ordinary circuit cost is `2r + 1` gates and the exact rectangle cost is `2^(r+1)`. Lean proves all three statements.
-
-For the 32-vertex Möbius ladder, Lean certifies a minimum vertex cover of 17, a minimum rectangle cover of 65, and ordinary circuit bounds of 13 to 52 gates. At cover budget 16 the rectangle-derived cutoff 64 accepts the table. A cutoff of 12 rejects it. [Circuit and essential inputs](Monograph/MobiusLadder.lean) · [Exact covers and cutoff proof](Monograph/MobiusCover.lean)
-
-The written all-budgets theorem for this tagged table allows the cutoff to inspect the entire labeled graph. With edge numbering fixed across trials, such a polynomial-time cutoff exists if and only if P = NP, even on connected triangle-free cubic graphs with zero padding. Revision 5 already proves an all-budgets theorem for a separate polynomial–Hadamard encoding. Its single square-root budget remains open for an unrestricted cutoff, as does unconditional deterministic many-one NP-hardness of ordinary explicit MCSP.
-
-### Circuit lower bounds
-
-The library has no formal notion of polynomial time, so none of these is a complexity-class statement. Each lower bound is a theorem about a property class. [Exact hypotheses, declaration names and caveats](docs/lean-library.md#scope-of-each-result)
-
-| Result | Status |
-|---|---|
-| `2n + t - 2` gates for functions with $t+2\le n$ passing the affine pair test $`R_t`$ | Lean theorem |
-| `3n - 4d + 1` for affine dispersers and `3.05n` for quadratic dispersers | Lean theorem. Existence of such dispersers is proved by counting only. |
-| `2n + ⌊n/2⌋ - 7` for the inverse-trace family | Conditional on an assumed Kloosterman bound |
-| The 18-bit inverse trace needs at least 38 gates | Lean theorem |
-| The seven-input `witness7` needs at least 12 gates | Lean theorem |
-| Inner product on $n=2m$ inputs has exact size $n-1$ for $m\ge1$ | Lean theorem |
-| The Ascon S-box has multiplicative complexity five | Lean theorem |
-| Barriers for local, low-degree and low-rank reductions to explicit total MCSP | Lean theorems, proved as stated |
-| Existence of a six-input $`R_0`$ function | Open |
-
-- **Explicit family.** For every $n\ge18$, AND the 18-bit inverse trace with $n-18$ fresh inputs. Each step preserves nonconstancy and adds exactly one gate, giving an explicit family with lower bound $38+(n-18)=n+20$. [Finite inverse-trace bound](McspLean/InverseTraceCertificate.lean) · [AND padding](McspLean/AndPadding.lean)
-- **Trust base.** Both libraries are scanned for proof escapes. The three explicit axiom audits accept only subsets of Lean’s standard axioms. The build and audit report the current module and declaration counts. [Audit and reproduction](docs/monograph/verification.md)
-- **Earlier circuit-library milestone.** 27 modules · 40,884 lines · 1,155 theorems (878 public, 277 private). [Module reference](docs/lean-library.md#module-reference-27-module-milestone)
+| Check a claim against Lean | [Verification ledger](docs/monograph/verification.md) |
+| Browse the Lean modules | [Library reference](docs/lean-library.md) |
+| Re-run the computations | [Reports and replays](research/README.md) |
 
 ## Build and verify
 
-**Prerequisites**
-
-- [elan](https://github.com/leanprover/elan), which installs the pinned toolchain `leanprover/lean4:v4.36.0` from [`lean-toolchain`](./lean-toolchain). There are no external Lake packages and no Mathlib.
-- Python 3.10 or later for the audits, manifests and replay runners. The complete portable research run also requires NumPy 2.0 or later for the three-gate equation census.
+You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy 2.0 or later.
 
 ```bash
 lake build                                          # both Lean libraries
 python3 scripts/check_trust_base.py --check-axioms  # proof-escape scan and axiom audit
-python3 scripts/check_monograph.py                  # monograph pages, links, equations and manifests
+python3 scripts/check_monograph.py                  # monograph pages, links, equations, manifests
 python3 -B research/lrat/replay.py                  # ten LRAT certificates
 ```
 
-Add `--run-replays` to the monograph check to execute the fourteen portable research suites. [All reproduction commands](research/README.md#reproduction)
+The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the fourteen replay suites.
 
 ## Repository layout
 
 ```text
-mcsp-circuit-bounds-lean/
-├── McspLean/              Circuit library: bounds, barriers, graph encodings
-├── McspLean.lean
-├── Monograph/             Archived and continuation proofs, declaration inventory
-├── Monograph.lean
-├── docs/
-│   ├── README.md          Documentation index
-│   ├── lean-library.md    McspLean scope table and module reference
-│   ├── monograph/
-│   │   ├── README.md        Contents
-│   │   ├── chapters/        The monograph, one readable page per file
-│   │   ├── sources/         The 76 embedded source files, by directory
-│   │   ├── single-file/     The complete master that the pages are generated from
-│   │   └── verification.md  Verification ledger
-│   └── archive/v17/       Earlier Version 17 notes and errata
-├── research/
-│   ├── reports/           Sixteen standalone reports
-│   ├── replays/           Fourteen replay groups with hashed inputs
-│   ├── lrat/              Ten LRAT certificates and their generators
-│   └── proofs/
-├── scripts/               Trust-base audit, axiom audits, monograph and Markdown checks
-├── .github/workflows/     CI: build, zero-warning check, audits, replays
-├── lakefile.toml          Lake package (zero dependencies)
-└── lean-toolchain         Pinned Lean 4.36.0
+McspLean/        Circuit library: the model, lower bounds, barriers, graph encodings
+Monograph/       Lean proofs that support the monograph
+docs/
+  monograph/     The monograph, its verification ledger and its sources
+  lean-library.md  Scope of each result and the module index
+  archive/       Earlier notes, kept for the record
+research/        Reports, replay programs and LRAT certificates
+scripts/         Audits and documentation checks
 ```
 
 ## License
 
-Licensed under the [Apache License, Version 2.0](./LICENSE).
+[Apache License 2.0](./LICENSE)
