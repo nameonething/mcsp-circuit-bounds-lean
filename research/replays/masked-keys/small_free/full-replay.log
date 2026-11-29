@@ -1,0 +1,39 @@
+0 free; 14 orbit witnesses; 256 labeled networks; {0: 8, 1: 24, 2: 64, 3: 30, 4: 104, 5: 8, 6: 18}
+1 free; 20 orbit witnesses; 1024 labeled networks; {3: 208, 4: 96, 5: 384, 6: 208, 7: 112, 8: 16}
+2 free; 38 orbit witnesses; 1792 labeled networks; {5: 168, 6: 432, 7: 704, 8: 288, 9: 200}
+3 free; 30 orbit witnesses; 1792 labeled networks; {8: 544, 9: 688, 10: 432, 11: 128}
+2 inputs 1 gates: 1 wirings, 1 evaluations, 1/2 classes
+2 inputs 2 gates: 2 wirings, 8 evaluations, 1/2 classes
+2 inputs 3 gates: 1 wirings, 12 evaluations, 2/2 classes
+3 inputs 2 gates: 1 wirings, 2 evaluations, 2/10 classes
+3 inputs 3 gates: 8 wirings, 52 evaluations, 3/10 classes
+3 inputs 4 gates: 64 wirings, 846 evaluations, 7/10 classes
+3 inputs 5 gates: 581 wirings, 12590 evaluations, 8/10 classes
+3 inputs 6 gates: 500 wirings, 18684 evaluations, 10/10 classes
+4 inputs 3 gates: 2 wirings, 8 evaluations, 4/20 classes
+4 inputs 4 gates: 33 wirings, 408 evaluations, 5/20 classes
+4 inputs 5 gates: 460 wirings, 13644 evaluations, 12/20 classes
+4 inputs 6 gates: 6514 wirings, 422264 evaluations, 16/20 classes
+4 inputs 7 gates: 98409 wirings, 13363636 evaluations, 19/20 classes
+4 inputs 8 gates: 17023 wirings, 4362740 evaluations, 20/20 classes
+147200 targets, 39 classes
+4 gates: 4 wirings, 32 final evaluations, 0 matched classes
+5 gates: 123 wirings, 3024 final evaluations, 4 matched classes
+6 gates: 2756 wirings, 181486 final evaluations, 13 matched classes
+7 gates: 57401 wirings, 9514280 final evaluations, 28 matched classes
+8 gates: 1200765 wirings, 486356960 final evaluations, 34 matched classes
+1720320 targets, 30 classes
+5 gates: 10 wirings, 160 final evaluations, 0 matched classes
+6 gates: 473 wirings, 23456 final evaluations, 0 matched classes
+7 gates: 15440 wirings, 2187440 final evaluations, 0 matched classes
+8 gates: 445154 wirings, 173151466 final evaluations, 8 matched classes
+9 gates: 12369139 wirings, 12921865156 final evaluations, 20 matched classes
+11520 targets, 1 classes
+4 gates: 4 wirings, 32 final evaluations, 0 matched classes
+5 gates: 123 wirings, 3024 final evaluations, 0 matched classes
+6 gates: 2756 wirings, 181486 final evaluations, 0 matched classes
+7 gates: 57401 wirings, 9514280 final evaluations, 0 matched classes
+8 gates: 1200765 wirings, 486356960 final evaluations, 1 matched classes
+2590 gate lists; [(0, 1652), (1, 590), (2, 348)] eligible by orbit; [] clamp hits
+Both genuine four-row slab insertion controls and the output-socket control passed.
+All 4864 live-circuit upper bounds equal the proved lower bounds.

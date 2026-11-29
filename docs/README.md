@@ -1,4 +1,12 @@
-# Historical Research Notes (Version 17 Milestone)
+# Research documentation
+
+The current master records the ordinary circuit model, the all-budgets graph theorems, and the remaining single-budget and general hardness questions.
+
+- [Read the current chapters](monograph/README.md) or [open the complete master](Levin-MCSP-Master-Monograph.md).
+- [Compare Lean theorems, written arguments, finite evidence and open problems](monograph/verification.md).
+- [Open the research reports and replays](../research/README.md).
+
+## Historical Version 17 notes
 
 The documents in this directory preserve the earlier **Version 17** research notes and roadmap corresponding to the original 11-module milestone of `McspLean` (`10,237` lines):
 
@@ -9,13 +17,13 @@ The documents in this directory preserve the earlier **Version 17** research not
   - [`v17/Parts_II_to_III_Lifting_and_Embeddings.md`](./v17/Parts_II_to_III_Lifting_and_Embeddings.md) (§4–§5)
   - [`v17/Parts_IV_to_V_Levin_Barriers_and_Appendix.md`](./v17/Parts_IV_to_V_Levin_Barriers_and_Appendix.md) (§6–§7 & Appendix A)
 
-For the **current 27-module formalization** (`40,884` lines, `1,135` theorems — adding finite fields $`\mathbb{F}_{2^n}`$ / $`\mathbb{F}_{2^{18}}`$, inverse-trace $2.5n$ & single-spectrum reciprocal reductions, the unconditional 18-bit 38-gate bound and its codimension-7 pair-test obstruction, non-local degree/rank and set-disjointness MCSP barriers, parameter-space $3n$ bounds, grouped Reed–Muller rank & Griesmer blocking, weighted quadratic-variety **`3.05n` (`61/20 n`)** lower bounds & Kraft ceiling, partial multi-output MCSP, 6-input deficit checks, and certified Ascon S-box multiplicative complexity), see the root [`README.md`](../README.md).
+For the **subsequent 27-module circuit-library milestone** (`40,884` lines, `1,135` theorems — adding finite fields $`\mathbb{F}_{2^n}`$ / $`\mathbb{F}_{2^{18}}`$, inverse-trace $2.5n$ & single-spectrum reciprocal reductions, the unconditional 18-bit 38-gate bound and its codimension-7 pair-test obstruction, non-local degree/rank and set-disjointness MCSP barriers, parameter-space $3n$ bounds, grouped Reed–Muller rank & Griesmer blocking, weighted quadratic-variety **`3.05n` (`61/20 n`)** lower bounds & Kraft ceiling, partial multi-output MCSP, 6-input deficit checks, and certified Ascon S-box multiplicative complexity), see the root [`README.md`](../README.md).
 
 ## Scope & Errata
 
-These notes are **archived and not maintained**. They are kept for provenance, not as a statement of what the repository proves. Read them with the following in mind:
+The following qualifications apply to the archived Version 17 notes. The current verification ledger covers both Lean libraries and links later results to their proofs. [Current verification ledger](monograph/verification.md)
 
-1. **What is machine-checked.** Only a statement that names a Lean theorem in [`McspLean/`](../McspLean/) is verified, and it is verified **exactly as stated in Lean**, not as paraphrased here. The authoritative list of verified results and their caveats is the *Mathematical Scope & Honesty Boundaries* table in the root [`README.md`](../README.md). Everything else in this directory is unverified prose: this includes every result without a Lean theorem name (most of the Master Result Ledger `#1–#57`, the synthesis, smoothed-analysis, lifting and embedding results of Parts I–III, and the hardness-transfer results of Part IV), and every "consequently", "in particular" or "collapses" remark attached to a verified theorem.
+1. **What is machine-checked.** For Version 17, the named Lean declaration gives the exact hypotheses and conclusion checked by the kernel. Most of the Master Result Ledger `#1–#57`, the synthesis, smoothed-analysis, lifting and embedding results of Parts I–III, and the hardness-transfer results of Part IV are manuscript claims. Consequences stated in prose have the verification status specified for each claim. [Core Lean sources](../McspLean/) · [Scope of the original circuit proofs](../README.md)
 
 2. **No complexity classes are formalized.** The Lean library has no notion of polynomial time, of $\mathsf{P}$, $\mathsf{NP}$, $\mathsf{coNP}$, $\mathsf{NP/poly}$ or $\mathsf{E}$, or of uniformity. Every sentence in these notes that mentions one of them is an informal interpretation, including where the surrounding theorem is marked "LEAN 4 VERIFIED".
 

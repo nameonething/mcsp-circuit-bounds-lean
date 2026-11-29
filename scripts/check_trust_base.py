@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Static trust-base & axiom auditor for McspLean.
+Static trust-base and axiom auditor for McspLean and Monograph.
 
 Checks:
-1. Comment-stripped scan across McspLean.lean and McspLean/*.lean for forbidden
+1. Comment-stripped scan across both Lake libraries for forbidden
    tokens (sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, partial).
-2. Optional (--check-axioms): executes `lake env lean scripts/AuditAxioms.lean`
+2. Optional (--check-axioms): executes each maintained axiom audit
    and verifies every audited theorem depends strictly on a subset of
    {propext, Classical.choice, Quot.sound}.
 """
@@ -54,59 +54,65 @@ def strip_lean_comments(src: str) -> str:
 
 def audit_static_tokens(repo_root: pathlib.Path) -> tuple[int, int, int, list[tuple[str, int, str]]]:
     pat = re.compile(r"\b(" + "|".join(FORBIDDEN_TOKENS) + r")\b")
-    lean_files = [repo_root / "McspLean.lean"] + sorted((repo_root / "McspLean").glob("*.lean"))
+    modules = sorted(f for lib in ("McspLean", "Monograph") for f in (repo_root / lib).rglob("*.lean"))
+    lean_files = [repo_root / "McspLean.lean", repo_root / "Monograph.lean", *modules]
     hits: list[tuple[str, int, str]] = []
     total_lines = 0
     total_theorems = 0
     for f in lean_files:
         raw = f.read_text(encoding="utf-8")
-        if f.parent.name == "McspLean":
+        if f in modules:
             total_lines += len(raw.splitlines())
             total_theorems += len(re.findall(r"^(?:private\s+)?theorem\s+", raw, re.M))
         cleaned = strip_lean_comments(raw)
         for line_no, line in enumerate(cleaned.splitlines(), 1):
             if pat.search(line):
                 hits.append((str(f.relative_to(repo_root)), line_no, line.strip()))
-    return len(lean_files) - 1, total_lines, total_theorems, hits
+    return len(modules), total_lines, total_theorems, hits
 
 
-def audit_axioms(repo_root: pathlib.Path, lake_bin: str) -> list[str]:
+def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str) -> list[str]:
+    source = strip_lean_comments((repo_root / "scripts" / audit).read_text(encoding="utf-8"))
+    names = re.findall(r"^#print\s+axioms\s+(\S+)\s*$", source, re.M)
     proc = subprocess.run(
-        [lake_bin, "env", "lean", "scripts/AuditAxioms.lean"],
+        [lake_bin, "env", "lean", f"scripts/{audit}"],
         cwd=repo_root,
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=False,
     )
     if proc.returncode != 0:
         print(proc.stdout, file=sys.stderr)
         print(proc.stderr, file=sys.stderr)
-        raise RuntimeError(f"AuditAxioms.lean failed with exit code {proc.returncode}")
+        raise RuntimeError(f"{audit} failed with exit code {proc.returncode}")
 
     bad: list[str] = []
-    checked = 0
-    for line in proc.stdout.splitlines():
-        line = line.strip()
+    checked: list[str] = []
+    # Lean wraps long axiom lists. Match the complete declaration report while
+    # continuing to reject diagnostics or unrelated text before or after it.
+    for record in re.split(r"(?m)(?=^')", proc.stdout):
+        line = " ".join(record.split())
         if not line:
             continue
         m_dep = re.match(r"^'([^']+)' depends on axioms: \[([^\]]*)\]$", line)
         m_none = re.match(r"^'([^']+)' does not depend on any axioms$", line)
         if m_dep:
-            checked += 1
             thm = m_dep.group(1)
+            checked.append(thm)
             axioms = {a.strip() for a in m_dep.group(2).split(",") if a.strip()}
             extra = axioms - ALLOWED_AXIOMS
             if extra:
                 bad.append(f"{thm}: disallowed axioms {sorted(extra)}")
         elif m_none:
-            checked += 1
+            checked.append(m_none.group(1))
         else:
             bad.append(f"Unexpected output line: {line}")
 
-    if checked == 0:
-        bad.append("No theorems were checked by AuditAxioms.lean")
-    else:
-        print(f"Axiom audit: {checked} headline theorems checked, all within {sorted(ALLOWED_AXIOMS)}.")
+    if not names or sorted(checked) != sorted(names) or len(set(names)) != len(names):
+        bad.append(f"{audit} did not return a unique result for every listed declaration")
+    if not bad:
+        print(f"{audit}: {len(checked)} declarations checked within {sorted(ALLOWED_AXIOMS)}.")
     return bad
 
 
@@ -125,7 +131,9 @@ def main() -> int:
         return 1
 
     if args.check_axioms:
-        bad = audit_axioms(repo_root, args.lake)
+        bad = []
+        for audit in ("AuditAxioms.lean", "AuditMonographLegacy.lean", "AuditMonograph.lean"):
+            bad.extend(audit_axioms(repo_root, args.lake, audit))
         if bad:
             for item in bad:
                 print(f"  AXIOM ERROR: {item}", file=sys.stderr)

@@ -1,5 +1,7 @@
 # Version 17 Monograph — Parts II–III (§4–§5): Compressed Fourier-Dictionary Lifting & Triply Promised Embeddings
 
+This document records the historical Version 17 milestone. [Current master](../monograph/README.md) · [Current verification ledger](../monograph/verification.md)
+
 > [!IMPORTANT]
 > **Archived notes — read together with [Scope & Errata](../README.md#scope--errata).** Nothing in this part is machine-checked: it contains no Lean-verified theorem, and all of its claims are unverified prose.
 

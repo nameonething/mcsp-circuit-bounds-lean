@@ -25,3 +25,5 @@ import McspLean.WeightedQuadElim
 import McspLean.KraftLimit
 import McspLean.PartialMultioutput
 import McspLean.AsconMultiplicative
+import McspLean.TaggedRectangles
+import McspLean.TaggedMatching

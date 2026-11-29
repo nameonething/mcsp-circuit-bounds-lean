@@ -1,0 +1,75 @@
+masked_keys/check_masked_key_lists.py
+358 affine fibers matched independently computed chromatic numbers; 660 completion tables checked
+All 1,024 labeled five-vertex graphs realized as single-edge mask conflict graphs
+10,240 nonlinear boundary searches returned verified minimum covers
+1,728 unlabeled-affine-fiber searches recovered minimum covers; 88 patched nonlinear fibers verified
+1,024 orientation/fiber probabilities checked exactly; all 16 Boolean tag predicates and 4 unique witnesses checked
+masked_keys/check_nearby_covers.py
+1,140 cell/radius injections and 8,139 distinct images checked; 13,122 ordered cross-box bounds passed
+5,120 nonlinear single- and multiple-table radius trials checked on complete key spaces
+684 deterministic radius-two tests passed on balanced nonlinear unique-cover examples
+masked_keys/check_balanced_mask_grid.py
+58 balanced grid partitions, 237,568 cell assignments and 82 forced labels passed; each of the 128 labels has exactly 32 cells.
+All 262,144 keys of a graph instance satisfy the balanced count; the three designated keys receive precisely the three requested public identifiers.
+masked_keys/check_record_simulation.py
+3,240 adaptive rows, 16,200 calls, 4,326 accepted calls recovered through a different endpoint
+180 systems used a proper subset of the hidden raw-key coordinates
+parity_clauses/check_parity_clause_extraction.py
+{'three-bit relations': 165, 'rooted formulas': 620, 'nonempty affine slices': 23256, 'pointwise cubes': 38073, 'conditional affine fibers': 149455, 'terminal branching cells': 266}
+lookup/cofactor_lookup.py
+All 6,561 labeled restrictions passed all 524,288 truth-table rows.
+0 free: {0: 8, 1: 24, 2: 64, 3: 30, 4: 104, 5: 8, 6: 18}
+1 free: {3: 208, 4: 96, 5: 384, 6: 208, 7: 112, 8: 16}
+2 free: {5: 168, 6: 432, 7: 704, 8: 288, 9: 200}
+3 free: {8: 544, 9: 688, 10: 432, 11: 128}
+4 free: {10: 24, 11: 664, 12: 416, 13: 16}
+5 free: {13: 96, 14: 352}
+6 free: {16: 112}
+7 free: {19: 16}
+8 free: {21: 1}
+small_free/verify_small_profiles.py
+0 free; 14 orbit witnesses; 256 labeled networks; {0: 8, 1: 24, 2: 64, 3: 30, 4: 104, 5: 8, 6: 18}
+1 free; 20 orbit witnesses; 1024 labeled networks; {3: 208, 4: 96, 5: 384, 6: 208, 7: 112, 8: 16}
+2 free; 38 orbit witnesses; 1792 labeled networks; {5: 168, 6: 432, 7: 704, 8: 288, 9: 200}
+3 free; 30 orbit witnesses; 1792 labeled networks; {8: 544, 9: 688, 10: 432, 11: 128}
+small_free/independent/check_clamp.py
+Orbit data: 11520 baseline words, 15360 (baseline,case,slab) triples.
+Clamps: 2590 netlists, [(0, 1652), (1, 590), (2, 348)] eligible; hits []
+Other three-coordinate subcube controls: 19360 (anchor,slab) hits
+multiplexer/mux-check-reader-records.py
+Ordinary circuits verified 381 total input rows 88320
+multiplexer/mux-check-bad-restore.py
+No restoration, records/serial/parallel 72 6288 13854
+multiplexer/mux-check-bad-restore.py
+No restoration, records/serial/parallel 309 35362 67436
+multiplexer/mux-regular-orbits.py
+15 0 48 12
+60 3 24 12
+number of distinct cofactors in these cube orbits 24
+multiplexer/audit/relax_restoration.py
+4 free: 72 records, relaxed survivors: {'serial': 0, 'parallel': 0}
+5 free: 309 records, relaxed survivors: {'serial': 0, 'parallel': 0}
+Both positive controls admitted.
+multiplexer/audit/verify_double_read.py
+All 72 four-free optimal gate lists admit zero opposite-reader insertions.
+Both the overlapping-socket and the disjoint-socket three-gate controls passed.
+Exactly two size-13 orbits, each of size 48, with representatives (31,0) and (61,2).
+multiplexer/audit/verify_small_upper.py
+5 free, representative (31, 0) gates 13 orbit 48
+5 free, representative (31, 32) gates 14 orbit 96
+5 free, representative (31, 96) gates 14 orbit 48
+5 free, representative (61, 0) gates 14 orbit 48
+5 free, representative (61, 2) gates 13 orbit 48
+5 free, representative (61, 64) gates 14 orbit 48
+5 free, representative (61, 66) gates 14 orbit 48
+6 free, representative (63, 0) gates 16 orbit 24
+6 free, representative (63, 64) gates 16 orbit 24
+5 free, representative (107, 0) gates 14 orbit 16
+5 free, representative (107, 4) gates 14 orbit 48
+6 free, representative (111, 0) gates 16 orbit 24
+6 free, representative (111, 16) gates 16 orbit 24
+6 free, representative (126, 0) gates 16 orbit 8
+6 free, representative (126, 1) gates 16 orbit 8
+Five-free upper bounds {13: 96, 14: 352}
+Six-free upper bounds {16: 112}
+All three companion checks passed.

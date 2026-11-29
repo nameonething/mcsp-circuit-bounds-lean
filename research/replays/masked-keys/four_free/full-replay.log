@@ -1,0 +1,15 @@
+Verified 28 circuits on 3,584 scalar input rows and all 1,120 labeled functions.
+1720320 targets, 30 classes
+5 gates: 10 wirings, 160 final evaluations, 0 matched classes
+6 gates: 473 wirings, 23456 final evaluations, 0 matched classes
+7 gates: 15440 wirings, 2187440 final evaluations, 0 matched classes
+8 gates: 445154 wirings, 173151466 final evaluations, 8 matched classes
+9 gates: 12369139 wirings, 12921865156 final evaluations, 20 matched classes
+Recovered 2,024 normalized three-data gate lists of size eight.
+Passed the positive two-flag, serial, parallel and opposite-reader controls.
+At size 10 the three reader catalogues contain 24, 24 and 24 ordinary circuits.
+All irregular-single and opposite-reader insertions fail on 990 targeted three-data anchors.
+free 4: 0 singleton splits, 0 exact cofactor wirings
+two retained groups: 313693 topologies 12468915 signed circuits 709691292 flag and root trials 0 singleton splits; completion code 0
+The size-11 searches exclude 0, 1 and 2 pairs; the size-12 searches exclude 0, 1 and 2 pairs.
+Exact four-free counts {10: 24, 11: 664, 12: 416, 13: 16}

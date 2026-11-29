@@ -1,5 +1,7 @@
 # Version 17 Monograph — Part Ia (§3.1–§3.6): Algorithmic Breakthroughs & Affine-Flat Certificates
 
+This document records the historical Version 17 milestone. [Current master](../monograph/README.md) · [Current verification ledger](../monograph/verification.md)
+
 > [!IMPORTANT]
 > **Archived notes — read together with [Scope & Errata](../README.md#scope--errata).** Only statements that name a Lean theorem are machine-checked, and only exactly as stated in Lean. All other claims here, including the algorithmic and smoothed-analysis results, are unverified prose.
 

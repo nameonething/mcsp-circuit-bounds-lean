@@ -1,6 +1,9 @@
 name = "mcsp_lean"
 version = "0.1.0"
-defaultTargets = ["McspLean"]
+defaultTargets = ["McspLean", "Monograph"]
 
 [[lean_lib]]
 name = "McspLean"
+
+[[lean_lib]]
+name = "Monograph"

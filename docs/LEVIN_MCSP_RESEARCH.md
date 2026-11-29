@@ -1,5 +1,7 @@
 # Levin's 50-Year Question: Unconditional Barriers, Local-Reduction Impossibility, Karp Dichotomies, and Sharp Affine Lower-Bound Boundaries for Explicit Total $B_2$-MCSP
 
+This document records the historical Version 17 milestone. [Current master](monograph/README.md) · [Current verification ledger](monograph/verification.md)
+
 > [!IMPORTANT]
 > **Archived notes — read together with [Scope & Errata](./README.md#scope--errata).** Only statements that name a Lean theorem are machine-checked, and only exactly as stated in Lean. All other claims here, including every complexity-class interpretation, are unverified prose.
 
