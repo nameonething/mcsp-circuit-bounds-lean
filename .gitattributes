@@ -1,4 +1,4 @@
 * text=auto eol=lf
 research/replays/** -text
 # The rendered source appendix preserves the original payload bytes, including patch context.
-docs/monograph/sources/*.md whitespace=-blank-at-eol
+docs/monograph/master/sources-*.md whitespace=-blank-at-eol

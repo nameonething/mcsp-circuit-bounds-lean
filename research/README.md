@@ -6,7 +6,7 @@ This folder holds the studies behind the monograph and the programs that reprodu
 
 | Folder | Contents |
 |---|---|
-| [`reports/`](#reports-and-replays) | Sixteen standalone reports with 231 numbered sections. Together they form [Part 10 of the monograph](../docs/monograph/chapters/10-research-supplements.md#supplements). |
+| [`reports/`](#reports-and-replays) | Sixteen standalone reports with 231 numbered sections. Together they form [Part 10 of the monograph](../docs/monograph/parts/10-research-reports.md#supplements). |
 | [`replays/`](#reproduction) | Fourteen groups of programs, inputs and logs. Every file is pinned by SHA-256. |
 | [`lrat/`](lrat/README.md) | Ten LRAT certificates and the generators that rebuild their formulas. |
 | [`proofs/`](proofs/signed-isolation.md) | The written proof on isolated signed labelings. |
