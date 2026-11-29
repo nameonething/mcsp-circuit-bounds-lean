@@ -1,0 +1,5 @@
+certificates/*.lrat -text
+*.py text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+SHA256SUMS text eol=lf

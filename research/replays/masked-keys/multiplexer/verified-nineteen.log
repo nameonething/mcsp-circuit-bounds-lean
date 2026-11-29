@@ -1,0 +1,13 @@
+The 19-gate upper circuits checked on 16,384 input rows across all sixteen fixed choices.
+Rebuilt the two-free leaf census and verified all 1,792 three-free cofactors require at least 8 gates.
+Profile counts 628, 1,808, 1,088 and 134 verified by SHA-256. The 142 seven-free baselines add exactly eight.
+4 free data, catalogue records by common-reader pairs (24, 24, 24).
+Excluded 0 common-reader pairs over 300,350 normalized cores.
+5 free data, catalogue records by common-reader pairs (200, 77, 32).
+All 88,320 circuit rows passed. The four-free list covers two size-12 orbits, or 24 of 1,120 cofactors.
+Native and Python restoration checks agree on 72 records, 6,288 serial and 13,854 parallel tests, zero matches.
+Native and Python restoration checks agree on 309 records, 35,362 serial and 67,436 parallel tests, zero matches.
+All four serial and parallel restoration controls passed.
+The original 1,200 triple-pair records reproduced and failed restoration. The eight additional baselines supplied zero records.
+Excluded 1 common-reader pairs over 16,991,332 normalized cores.
+Every seven-free cofactor has exact De Morgan gate count 19.

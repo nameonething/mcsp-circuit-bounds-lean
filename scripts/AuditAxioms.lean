@@ -7,7 +7,7 @@ Run with:
 ```bash
 lake env lean scripts/AuditAxioms.lean
 ```
-Every headline theorem across all 27 modules must depend exclusively on a subset
+Every headline theorem listed here must depend exclusively on a subset
 of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sound]`
 (with pure constructive theorems reporting no axioms at all).
 -/
@@ -119,3 +119,15 @@ of Lean 4's three standard logical axioms: `[propext, Classical.choice, Quot.sou
 #print axioms McspLean.Ascon.lower_bound
 #print axioms McspLean.Ascon.five_gates
 #print axioms McspLean.Ascon.upper_correct
+
+-- Tagged edge-incidence tables and the exact full-address matching example
+#print axioms McspLean.TaggedRectangles.Graph.rectangles_of_vertexCover
+#print axioms McspLean.TaggedRectangles.Graph.vertexCover_of_rectangles
+#print axioms McspLean.TaggedRectangles.Graph.rectangleCover_iff
+#print axioms McspLean.TaggedRectangles.Graph.minimum_rectangleCover
+#print axioms McspLean.TaggedRectangles.Graph.padded_cover_iff
+#print axioms McspLean.Circuit.essential_inputs_le_gates_add_one
+#print axioms McspLean.TaggedRectangles.matchingFunction_packed
+#print axioms McspLean.TaggedRectangles.matching_rectangles_exact
+#print axioms McspLean.TaggedRectangles.matching_circuit_exact
+#print axioms McspLean.TaggedRectangles.matching_32
