@@ -23,9 +23,9 @@ against local reductions to **Exact Total $B_2$-MCSP** (without any approximatio
    truth-table bit is `d`-local and `s(x)` depends on at most `L` coordinates, if `f_{0ⁿ}` has
    circuit size `≤ U`, then `2^(n - L - d) ≤ (circuitCountBound q (U - 1))^d`.
    This rules out every local reduction whose parameters satisfy `d · U · log(q + U) ≪ n - L`.
-   The baseline bound `U` on `f_{0ⁿ}` is a HYPOTHESIS of the theorem: in the Murray–Williams
-   setting it is supplied by the reduction's own uniformity (an `NC⁰` or `O(n^(1/2 - ε))`-time
-   reduction outputs a low-complexity table on a fixed input), and that step is not formalized.
+   The baseline bound `U` on `f_{0ⁿ}` is a hypothesis. For each output the same fixed
+   support must work for all inputs. An adaptive bound on queries does not by itself
+   give this fixed support. Murray and Williams prove a separate adaptive-time lower bound.
 6. **1-Local Tseitin Reduction (`parityTo3SAT`) & 3-SAT Barrier (`local_reduction_3sat_to_mcsp_barrier`):**
    Lifts the unconditional barrier directly from `PARITY_n` to `3-SAT` (`DCNF (n + 1) 3`).
 -/
@@ -1897,12 +1897,12 @@ theorem local_reduction_3sat_to_mcsp_barrier {n q d L U : Nat} (hd : 1 ≤ d)
     `q`-input Exact Total `B₂`-MCSP with `L`-clause-local budget and baseline UNSAT complexity `≤ U`
     (`q + U ≤ 2^q`) can exist whenever `L + d + d * (2 * q + 4) * U < n`.
 
-    **Scope:** the baseline bound `hbase` (the image of the fixed UNSAT formula
-    `parityTo3SAT 0ⁿ` has circuit size `≤ U`) is a hypothesis, so the theorem excludes exactly
-    the local reductions in the regime `L + d + d * (2 * q + 4) * U < n`. Reading this as "no
-    uniform `NC⁰` reduction (`d = O(1)`, `L, q = O(log n)`) and no `O(n^(1/2 - ε))`-time local
-    reduction exists" additionally uses the Murray–Williams observation that such reductions
-    force `U = poly(log n)` resp. `U = Õ(n^(1/2 - ε))`; that observation is not formalized. -/
+    **Scope:** `hbase` bounds the circuit complexity of the image of `parityTo3SAT 0ⁿ`.
+    `hloc` requires a fixed set of clauses for each output, valid on every formula,
+    and `hbud_dep` requires a fixed set for the budget. Polynomial-time uniformity alone
+    permits length-dependent constants and does not supply a polylogarithmic bound on `U`.
+    Adaptive query depth also need not bound the size of a fixed support. Murray and Williams
+    prove their sub-square-root time lower bound in a separate reduction model. -/
 theorem local_reduction_3sat_impossible {n q d L U : Nat} (hd : 1 ≤ d)
     (hsmall : q + U ≤ 2 ^ q)
     (hgap : L + d + d * (2 * q + 4) * U < n)

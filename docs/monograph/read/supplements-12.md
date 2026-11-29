@@ -4,15 +4,15 @@
 
 #### 9. How far a translation moves the graph
 
-Replace every edge of a connected simple cubic graph by a three-edge path. The resulting graph H has N vertices. For the least power Q=$2^{r}$≥6N, store each vertex’s sorted neighbor labels plus one in three field words, using zero for an empty third slot. These are the coefficients of P of degree below 3N. The table on 2r bits is the scalar product of a mask z with the field word P(x).
+Replace every edge of a connected simple cubic graph by a three-edge path. The resulting graph H has N vertices. For the least power Q=$`2^{r}`$≥6N, store each vertex’s sorted neighbor labels plus one in three field words, using zero for an empty third slot. These are the coefficients of P of degree below 3N. The table on 2r bits is the scalar product of a mask z with the field word P(x).
 
 The substitution x↦x+c complements selected field-input bits and preserves the ordinary circuit minimum. It is a candidate mechanism for obtaining equal-size tables. It also forces many stored neighbor words to change.
 
 > For every nonzero c, the coefficient array of P(x+c) differs from that of P(x) in at least √(Q/8) words, affecting at least √(Q/8)/3 adjacency rows. This is a necessary condition at every admissible order.
 
-For a characteristic-two vector indexed by binary masks, write $(Za)_{j} = \sum_{i⊇j} a_{i}$. If i occurs in the support of a or Za, then |supp a|·|supp Za|≥$2^{popcount(i)}$. For an occupied top index split a=(u,v) at one bit, with Za=(Z(u+v),Zv). If the top of u vanishes, both v and u+v have occupied tops. If it is nonzero, both u and v do. Induction and the support triangle inequality give the product bound. For a general occupied index, aggregate by intersection with a maximal occupied superset. The involution Z²=I treats the other support.
+For a characteristic-two vector indexed by binary masks, write $`(Za)_{j} = \sum_{i⊇j} a_{i}`$. If i occurs in the support of a or Za, then |supp a|·|supp Za|≥$`2^{popcount(i)}`$. For an occupied top index split a=(u,v) at one bit, with Za=(Z(u+v),Zv). If the top of u vanishes, both v and u+v have occupied tops. If it is nonzero, both u and v do. Induction and the support triangle inequality give the product bound. For a general occupied index, aggregate by intersection with a maximal occupied superset. The involution Z²=I treats the other support.
 
-Translation by one acts on polynomial coefficients as Z. Scaling x treats every nonzero c. The difference D=P(x+c)+P(x) is invariant under that same translation. At exponent e−1, where e=Q/4−1, its coefficient is $cp_{e} \ne 0$ by the source monograph’s occupied-slot calculation. This exponent has r−3 ones. Applying the product bound to D gives the result. Balanced pure polynomials show that this use of one occupied exponent cannot improve the square-root order on its own.
+Translation by one acts on polynomial coefficients as Z. Scaling x treats every nonzero c. The difference D=P(x+c)+P(x) is invariant under that same translation. At exponent e−1, where e=Q/4−1, its coefficient is $`cp_{e} \ne 0`$ by the source monograph’s occupied-slot calculation. This exponent has r−3 ones. Applying the product bound to D gives the result. Balanced pure polynomials show that this use of one occupied exponent cannot improve the square-root order on its own.
 
 <a id="supplement-16-section-10"></a>
 
@@ -38,7 +38,7 @@ Suppose only that, on physical query sets of size at most K=2⌈log₂(M+1)⌉, 
 
 If f(1)=0, every edge must have both endpoints in S, so the nonisolated vertices give a fallback. Otherwise f(0)=0 and f(1)=1. Guess the first K+1 pattern values, at most O(M²) possibilities. At each prefix of the vertex list, group candidate supports B by their common cardinality h.
 
-For each low-weight input X the predicted vector over candidates is $v_{X}$(B)=f(|X∩B|). For a d-set A its signed finite difference over X⊆A is $a_{d}$ times the containment indicator [A⊆B]. Here $a_{d}$ is the d-th difference of f at zero. Terms cancel on a missing coordinate. With t=min(h,K), take the largest d≤t with $a_{d} \ne 0$. The interpolating polynomial P has degree d. Its product P(P−1) is nonzero and vanishes on all t+1 sampled counts. Thus 2d≥t+1 whenever h≥1.
+For each low-weight input X the predicted vector over candidates is $`v_{X}`$(B)=f(|X∩B|). For a d-set A its signed finite difference over X⊆A is $`a_{d}`$ times the containment indicator [A⊆B]. Here $`a_{d}`$ is the d-th difference of f at zero. Terms cancel on a missing coordinate. With t=min(h,K), take the largest d≤t with $`a_{d} \ne 0`$. The interpolating polynomial P has degree d. Its product P(P−1) is nonzero and vanishes on all t+1 sampled counts. Thus 2d≥t+1 whenever h≥1.
 
 If h≤K, any candidate B can be written as a union of two d-subsets. The product of their containment indicators picks out exactly B. Hence a degree-d containment rank at most M permits at most M(M+1)/2 candidates, by expanding products in a basis. The next page treats h>K and turns the rank argument into actual forward queries.
 
@@ -52,7 +52,7 @@ Apply this to M+1 distinct candidate supports. Since they have the same cardinal
 
 If there are more than M² candidates at small h or more than M at large h, find M+1 independent degree-d monomials. Process vertices one at a time, maintaining an actual basis at each degree by adjoining the previous lower-degree basis multiplied by the new coordinate. This avoids enumerating all d-subsets of the vertex prefix.
 
-For each selected monomial query the subsets of its mask. At most (M+1)$2^{K}$ queries suffice per round. The finite differences force prediction rank at least M+1. With M addresses, two queried sets at the same real address must have different prediction vectors. Remove every candidate separating that pair. A compatible hidden prefix survives every removal. At least one incompatible candidate disappears per round.
+For each selected monomial query the subsets of its mask. At most (M+1)$`2^{K}`$ queries suffice per round. The finite differences force prediction rank at least M+1. With M addresses, two queried sets at the same real address must have different prediction vectors. Remove every candidate separating that pair. A compatible hidden prefix survives every removal. At least one incompatible candidate disappears per round.
 
 Extend the surviving supports by the next vertex in both ways and repeat. Across pattern guesses, prefix lengths and cardinalities the live pool and total work stay polynomial. Verify final sets directly against the graph and return the smallest cover, including the fallback. The replay tests 124 completions that differ asymmetrically above the observed layers and recovers the same unique six-vertex cover in all cases.
 
@@ -89,15 +89,15 @@ For each candidate 3-CNF, construct a graph Gᵢ with cover number aᵢ−bᵢ, 
 
 A variable of d occurrences gets an alternating cycle on 2d vertices, or a single edge if d=1. Its two maximum independent sets encode its two values. Each clause gets a clique of literal occurrences. Each occurrence has one edge to its private variable slot for the false value. An independent set takes at most each variable maximum and one vertex per clause. All maxima are jointly attainable exactly in the satisfiable case. The all-but-one assignment makes the optimum precisely one smaller otherwise.
 
-Taking complements gives the required cover gap. Double subdivision removes all triangles and increases the cover number by exactly the original edge count. Pad with disjoint single edges, updating aᵢ, until each Gᵢ has the same power-of-two edge count S=$2^{q}$.
+Taking complements gives the required cover gap. Double subdivision removes all triangles and increases the cover number by exactly the original edge count. Pad with disjoint single edges, updating aᵢ, until each Gᵢ has the same power-of-two edge count S=$`2^{q}`$.
 
 <a id="supplement-16-section-15"></a>
 
 #### 15. Nearby circuit minima, opposite cover orders
 
-Take L=$2^{ℓ}$ candidate formulas and form two L×L grids of disjoint components. In row i, the first i+1 cells of the plus grid, or the first L−i of the minus grid, contain copies of Gᵢ. Other cells contain S-edge matchings. With unique satisfiable index i the two cover optima are B₊−(i+1) and B₋−(L−i) for known baselines. The first decreases with i and the second increases.
+Take L=$`2^{ℓ}`$ candidate formulas and form two L×L grids of disjoint components. In row i, the first i+1 cells of the plus grid, or the first L−i of the minus grid, contain copies of Gᵢ. Other cells contain S-edge matchings. With unique satisfiable index i the two cover optima are B₊−(i+1) and B₋−(L−i) for known baselines. The first decreases with i and the second increases.
 
-Number each edge (row i, cell j, local index e). Both tables restrict to the common function F=[i=i′]$A_{Gᵢ}$(e,f) by selecting the incidence block and setting j=j′=0. Conversely, either incidence block uses a single copy of F, a test j=j′ and a comparison for cell activity. The remaining blocks use full address equality and the tags. Both minima therefore lie in [C(F),C(F)+Δ] with Δ=20(q+ℓ+1).
+Number each edge (row i, cell j, local index e). Both tables restrict to the common function $`F((i,e),(i',f))=[i=i']\land A_{G_i}(e,f)`$ by selecting the incidence block and setting j=j′=0. Conversely, either incidence block uses a single copy of F, a test j=j′ and a comparison for cell activity. The remaining blocks use full address equality and the tags. Both minima therefore lie in [C(F),C(F)+Δ] with Δ=20(q+ℓ+1).
 
 For each fixed labeled graph replace the cutoff by its running maximum t(k) over budgets through k. Correctness is preserved. If τ=k the integer minimum lies in (t(k−1),t(k)], with t(−1)=−1. These intervals are ordered and disjoint. For each hypothetical unique index use its predicted plus and minus budgets and keep the index only if the two intervals contain integers within Δ of one another.
 

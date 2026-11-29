@@ -31,7 +31,7 @@ For arbitrary parity observations, a shortest list can be computed deterministic
 
 ### 1.1 When an evaluator reveals a minimum cover
 
-Suppose that a public encoder has $M$ possible outputs, at most $p$ completions serve each output, and the graph has minimum cover size $\tau$. With $L$ independent key positions, counting forces $Mp \ge 2^{L\tau}$. At equality, if $L > \lfloor \log_{2} p\rfloor$, a deterministic algorithm with access to the forward encoder alone finds a minimum vertex cover using $O(pv)$ evaluations on a $v$-vertex graph.
+Suppose that a public encoder has $M$ possible outputs, at most $p$ completions serve each output, and the graph has minimum cover size $\tau$. With $L$ independent key positions, counting forces $Mp \ge 2^{L\tau}$. At equality, if $`L \gt \lfloor \log_{2} p\rfloor`$, a deterministic algorithm with access to the forward encoder alone finds a minimum vertex cover using $O(pv)$ evaluations on a $`v`$-vertex graph.
 
 With one spare bit and one table per observation, a random key and its single and double flips recover a minimum cover with probability at least $1-2/L$. Even when all outputs are equally likely, a general deterministic algorithm would imply $\mathrm{P}=\mathrm{NP}$. Sections 9–16 give these proofs and deterministic algorithms for hidden affine fibers and for balanced observations with a unique optimum.
 
@@ -61,7 +61,7 @@ For a desired graph $H$, represent each of its vertices by a key and each of its
 
 ## 3. The optimal list after parity observations
 
-Suppose the observation is $AK+b$ over the binary field. A row may mix key bits from all vertices and positions. Put $R=\operatorname{row}(A)$. For any choice $W$ of a cover in each position, write $E(W)$ for the span of the corresponding coordinate unit vectors, and set $\rho$ to the minimum of $\dim (R+E(W))-\dim R$ over all such choices.
+Suppose the observation is $AK+b$ over the binary field. A row may mix key bits from all vertices and positions. Put $R=\mathrm{row}(A)$. For any choice $W$ of a cover in each position, write $E(W)$ for the span of the corresponding coordinate unit vectors, and set $\rho$ to the minimum of $\dim (R+E(W))-\dim R$ over all such choices.
 
 Every nonempty fiber has a shortest list of exactly $2^{\rho}$ tables. For a uniform key in that fiber, a list of $p$ tables can succeed with probability at most $\min (1,p/2^{\rho})$, and this probability is attained.
 
@@ -69,11 +69,11 @@ The coordinate literals forced by a compatible table have incremental rank at le
 
 ### 3.1 Search in time proportional to the optimum list length
 
-Start with the public $\operatorname{span} R$. If its coordinate units already give a cover in every layer, stop. Otherwise take an uncovered edge in some layer. Branch on adding its first or its second endpoint unit. Each increases dimension by one, and a feasible extension must contain at least one of them. Try depth bounds from zero until the first success. The search visits $O(2^{\rho})$ nodes in total. Gaussian elimination then enumerates all the coordinate assignments and their full tables in $2^{\rho}$ times polynomial input size.
+Start with the public $`\mathrm{span}\,R`$. If its coordinate units already give a cover in every layer, stop. Otherwise take an uncovered edge in some layer. Branch on adding its first or its second endpoint unit. Each increases dimension by one, and a feasible extension must contain at least one of them. Try depth bounds from zero until the first success. The search visits $O(2^{\rho})$ nodes in total. Gaussian elimination then enumerates all the coordinate assignments and their full tables in $2^{\rho}$ times polynomial input size.
 
 ### 3.2 Recover a cover directly from the observed forms
 
-A faster procedure adjoins both endpoint units whenever an edge is uncovered. At least one belongs to any fixed optimal cover family, and lies outside the previous span. Hence there are at most $\rho$ iterations. The final dimension is at most $\operatorname{rank} (A)+2\rho$. Its coordinate units cover every layer. Choosing the smallest layer gives a verified cover of size at most $\lfloor (\operatorname{rank} (A)+2\rho)/L\rfloor$, using only the public matrix and graph.
+A faster procedure adjoins both endpoint units whenever an edge is uncovered. At least one belongs to any fixed optimal cover family, and lies outside the previous span. Hence there are at most $\rho$ iterations. The final dimension is at most $\mathrm{rank} (A)+2\rho$. Its coordinate units cover every layer. Choosing the smallest layer gives a verified cover of size at most $\lfloor (\mathrm{rank} (A)+2\rho)/L\rfloor$, using only the public matrix and graph.
 
 A public adaptive sequence of parity queries obeys the same decoding theorem on each feasible transcript. The queries along that transcript and their answers specify its affine fiber.
 
@@ -83,15 +83,15 @@ A public adaptive sequence of parity queries obeys the same decoding theorem on 
 
 Each compatible table admits at most $2^{d-L\tau}$ keys. If at most $p$ such tables cover each of at most $M$ observations, summing over all keys proves $Mp\ge 2^{L\tau}$. At equality, every table in a witnessing list attains the maximum volume. Every box lies wholly inside its fiber, the boxes are disjoint, and each pins a minimum cover at every position. Otherwise the sum would fall short of $2^{d}$.
 
-Choose any key $K$. At position $r$ compute the set $D_{r}(K)$ of vertices whose individual flip changes the public observation. A flip of an unpinned bit stays in the same box, hence in the same fiber. Thus $D_{r}(K)$ is contained in that box’s minimum cover. For $p=1$ the fiber is the whole box, so a single such test at each vertex recovers its minimum cover.
+Choose any key $K$. At position $r$ compute the set $`D_{r}(K)`$ of vertices whose individual flip changes the public observation. A flip of an unpinned bit stays in the same box, hence in the same fiber. Thus $`D_{r}(K)`$ is contained in that box’s minimum cover. For $p=1$ the fiber is the whole box, so a single such test at each vertex recovers its minimum cover.
 
-For general $p$, search breadth first. At a node with key $K$ inspect its next unused position. If $D_{r}(K)$ covers the graph, return it. Otherwise choose an uncovered edge $uv$. Create two children by flipping $u$ alone and $v$ alone at that position.
+For general $p$, search breadth first. At a node with key $K$ inspect its next unused position. If $`D_{r}(K)`$ covers the graph, return it. Otherwise choose an uncovered edge $uv$. Create two children by flipping $u$ alone and $v$ alone at that position.
 
-Both children keep the original observation. They differ at both endpoints of $uv$, and every descendant keeps those differences because later flips use fresh positions. Consequently all keys at the same search depth are pairwise conflicting. If $L>\lfloor \log_{2} p\rfloor$ and no cover appeared, depth $\lfloor \log_{2} p\rfloor +1$ would contain more than $p$ mutually conflicting keys in one fiber. The search therefore returns a minimum cover in $O(pv)$ forward evaluations.
+Both children keep the original observation. They differ at both endpoints of $uv$, and every descendant keeps those differences because later flips use fresh positions. Consequently all keys at the same search depth are pairwise conflicting. If $`L\gt \lfloor \log_{2} p\rfloor`$ and no cover appeared, depth $`\lfloor \log_{2} p\rfloor +1`$ would contain more than $p$ mutually conflicting keys in one fiber. The search therefore returns a minimum cover in $O(pv)$ forward evaluations.
 
 ### 4.1 With slack, sensitivity is a separate sufficient condition
 
-Suppose the total number of sensitive individual key bits is at most $B$ on every input. At each node inspect all fresh positions and choose one whose set $D_{r}(K)$ is smallest. The same conflict argument returns a cover by depth $\lfloor \log_{2} p\rfloor$. At that depth at least $L-\lfloor \log_{2} p\rfloor$ positions remain before the next choice. The cover size is at most $\lfloor B/(L-\lfloor \log_{2} p\rfloor)\rfloor$, using $O(pvL)$ evaluations. This also applies when every observation has a certificate on its input fixing at most $B$ bits.
+Suppose the total number of sensitive individual key bits is at most $B$ on every input. At each node inspect all fresh positions and choose one whose set $`D_{r}(K)`$ is smallest. The same conflict argument returns a cover by depth $`\lfloor \log_{2} p\rfloor`$. At that depth at least $`L-\lfloor \log_{2} p\rfloor`$ positions remain before the next choice. The cover size is at most $`\lfloor B/(L-\lfloor \log_{2} p\rfloor)\rfloor`$, using $O(pvL)$ evaluations. This also applies when every observation has a certificate on its input fixing at most $B$ bits.
 
 One parity bit can be sensitive to every input coordinate. The affine rank theorem in Section 3 and the sensitivity theorem here therefore cover different encoders.
 
@@ -99,9 +99,9 @@ One parity bit can be sensitive to every input coordinate. The affine rank theor
 
 ## 5. A sharp inversion test
 
-Fix an efficiently evaluable permutation $f$ on $q$-bit words. The graph consists of one edge with endpoints A and $B$. Give it $q$ header positions and $q$ payload blocks of $R$ positions each. Write $L=q(1+R)$. Let $t$ be the $q A$-bits in the header. Publish $f(t)$. In block $i$ publish the A-bit at every position when $t_{i}=0$, and the $B$-bit when $t_{i}=1$.
+Fix an efficiently evaluable permutation $f$ on $`q`$-bit words. The graph consists of one edge with endpoints A and $B$. Give it $q$ header positions and $q$ payload blocks of $R$ positions each. Write $L=q(1+R)$. Let $t$ be the $`q A`$-bits in the header. Publish $f(t)$. In block $i$ publish the A-bit at every position when $`t_{i}=0`$, and the $`B`$-bit when $`t_{i}=1`$.
 
-The resulting $L$-bit word is uniform for uniform keys. Given $f(t)$ and the published payload, exactly $L$ independent bits are free: the $B$-header and the unselected payload bits. Thus a single completion works on the entire fiber. Someone who knows $t$ prints it by selecting A in the header and the indicated side in every block.
+The resulting $`L`$-bit word is uniform for uniform keys. Given $f(t)$ and the published payload, exactly $L$ independent bits are free: the $`B`$-header and the unselected payload bits. Thus a single completion works on the entire fiber. Someone who knows $t$ prints it by selecting A in the header and the indicated side in every block.
 
 If a decoder given just the observation prints at most $p$ tables and succeeds on a uniform input key with probability $\varepsilon$, one can invert $f$ on a uniform challenge with probability at least $\varepsilon -p\cdot 2^{-\lceil R/2\rceil}$.
 
@@ -115,7 +115,7 @@ Taking $R=q$, a polynomial list with inverse-polynomial success implies inversio
 
 ## 6. A worst-case list can reveal a SAT witness
 
-Use the same single edge, header and payload. For a supplied formula $\phi$ on $q$ variables, publish the $B$-header bits. In each payload block publish the side named by $t_{i}$ when $\phi (t)=1$, and publish the A side otherwise. The writer evaluates its input’s tag directly in polynomial time. Its output remains uniform on $L$ bits.
+Use the same single edge, header and payload. For a supplied formula $\phi$ on $q$ variables, publish the $`B`$-header bits. In each payload block publish the side named by $`t_{i}`$ when $\phi (t)=1$, and publish the A side otherwise. The writer evaluates its input’s tag directly in polynomial time. Its output remains uniform on $L$ bits.
 
 For every observation one default table serves all unsatisfying tags. There is also one table per satisfying assignment, selecting that assignment’s side in each block. The header always uses $B$. Hence at most two tables cover each entire fiber whenever $\phi$ has at most one satisfying assignment.
 
@@ -135,13 +135,13 @@ The archived checker compares optimal lists against exact graph coloring on 358 
 
 ## 7. Changing headers in the record reduction
 
-The monograph’s conditional record construction employs a certified $N$-bit raw key $f$ of bounded-time hardness rate $\delta$, an exponentially secure demi-bit of seed length $d$, and short witness-indistinguishable proofs. Take these three assumptions, called $H1, H3$ and $H4$ there. The independent hitting-word assumption $H2$ enters at a later step of the original construction.
+The monograph’s conditional record construction employs a certified $`N`$-bit raw key $f$ of bounded-time hardness rate $\delta$, an exponentially secure demi-bit of seed length $d$, and short witness-indistinguishable proofs. Take these three assumptions, called $H1, H3$ and $H4$ there. The independent hitting-word assumption $H2$ enters at a later step of the original construction.
 
-Fix a NO graph. An auxiliary word $z$ selects a complete scalar record table $F_{z}$. Bad syntax, a nonedge or a rejected proof gives zero. For a nonimage $z$, a verified proof guarantees that all endpoints of the encoded edge decrypt to the same bit. At endpoint $j$ the value is a public ciphertext bit plus the binary inner product of $f$ and a public vector $\ell_{j}$. The XOR amplifier reads a fixed number $w$ of raw bits, so $\ell_{j}$ has at most $w$ nonzero coordinates.
+Fix a NO graph. An auxiliary word $z$ selects a complete scalar record table $`F_{z}`$. Bad syntax, a nonedge or a rejected proof gives zero. For a nonimage $z$, a verified proof guarantees that all endpoints of the encoded edge decrypt to the same bit. At endpoint $j$ the value is a public ciphertext bit plus the binary inner product of $f$ and a public vector $`\ell_{j}`$. The XOR amplifier reads a fixed number $w$ of raw bits, so $`\ell_{j}`$ has at most $w$ nonzero coordinates.
 
-In §2.1 the fixed-coin tester rejects every image and accepts each nonimage $y$ whose complete $F_{y}$ has an addresswise program shorter than $\lfloor \delta N/3\rfloor$ at the protected clock. Demi-bit security therefore bounds their number by $K_{0}=\lfloor 2^{d+1-\alpha d}\rfloor$. We use this property of the original proof to constrain simulations that can change both headers and proofs. [Hirahara and Ilango, underlying record method](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf).
+In §2.1 the fixed-coin tester rejects every image and accepts each nonimage $y$ whose complete $`F_{y}`$ has an addresswise program shorter than $\lfloor \delta N/3\rfloor$ at the protected clock. Demi-bit security therefore bounds their number by $`K_{0}=\lfloor 2^{d+1-\alpha d}\rfloor`$. We use this property of the original proof to constrain simulations that can change both headers and proofs. [Hirahara and Ilango, underlying record method](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf).
 
-An interpreter may change headers, select templates after earlier answers and make polynomially many calls. Across all its actual accepted calls, choose one decryption form per call. If those forms together have binary $\operatorname{rank} r$, at most $wr$ raw key coordinates suffice to reproduce every one of its answers.
+An interpreter may change headers, select templates after earlier answers and make polynomially many calls. Across all its actual accepted calls, choose one decryption form per call. If those forms together have binary $`\mathrm{rank}\,r`$, at most $wr$ raw key coordinates suffice to reproduce every one of its answers.
 
 Every accepted actual call must use a nonimage template. Choose a basis among its selected forms. Their combined support $U$ has at most $wr$ coordinates, and every selected form vanishes outside $U$. To simulate an accepted query, inspect its public header and choose any endpoint whose form lies entirely on $U$. One exists on the actual path. All such endpoints decrypt to the same bit. Return its ciphertext XOR the parity of the stored raw key bits. Rejected queries need no key bits. Induction on the calls gives the entire adaptive transcript.
 
@@ -153,21 +153,21 @@ The support $U$ may depend on the NO graph, the key and the actual interpreter. 
 
 Let $a$ be the bit length of the interpreter, including every template name, lookup description and graph parameter it needs. Put $q=\min (N,wr)$. Store $U$ by its rank among the subsets of size at most $q$, and store $f$ on $U$. If the simulation has $t$ wrong source rows, supply their addresses and flip those answers. For addresses of $m$ bits the exact description length is at most
 
-$$
+```math
 a + \log_{2}(\sum_{j\le q} \binom{N}{j}) + q + tm + O(\log N),
-$$
+```
 
 with the logarithmic count rounded up.
 
-Subset unranking and raw-bit retrieval use fixed polynomial time. Fix the interpreter time exponent and the needed simulation clock before choosing the multiplier in $d=C \log_{2} N$, as permitted in §2.1. Scanning each compact proof and its $w$ coordinates per endpoint preserves this order of parameter choices.
+Subset unranking and raw-bit retrieval use fixed polynomial time. Fix the interpreter time exponent and the needed simulation clock before choosing the multiplier in $`d=C \log_{2} N`$, as permitted in §2.1. Scanning each compact proof and its $w$ coordinates per endpoint preserves this order of parameter choices.
 
-Choose any $0<c<1/2$ satisfying $h_{2}(c)+c<\delta /3$, where $h_{2}$ is binary entropy. If $a=o(N), t=o(N/\log N)$ and $r\le cN/w$, this program fits the tester’s cutoff. Hence at most $K_{0}$ nonimage words on a NO graph can admit any such simulation. The restriction allows arbitrary changes of header and polynomially many adaptive calls. The archive checks its simulation identity on 16,200 calls, including 4,326 for which a different endpoint supplies the answer.
+Choose any $0\lt c\lt 1/2$ satisfying $`h_{2}(c)+c\lt \delta /3`$, where $`h_{2}`$ is binary entropy. If $a=o(N), t=o(N/\log N)$ and $r\le cN/w$, this program fits the tester’s cutoff. Hence at most $`K_{0}`$ nonimage words on a NO graph can admit any such simulation. The restriction allows arbitrary changes of header and polynomially many adaptive calls. The archive checks its simulation identity on 16,200 calls, including 4,326 for which a different endpoint supplies the answer.
 
 ### 8.1 What would suffice to remove the hitting word
 
-A deterministic graph-polynomial writer would suffice under $H1, H3$ and $H4$ if it printed an ordinary table $U$ of cost at most $S'$ on YES and, on every NO graph, more than $K_{0}$ distinct nonimage slices each admitted an exact circuit using one call to $U$ and $b$ further gates, with $hS'+b\le 2hS$. Here $S$ is the original record budget and $h$ its chosen gap.
+A deterministic graph-polynomial writer would suffice under $H1, H3$ and $H4$ if it printed an ordinary table $U$ of cost at most $S'$ on YES and, on every NO graph, more than $`K_{0}`$ distinct nonimage slices each admitted an exact circuit using one call to $U$ and $b$ further gates, with $hS'+b\le 2hS$. Here $S$ is the original record budget and $h$ its chosen gap.
 
-Indeed, if $U$ had cost at most $hS'$ on a NO graph, substituting its circuit once would make all those slices cost at most 2hS. The same density tester bounds them by $K_{0}$. This contradiction gives the NO direction at cutoff $S'$. For a writer built from nonimage record templates, the preceding theorem shows that covering so many slices requires a simulation that reaches linearly many independent raw decryption forms, or incurs one of the stated description or error costs.
+Indeed, if $U$ had cost at most $hS'$ on a NO graph, substituting its circuit once would make all those slices cost at most 2hS. The same density tester bounds them by $`K_{0}`$. This contradiction gives the NO direction at cutoff $S'$. For a writer built from nonimage record templates, the preceding theorem shows that covering so many slices requires a simulation that reaches linearly many independent raw decryption forms, or incurs one of the stated description or error costs.
 
 Constructing a writer with those properties remains open. The bound identifies a necessary property of this approach and provides a quantitative test for proposed simulations.
 
@@ -193,13 +193,13 @@ The exceptional singleton fibers are deliberately small. Sections 14–16 give a
 
 The encoder itself can be nonlinear while every one of its fibers is an affine flat. It may use a different flat for every output. Suppose only forward evaluation is available. Fix a key $K$ in a fiber $K+V$ of codimension $h$, and let $\rho$ be the logarithm of its exact list number from Section 3.
 
-If $h+\rho \le L\tau +s$, probing all changes to at most $s+1$ key bits suffices to recover a cover of size at most $\lfloor (h+\rho)/L\rfloor$. For constant $s$, polynomial list length and $L>s$ this is a deterministic polynomial-time minimum-cover algorithm on that fiber.
+If $h+\rho \le L\tau +s$, probing all changes to at most $s+1$ key bits suffices to recover a cover of size at most $\lfloor (h+\rho)/L\rfloor$. For constant $s$, polynomial list length and $`L\gt s`$ this is a deterministic polynomial-time minimum-cover algorithm on that fiber.
 
-Choose covers $W$ realizing $\rho$. Inside $V$ let $V_{0}$ consist of vectors zero on $W$. Its dimension is $d-h-\rho$. In the coordinates outside $W$, this binary code therefore has at most $h+\rho -\vert W\vert \le s$ independent parity checks. The kernel of an $s$-row matrix has a basis of words of weight at most $s+1$. Choose independent pivot columns and express each nonpivot as a sum of them. Its single nonpivot coordinate distinguishes the resulting kernel basis word.
+Choose covers $W$ realizing $\rho$. Inside $V$ let $`V_{0}`$ consist of vectors zero on $W$. Its dimension is $d-h-\rho$. In the coordinates outside $W$, this binary code therefore has at most $h+\rho -\vert W\vert \le s$ independent parity checks. The kernel of an $`s`$-row matrix has a basis of words of weight at most $s+1$. Choose independent pivot columns and express each nonpivot as a sum of them. Its single nonpivot coordinate distinguishes the resulting kernel basis word.
 
-Compute $U$ as the span of every probed direction that keeps $E(K)$ unchanged. The fiber hypothesis gives $V_{0}\subseteq U\subseteq V$. Write $t=\dim U-\dim V_{0}$. The computable orthogonal space $U^{\perp}$ has $\operatorname{rank} h+\rho -t$. Adding the units in $W$ raises this rank by $t$, since the vectors in $U$ zero on $W$ are exactly $V_{0}$. The branching algorithm of Section 3 finds a covering extension of rank at most $h+\rho$ in $O(2^{\rho})$ polynomial-time steps. Its smallest covered layer gives the result.
+Compute $U$ as the span of every probed direction that keeps $E(K)$ unchanged. The fiber hypothesis gives $`V_{0}\subseteq U\subseteq V`$. Write $`t=\dim U-\dim V_{0}`$. The computable orthogonal space $U^{\perp}$ has $`\mathrm{rank}\,h+\rho -t`$. Adding the units in $W$ raises this rank by $t$, since the vectors in $U$ zero on $W$ are exactly $`V_{0}`$. The branching algorithm of Section 3 finds a covering extension of rank at most $h+\rho$ in $O(2^{\rho})$ polynomial-time steps. Its smallest covered layer gives the result.
 
-If an encoder has at most $2^{b}$ output values and every fiber has list number at most $p$, a uniform key lies in a fiber of codimension exceeding $b+j$ with probability at most $2^{-j-1}$ for nonnegative integer $j$. This follows by adding the sizes of those small fibers. When $b+\lfloor \log_{2} p\rfloor \le L\tau +s$, use probe radius $s+j+1$ to obtain the bound with high probability even for unequal affine fibers. For balanced fibers the deterministic bound applies at every key.
+If an encoder has at most $2^{b}$ output values and every fiber has list number at most $p$, a uniform key lies in a fiber of codimension exceeding $b+j$ with probability at most $2^{-j-1}$ for nonnegative integer $j$. This follows by adding the sizes of those small fibers. When $`b+\lfloor \log_{2} p\rfloor \le L\tau +s`$, use probe radius $s+j+1$ to obtain the bound with high probability even for unequal affine fibers. For balanced fibers the deterministic bound applies at every key.
 
 The replay recovered exact covers in 1,728 searches using only the evaluators of hidden affine fibers. It also checked all pairwise constraints in 88 fibers from the exceptional-output construction in Section 9. The balanced lower bound in Section 16 allows nonlinear fibers.
 
@@ -207,13 +207,13 @@ The replay recovered exact covers in 1,728 searches using only the evaluators of
 
 ## 11. Why two flips suffice at one spare bit
 
-Suppose the encoder $E$ has at most $M$ outputs and one completion works for every key with a given output. Let $s=\log_{2} M-L\tau$ be its surplus. Draw a uniform key $K$. For a positive integer $t$, query $E$ on every key within Hamming distance $2t$ of $K$. Put a coordinate in $P$ if it takes the same value on every probed key with observation $E(K)$. Return the smallest layer of $P$ that covers the graph.
+Suppose the encoder $E$ has at most $M$ outputs and one completion works for every key with a given output. Let $`s=\log_{2} M-L\tau`$ be its surplus. Draw a uniform key $K$. For a positive integer $t$, query $E$ on every key within Hamming distance $2t$ of $K$. Put a coordinate in $P$ if it takes the same value on every probed key with observation $E(K)$. Return the smallest layer of $P$ that covers the graph.
 
 Every trial returns a verified cover. The chance that it is larger than a minimum cover is at most
 
-$$
+```math
 [s+t(2^{s}-1)^{1/t}]/L.
-$$
+```
 
 With one spare bit, $t=1$ gives failure probability at most $2/L$. The conclusion applies to arbitrary nonlinear encoders and unequal fiber sizes.
 
@@ -223,9 +223,9 @@ Fix a fiber $S$ and one compatible box $B$. Let $W$ be its pinned coordinates. T
 
 All charges in this box reach distinct points. In a collision, the two centers lie at distance at most $2t$. They must therefore agree on every coordinate chosen at either center. They differ exactly on the symmetric difference of the two chosen sets. Hence the centers and chosen sets are identical.
 
-Every box has size at most $2^{d-L\tau}$. Summing the distinct-point bound over all fibers gives $E[\sum_{0\le j\le t} \binom{m}{j}]\le 2^{s}$. For $m\ge 1$, the sum over $1\le j\le t$ is at least $(m/t)^{t}$. Use its $j=t$ term for $m\ge t$ and its $j=1$ term for $m<t$. Convexity yields $E[m]\le t(2^{s}-1)^{1/t}$.
+Every box has size at most $2^{d-L\tau}$. Summing the distinct-point bound over all fibers gives $`E[\sum_{0\le j\le t} \binom{m}{j}]\le 2^{s}`$. For $m\ge 1$, the sum over $1\le j\le t$ is at least $(m/t)^{t}$. Use its $j=t$ term for $m\ge t$ and its $j=1$ term for $m\lt t$. Convexity yields $`E[m]\le t(2^{s}-1)^{1/t}`$.
 
-On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\vert$. Thus $E\vert W\vert \le H(E(K))\le \log_{2} M$. The observed $P$ consists of $W$ and the $m$ missed free coordinates. If all $L$ layers are larger than minimum, $\vert P\vert -L\tau \ge L$. Markov’s inequality proves the bound. More generally, $s\le C \log_{2} L$ and a fixed integer $t>C$ give polynomial time and success tending to one.
+On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\vert$. Thus $`E\vert W\vert \le H(E(K))\le \log_{2} M`$. The observed $P$ consists of $W$ and the $m$ missed free coordinates. If all $L$ layers are larger than minimum, $\vert P\vert -L\tau \ge L$. Markov’s inequality proves the bound. More generally, $`s\le C \log_{2} L`$ and a fixed integer $`t\gt C`$ give polynomial time and success tending to one.
 
 <a id="section-12"></a>
 
@@ -233,15 +233,15 @@ On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\ve
 
 Suppose each observation has a list of at most $p$ completions. Assign each key to its first successful table in some witnessing list for its observation. These hidden cells $S$ form a partition with at most $Mp$ parts. Each cell fits in its own compatible box $B$. The algorithm still sees only the public observation, and it tests every layer of its computed set $P$ directly against the graph.
 
-Write $d=vL$ and $s=\log_{2}(Mp)-L\tau$. Assume $s\le C \log_{2} L$ and $d\le L^{b}$ for constants $C,b$, and $p \log_{2} d=o(L)$. Fix an integer $t>C$. Querying a radius-$2t$ ball about a uniform key recovers a minimum cover with probability tending to one.
+Write $d=vL$ and $`s=\log_{2}(Mp)-L\tau`$. Assume $`s\le C \log_{2} L`$ and $d\le L^{b}$ for constants $C,b$, and $`p \log_{2} d=o(L)`$. Fix an integer $`t\gt C`$. Querying a radius-$`2t`$ ball about a uniform key recovers a minimum cover with probability tending to one.
 
-The previous section’s argument on the hidden partition gives $E[\vert W\vert -L\tau +m]\le s+t(2^{s}-1)^{1/t}=o(L)$. A public fiber can have points from another cell nearby. These may cause the algorithm to omit a coordinate pinned in its own cell. We count the layers on which that can happen.
+The previous section’s argument on the hidden partition gives $`E[\vert W\vert -L\tau +m]\le s+t(2^{s}-1)^{1/t}=o(L)`$. A public fiber can have points from another cell nearby. These may cause the algorithm to omit a coordinate pinned in its own cell. We count the layers on which that can happen.
 
 ### 12.1 Counting boxes that disagree near the sampled key
 
-Write $R=2t$ and $V(d,R)=\sum_{0\le j\le R} \binom{d}{j}$. For two boxes $B$ and $B'$ for the same observation put $a=\vert W(B)$ minus $W(B')\vert$. A point of $B$ within distance $R$ of $B'$ violates at most $R$ prescribed bits of $B'$. Once the violations have been chosen, every bit on the union of the two pinned sets is fixed. The number of such points is at most $V(d,R)\cdot 2^{d-L\tau -a}$.
+Write $R=2t$ and $`V(d,R)=\sum_{0\le j\le R} \binom{d}{j}`$. For two boxes $B$ and $B'$ for the same observation put $a=\vert W(B)$ minus $W(B')\vert$. A point of $B$ within distance $R$ of $B'$ violates at most $R$ prescribed bits of $B'$. Once the violations have been chosen, every bit on the union of the two pinned sets is fixed. The number of such points is at most $V(d,R)\cdot 2^{d-L\tau -a}$.
 
-There are at most $Mp^{2}$ ordered pairs. The probability of encountering a pair with $a\ge u$ is at most $p\cdot 2^{s-u}V(d,R)$. Choose $u=\lceil s+\log_{2} p+\log_{2} V(d,R)+2 \log_{2} L+1\rceil$. Outside an event of probability at most $L^{-2}$, a nearby box omits fewer than $u$ pins of the original box. At most $R$ shared pins have opposing values. All nearby boxes together can therefore erase at most $p(u+R)=o(L)$ true pins.
+There are at most $Mp^{2}$ ordered pairs. The probability of encountering a pair with $a\ge u$ is at most $p\cdot 2^{s-u}V(d,R)$. Choose $`u=\lceil s+\log_{2} p+\log_{2} V(d,R)+2 \log_{2} L+1\rceil`$. Outside an event of probability at most $L^{-2}$, a nearby box omits fewer than $u$ pins of the original box. At most $R$ shared pins have opposing values. All nearby boxes together can therefore erase at most $p(u+R)=o(L)$ true pins.
 
 A layer can fail to reveal its minimum cover if its true cover is larger than minimum, a free coordinate never changes in its hidden cell, or a true pin appears to vary. With probability tending to one, these three causes affect fewer than $L$ layers in total. At least one layer of the observed $P$ then equals its true minimum cover. Retaining the smallest verified cover finds it.
 
@@ -273,15 +273,15 @@ The next three sections show what changes when the graph can have several minimu
 
 ## 14. Equal-size fibers with prescribed answers
 
-To give an arbitrary sequence of forward queries distinct answers, Section 9 used tiny exceptional fibers. Here every output must occur equally often. Append a disjoint edge $AB$ to the graph. On $m$ selected positions of this edge the two endpoint bit strings form a grid point $(a,b)$ in $[N]^{2}$, with $N=2^{m}$. A row fixes A everywhere, a column fixes $B$ everywhere, and a mixed box chooses a side separately at each position. Every such box admits one common completion.
+To give an arbitrary sequence of forward queries distinct answers, Section 9 used tiny exceptional fibers. Here every output must occur equally often. Append a disjoint edge $AB$ to the graph. On $m$ selected positions of this edge the two endpoint bit strings form a grid point $(a,b)$ in $`[N]^{2}`$, with $N=2^{m}$. A row fixes A everywhere, a column fixes $B$ everywhere, and a mixed box chooses a side separately at each position. Every such box admits one common completion.
 
 For $q$ prescribed grid points, choose $N$ polynomial in $q$. There are $2N$ labeled boxes including a distinct compatible label for each prescription. For any subset of prescriptions with distinct points, partition the grid among those same labels, respecting that subset and giving exactly $N/2$ points to every label.
 
 ### 14.1 Constructing mixed boxes with room for a whole fiber
 
-There may be $u\le q$ prescriptions in a given group. Set $B=\lceil \log_{2}(2q+2)\rceil, k=16B, m=2k$. Choose $u$ binary words of length $k$ at mutual Hamming distance at least $k/4$. Greedily deleting balls of radius $k/4-1$ gives a code of size at least $2^{(1-h_{2}(1/4))k}>q$, where $h_{2}$ is binary entropy.
+There may be $u\le q$ prescriptions in a given group. Set $`B=\lceil \log_{2}(2q+2)\rceil, k=16B, m=2k`$. Choose $u$ binary words of length $k$ at mutual Hamming distance at least $k/4$. Greedily deleting balls of radius $k/4-1$ gives a code of size at least $`2^{(1-h_{2}(1/4))k}\gt q`$, where $`h_{2}`$ is binary entropy.
 
-Pair the $m$ positions. For each codeword select one position per pair according to its bit. This gives sets $S_{i}$ of size $m/2$ with $\vert S_{i}\triangle S_{j}\vert \ge k/2$. A mixed box through prescribed point $(a_{i},b_{i})$ fixes its A-bits on $S_{i}$ and its $B$-bits elsewhere. Its size is $N$. It meets a single row or column in at most $\sqrt{N}$ points. Two mixed boxes meet in at most $N\cdot 2^{-k/2}$ points because both sides are fixed wherever the two orientations differ.
+Pair the $m$ positions. For each codeword select one position per pair according to its bit. This gives sets $`S_{i}`$ of size $m/2$ with $`\vert S_{i}\triangle S_{j}\vert \ge k/2`$. A mixed box through prescribed point $`(a_{i},b_{i})`$ fixes its A-bits on $`S_{i}`$ and its $`B`$-bits elsewhere. Its size is $N$. It meets a single row or column in at most $\sqrt{N}$ points. Two mixed boxes meet in at most $N\cdot 2^{-k/2}$ points because both sides are fixed wherever the two orientations differ.
 
 Begin with all $N$ row labels and $N$ column labels. Remove $u$ row labels outside the prescribed rows and replace them with the $u$ mixed boxes. Each mixed box has more than $N/2$ points outside the removed rows and outside every other mixed box. The count lost is at most $u\sqrt{N}+uN\cdot 2^{-k/2}$.
 
@@ -293,21 +293,21 @@ Give each mixed label its prescribed point if required in this context. Fill its
 
 The mixed labels have taken $uN/2$ cells, all in the active $N-u$ rows. Their occupied cells meet any row or column at most $\Delta =u\sqrt{N}$ times. Give every cell of the $u$ removed rows to its column. We now assign each unclaimed active cell to either its row label or its column label.
 
-Select $N/2$ unclaimed cells in each active row for its row label. Column $j$ must have exactly $c_{j}=N/2-D_{j}$ such selections, where $D_{j}$ is the number already occupied by mixed labels in that column. Every other cell goes to its column label. Both row and column labels then contain exactly $N/2$ points.
+Select $N/2$ unclaimed cells in each active row for its row label. Column $j$ must have exactly $`c_{j}=N/2-D_{j}`$ such selections, where $`D_{j}`$ is the number already occupied by mixed labels in that column. Every other cell goes to its column label. Both row and column labels then contain exactly $N/2$ points.
 
-The total row demand and the sum of the column quotas both equal $(N-u)N/2$. An integral bipartite flow exists if every set of $z$ active rows satisfies $\sum_{j} \min (c_{j},\deg_{z}(j))\ge zN/2$. Here $\deg_{z}(j)$ is the number of unclaimed cells in column $j$ on those $z$ rows. This is the cut condition for a network with unit capacity on each cell.
+The total row demand and the sum of the column quotas both equal $(N-u)N/2$. An integral bipartite flow exists if every set of $z$ active rows satisfies $`\sum_{j} \min (c_{j},\deg_{z}(j))\ge zN/2`$. Here $`\deg_{z}(j)`$ is the number of unclaimed cells in column $j$ on those $z$ rows. This is the cut condition for a network with unit capacity on each cell.
 
 ### 15.1 All three possible sizes of a row set
 
-If $z\ge N/2$, then $\deg_{z}(j)\ge z-D_{j}\ge c_{j}$. The sum is the full demand $(N-u)N/2$, enough for these rows.
+If $z\ge N/2$, then $`\deg_{z}(j)\ge z-D_{j}\ge c_{j}`$. The sum is the full demand $(N-u)N/2$, enough for these rows.
 
-If $u\le z\le N/2$, every term is at least $z-D_{j}$. The sum is at least Nz$-uN/2$, which is at least $zN/2$ by $z\ge u$.
+If $u\le z\le N/2$, every term is at least $`z-D_{j}`$. The sum is at least Nz$`-uN/2`$, which is at least $zN/2$ by $z\ge u$.
 
-If $z<u$, every $c_{j}\ge N/2-\Delta \ge u$. The sum counts all available cells on the chosen rows. Each active row has at least $N-\Delta \ge N/2$ such cells.
+If $z\lt u$, every $`c_{j}\ge N/2-\Delta \ge u`$. The sum counts all available cells on the chosen rows. Each active row has at least $N-\Delta \ge N/2$ such cells.
 
 The cut conditions give an integral assignment. A finite flow algorithm also constructs it in time polynomial in $N$. The box labels and their fixed coordinates depend only on the list of points, while the allocation of cells inside those boxes can vary with a context.
 
-The archived program built 58 balanced partitions of a $64$-by-64 grid, checked all 237,568 cell assignments and 82 required labels, and confirmed that each of the 128 labels receives 32 cells. The tests include the same grid point prescribed several different labels in separate contexts.
+The archived program built 58 balanced partitions of a $`64`$-by-64 grid, checked all 237,568 cell assignments and 82 required labels, and confirmed that each of the 128 labels receives 32 cells. The tests include the same grid point prescribed several different labels in separate contexts.
 
 <a id="section-16"></a>
 
@@ -319,7 +319,7 @@ Even for equally frequent outputs, one completion per output and exactly one spa
 
 Fix a minimum cover of $G$. A header $h$ consists of all $L$ bits of each chosen vertex and the A-bits at the $L-m$ ordinary positions of the new edge. Its remaining $2m$ bits are the grid point. The other key bits form a context. For each queried header, designate a different mixed label for each distinct queried key with that header. Within one context, distinct full keys give distinct grid points. Section 15 therefore supplies a balanced partition meeting every prescription in that context.
 
-For other contexts with the same header, use a partition with no prescribed labels. For unqueried headers simply publish the grid row and the first $B$-bit. Every (header,label) has the same number of preimages because it receives $N/2$ cells in each context. One completion works for each pair using the fixed cover of $G$, side A on the ordinary positions, and the fixed box orientation on the grid positions.
+For other contexts with the same header, use a partition with no prescribed labels. For unqueried headers simply publish the grid row and the first $`B`$-bit. Every (header,label) has the same number of preimages because it receives $N/2$ cells in each context. One completion works for each pair using the fixed cover of $G$, side A on the ordinary positions, and the fixed box orientation on the grid positions.
 
 The output uses $L\tau +L-m+(m+1)=L(\tau +1)+1$ bits. The queried keys have distinct outputs. A permutation supported on at most $2q$ output names makes those outputs agree with the simulated answers. The evaluator stores its chosen cover and polynomially many headers, contexts and grid tables. Their total size is polynomial because $N$ is polynomial in $q$.
 

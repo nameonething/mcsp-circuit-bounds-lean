@@ -3,14 +3,15 @@
 Static trust-base and axiom auditor for McspLean and Monograph.
 
 Checks:
-1. Comment-stripped scan across both Lake libraries for forbidden
-   tokens (sorry, admit, axiom, native_decide, unsafe, implemented_by, extern, partial).
-2. Optional (--check-axioms): executes each maintained axiom audit
-   and verifies every audited theorem depends strictly on a subset of
+1. Check both root import closures, the archived source and declaration
+   inventory, and forbidden code tokens in the two libraries.
+2. Optional (--check-axioms): execute the three named axiom audits and
+   reject repeated declarations or dependencies outside
    {propext, Classical.choice, Quot.sound}.
 """
 
 import argparse
+from hashlib import sha256
 import pathlib
 import re
 import subprocess
@@ -18,6 +19,7 @@ import sys
 
 FORBIDDEN_TOKENS = [
     "sorry",
+    "sorryAx",
     "admit",
     "axiom",
     "native_decide",
@@ -27,6 +29,10 @@ FORBIDDEN_TOKENS = [
     "partial",
 ]
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+AUDIT_COMMAND = re.compile(r"^#print\s+axioms\s+(\S+)\s*$", re.M)
+LEAN_LITERAL = re.compile(r'''"(?:\\[\s\S]|[^"\\])*"|'(?:\\[^\n]|[^'\\\n])' ''', re.X)
+RAW_OPEN = re.compile(r'r(#+)?"')
+IMPORT_LINE = re.compile(r"(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w. ]+)")
 
 
 def strip_lean_comments(src: str) -> str:
@@ -34,6 +40,22 @@ def strip_lean_comments(src: str) -> str:
     out: list[str] = []
     i, n, depth = 0, len(src), 0
     while i < n:
+        if depth == 0 and src[i] == "r":
+            opening = RAW_OPEN.match(src, i)
+            if opening:
+                closing = '"' + (opening[1] or "")
+                finish = src.find(closing, opening.end())
+                if finish >= 0:
+                    end = finish + len(closing)
+                    out.append(src[i:end])
+                    i = end
+                    continue
+        if depth == 0 and src[i] in "\"'":
+            literal = LEAN_LITERAL.match(src, i)
+            if literal:
+                out.append(literal[0])
+                i = literal.end()
+                continue
         if depth == 0 and src[i : i + 2] == "--":
             j = src.find("\n", i)
             if j == -1:
@@ -41,9 +63,11 @@ def strip_lean_comments(src: str) -> str:
             out.append("\n")
             i = j + 1
         elif src[i : i + 2] == "/-":
+            out.append(" ")
             depth += 1
             i += 2
         elif depth > 0 and src[i : i + 2] == "-/":
+            out.append(" ")
             depth -= 1
             i += 2
         else:
@@ -52,30 +76,80 @@ def strip_lean_comments(src: str) -> str:
     return "".join(out)
 
 
+def local_imports(cleaned: str) -> set[str]:
+    imports = set()
+    for line in cleaned.splitlines():
+        text = line.strip()
+        if not text or text in {"module", "prelude"}:
+            continue
+        match = IMPORT_LINE.fullmatch(text)
+        if match is None:
+            break
+        imports.update(name for name in match[1].split()
+                       if name.split(".", 1)[0] in {"McspLean", "Monograph"})
+    return imports
+
+
 def audit_static_tokens(repo_root: pathlib.Path) -> tuple[int, int, int, list[tuple[str, int, str]]]:
     pat = re.compile(r"\b(" + "|".join(FORBIDDEN_TOKENS) + r")\b")
     modules = sorted(f for lib in ("McspLean", "Monograph") for f in (repo_root / lib).rglob("*.lean"))
     lean_files = [repo_root / "McspLean.lean", repo_root / "Monograph.lean", *modules]
     hits: list[tuple[str, int, str]] = []
+    imports: dict[str, set[str]] = {}
     total_lines = 0
     total_theorems = 0
     for f in lean_files:
         raw = f.read_text(encoding="utf-8")
+        cleaned = strip_lean_comments(raw)
         if f in modules:
             total_lines += len(raw.splitlines())
-            total_theorems += len(re.findall(r"^(?:private\s+)?theorem\s+", raw, re.M))
-        cleaned = strip_lean_comments(raw)
+            total_theorems += len(re.findall(r"^(?:private\s+)?theorem\s+", cleaned, re.M))
+        name = ".".join(f.relative_to(repo_root).with_suffix("").parts)
+        imports[name] = local_imports(cleaned)
         for line_no, line in enumerate(cleaned.splitlines(), 1):
             if pat.search(line):
                 hits.append((str(f.relative_to(repo_root)), line_no, line.strip()))
+    pending = ["McspLean", "Monograph"]
+    reached = set()
+    while pending:
+        name = pending.pop()
+        if name not in reached:
+            reached.add(name)
+            pending.extend(imports.get(name, ()))
+    missing = set(imports) - reached
+    if missing:
+        raise ValueError(f"Lean sources outside both root import closures: {sorted(missing)}")
     return len(modules), total_lines, total_theorems, hits
 
 
-def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str) -> list[str]:
+def audit_legacy_inventory(repo_root: pathlib.Path) -> None:
+    """Match every archived source and its public theorem inventory to the actual checkout."""
+    source = (repo_root / "Monograph" / "LegacySources.md").read_text(encoding="utf-8")
+    sections = re.findall(r"^## \x60([\w.]+)\x60\n(.*?)(?=^## |\Z)", source, re.M | re.S)
+    names = []
+    if len(sections) != 37 or len({module for module, _ in sections}) != 37:
+        raise ValueError("The archived inventory must identify its 37 distinct Lean modules")
+    for module, body in sections:
+        path = repo_root.joinpath(*module.split(".")).with_suffix(".lean")
+        digest = sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if not re.search(r"^Integrated SHA-256 \x60" + digest + r"\x60\.$", body, re.M):
+            raise ValueError(f"Archived Lean source digest differs for {module}")
+        found = re.findall(r"^- \x60([\w.]+)\x60$", body, re.M)
+        if not re.search(r"^Public theorems \(" + str(len(found)) + r"\)$", body, re.M):
+            raise ValueError(f"Public theorem count differs for {module}")
+        names.extend(found)
+    audit = (repo_root / "scripts" / "AuditMonographLegacy.lean").read_text(encoding="utf-8")
+    expected = AUDIT_COMMAND.findall(strip_lean_comments(audit))
+    if len(set(names)) != 290 or sorted(names) != sorted(expected) or len(names) != 290:
+        raise ValueError("Archived theorem inventory differs from the 290 named axiom checks")
+    print("Verified 37 archived Lean source digests and 290 public audit entries.")
+
+
+def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str, seen: set[str]) -> list[str]:
     source = strip_lean_comments((repo_root / "scripts" / audit).read_text(encoding="utf-8"))
-    names = re.findall(r"^#print\s+axioms\s+(\S+)\s*$", source, re.M)
+    names = AUDIT_COMMAND.findall(source)
     proc = subprocess.run(
-        [lake_bin, "env", "lean", f"scripts/{audit}"],
+        [lake_bin, "env", "lean", "-DwarningAsError=true", f"scripts/{audit}"],
         cwd=repo_root,
         capture_output=True,
         text=True,
@@ -88,6 +162,10 @@ def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str) -> list[str
         raise RuntimeError(f"{audit} failed with exit code {proc.returncode}")
 
     bad: list[str] = []
+    repeated = seen.intersection(names)
+    if repeated:
+        bad.append(f"{audit} repeats declarations from another audit: {sorted(repeated)}")
+    seen.update(names)
     checked: list[str] = []
     # Lean wraps long axiom lists. Match the complete declaration report while
     # continuing to reject diagnostics or unrelated text before or after it.
@@ -118,7 +196,7 @@ def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str) -> list[str
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit McspLean trust base and axioms.")
-    parser.add_argument("--check-axioms", action="store_true", help="Also run lake env lean scripts/AuditAxioms.lean")
+    parser.add_argument("--check-axioms", action="store_true", help="Also run all three named Lean axiom audits")
     parser.add_argument("--lake", default="lake", help="Path to lake executable (default: lake)")
     args = parser.parse_args()
 
@@ -129,17 +207,19 @@ def main() -> int:
         for path, ln, text in hits:
             print(f"  FORBIDDEN: {path}:{ln}: {text}", file=sys.stderr)
         return 1
+    audit_legacy_inventory(repo_root)
 
     if args.check_axioms:
         bad = []
+        seen: set[str] = set()
         for audit in ("AuditAxioms.lean", "AuditMonographLegacy.lean", "AuditMonograph.lean"):
-            bad.extend(audit_axioms(repo_root, args.lake, audit))
+            bad.extend(audit_axioms(repo_root, args.lake, audit, seen))
         if bad:
             for item in bad:
                 print(f"  AXIOM ERROR: {item}", file=sys.stderr)
             return 1
 
-    print("ALL TRUST-BASE CHECKS PASSED.")
+    print("ALL TRUST-BASE CHECKS PASSED." if args.check_axioms else "STATIC TRUST-BASE CHECKS PASSED.")
     return 0
 
 

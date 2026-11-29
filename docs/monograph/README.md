@@ -1,6 +1,6 @@
 # Levin’s question and the Minimum Circuit Size Problem
 
-Read the current results for the graph-cutoff theorem, its hypotheses, and the matching example. The verification ledger links each claim to its proof or finite check. [Current results](read/current-results-01.md) · [Verification ledger](verification.md) · [Complete master and embedded replay sources](../Levin-MCSP-Master-Monograph.md)
+Read the current results for the graph-cutoff theorem, its hypotheses, and the matching example. The verification ledger links each claim to its proof or finite check. [Current results](read/current-results-01.md) · [Verification ledger](verification.md) · [Complete master file](../Levin-MCSP-Master-Monograph.md)
 
 ## The question, the circuit model and the main implications
 
@@ -86,3 +86,24 @@ Read the current results for the graph-cutoff theorem, its hypotheses, and the m
 ## Verification, sources and executable replay
 
 - [Verification, sources and executable replay](read/verification-01.md)
+
+## Embedded sources and certificates
+
+The 76 original files are grouped by source directory. Each entry retains its SHA-256 digest.
+
+- [`alternative/`](sources/alternative.md)
+- [`initial/`](sources/initial.md)
+- [`lift/`](sources/lift.md)
+- [`one_read/`](sources/one_read.md)
+- [`quadratic/`](sources/quadratic.md)
+- [`ranklean/`](sources/ranklean.md)
+- [`round10/`](sources/round10.md)
+- [`round11/`](sources/round11.md)
+- [`round12/`](sources/round12.md)
+- [`round4/`](sources/round4.md)
+- [`round5/`](sources/round5.md)
+- [`round6/`](sources/round6.md)
+- [`round7/`](sources/round7.md)
+- [`round9/`](sources/round9.md)
+- [`sixbit/`](sources/sixbit.md)
+- [`source_limit/`](sources/source_limit.md)

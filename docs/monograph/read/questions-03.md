@@ -14,7 +14,7 @@ Choose the first profile by lexicographic order. A wildcard root setting can be 
 
 Construct a finite grammar with one nonterminal $(S,\lambda)$ per subset and label vector. A fresh-variable terminal consumes its singleton and must satisfy the labels in every setting. A register terminal consumes no fresh variable and is evaluated at its given bit in every setting. Constants consume no fresh variable. A terminal or its complement must obey all labels simultaneously. Each terminal costs zero gates.
 
-For a disjoint split $S=S_1\sqcup S_2$, try a binary gate and two child label vectors. Empty sides are allowed. In each setting and data assignment, every bit permitted by the left child and every bit permitted by the right child must give the parent value when the parent is constrained. A wildcard child permits either bit. Such a production costs one plus the two children's costs. The same tree structure and binary operations must serve every setting.
+For a disjoint split $`S=S_1\sqcup S_2`$, try a binary gate and two child label vectors. Empty sides are allowed. In each setting and data assignment, every bit permitted by the left child and every bit permitted by the right child must give the parent value when the parent is constrained. A wildcard child permits either bit. Such a production costs one plus the two children's costs. The same tree structure and binary operations must serve every setting.
 
 Soundness follows by induction on derivations. For completeness take any actual successful tree at one fixed setting. Label each constant subtree by its constant. For a nonconstant subtree, fix all data outside it. The dependence of the root on its bit is unary. If any outside assignment distinguishes the two bits, the subtree determines exactly two global row profiles. Label it by its actual function, one of the two class indicators. Label every other nonconstant subtree by wildcard. If a parent is constant, the actual ranges of both children are independently attainable on their disjoint sets of fresh bits, since register values are fixed. Every permitted child pair therefore yields that constant. If a parent is observable, its gate cannot be sensitive to an unobservable nonconstant child at any attainable sibling value, as such a sibling and a distinguishing outside assignment would observe the child. These labels give a valid production at every node, including nodes with no fresh data. Assign them in each setting to obtain a derivation for the entire tree.
 
@@ -33,14 +33,14 @@ Suppose a deterministic polynomial-time SAT reduction writes an ordinary truth t
 
 This extends the analysis of reduction architectures to some regimes of linear or larger gate excess. For example, maintain two bits $u,v$ for Hamming weight congruent to 1 or 2 modulo 3, initially zero. Export the next data bit $x$, then compute and export
 
-$$
- u'=(\neg x\land u)\lor(x\land\neg u\land\neg v),\qquad
- v'=(\neg x\land v)\lor(x\land u).
-$$
+```math
+u'=(\neg x\land u)\lor(x\land\neg u\land\neg v),\qquad
+v'=(\neg x\land v)\lor(x\land u).
+```
 
 The maximum retained set is $(u,v,x,u')$ before producing $v'$. Thereafter keep $(u',v')$. The final output is $\neg u\land\neg v$. This uses at most $7q+1$ binary gates and width four. Stockmeyer's unrestricted lower bound for this same function is $5q/2-O(1)$, so every circuit has excess at least $3q/2-O(1)$. This exhibits a bounded-width construction with unavoidable linear excess. [Stockmeyer, 1977](https://research.ibm.com/publications/on-the-combinational-complexity-of-certain-symmetric-boolean-functions)
 
-For general ordinary circuits the supplied monograph gives the stronger excess-only bound $2^{O(s+e\log(v+s))}\operatorname{poly}(2^v)$, using enumeration up to input permutations and Luks's isomorphism algorithm. It is polynomial at $e=O(v/\log v)$. Cutting only donors gives $w\le e$, which explains the relationship between the two algorithms. Live-signal width can be small when $e$ is much larger, as the modulo example demonstrates. The missing step for unrestricted exact MCSP would be to handle arbitrary width without enumerating all register histories. Revision 5, §6
+For general ordinary circuits the supplied monograph gives the stronger excess-only bound $2^{O(s+e\log(v+s))}\mathrm{poly}(2^v)$, using enumeration up to input permutations and Luks's isomorphism algorithm. It is polynomial at $e=O(v/\log v)$. Cutting only donors gives $w\le e$, which explains the relationship between the two algorithms. Live-signal width can be small when $e$ is much larger, as the modulo example demonstrates. The missing step for unrestricted exact MCSP would be to handle arbitrary width without enumerating all register histories. Revision 5, §6
 
 <a id="questions-quadraticinterfaces"></a>
 
@@ -48,11 +48,11 @@ For general ordinary circuits the supplied monograph gives the stronger excess-o
 
 For a simple graph $G$ on $n$ labelled variables write
 
-$$
+```math
 Q_G(x)=\bigoplus_{\{i,j\}\in E(G)}x_i x_j .
-$$
+```
 
-A cubic graph gives a $3n-1$ gate ordinary circuit. Use one binary AND per edge and XOR the resulting $3n/2$ bits. Every input is essential. On choosing an incident neighbor $j$, the derivative in $x_i$ equals one at the assignment $x_j=1$ with all other bits zero.
+A cubic graph gives a $3n-1$ gate ordinary circuit. Use one binary AND per edge and XOR the resulting $3n/2$ bits. Every input is essential. On choosing an incident neighbor $j$, the derivative in $`x_i`$ equals one at the assignment $`x_j=1`$ with all other bits zero.
 
 
 <a id="questions-quadraticinterfaces--a-limitation-of-enumerating-circuit-functions-up-to-symmetry"></a>
@@ -61,32 +61,32 @@ A cubic graph gives a $3n-1$ gate ordinary circuit. Use one binary AND per edge 
 
 **Proposition.** At $s=3n-1$, hence $e=s-(n-1)=2n$, there are $2^{\Omega(n\log n)}$ distinct equivalence classes of YES tables under input permutations, input complements and output complement, for $n=6m$.
 
-Take three left and three right blocks of $m$ vertices. Independently choose a perfect matching between each of the nine left-right block pairs. Their union is a simple cubic graph and the labelled graph determines all nine matchings. This gives $(m!)^9$ labelled graphs and at least $(m!)^9/(6m)!$ graph isomorphism classes. Stirling's bounds give logarithm $3m\log_2 m-O(m)$.
+Take three left and three right blocks of $m$ vertices. Independently choose a perfect matching between each of the nine left-right block pairs. Their union is a simple cubic graph and the labelled graph determines all nine matchings. This gives $(m!)^9$ labelled graphs and at least $(m!)^9/(6m)!$ graph isomorphism classes. Stirling's bounds give logarithm $`3m\log_2 m-O(m)`$.
 
-For distinct indices $i,j$ the XOR of the four values of $Q_G$ on any coordinate $(i,j)$-square equals the adjacency bit $[ij\in E(G)]$. Complements of input and output bits preserve this value. An input permutation permutes the matrix's rows and columns together. Thus equivalence of the Boolean tables implies graph isomorphism. It follows that a synthesis algorithm that explicitly lists at least one representative of *every* YES orbit at this cutoff takes $2^{\Omega(e\log e)}$ time for these parameters. A target-dependent decision procedure can avoid enumerating those orbits.
+For distinct indices $i,j$ the XOR of the four values of $`Q_G`$ on any coordinate $`(i,j)`$-square equals the adjacency bit $`[ij\in E(G)]`$. Complements of input and output bits preserve this value. An input permutation permutes the matrix's rows and columns together. Thus equivalence of the Boolean tables implies graph isomorphism. It follows that a synthesis algorithm that explicitly lists at least one representative of *every* YES orbit at this cutoff takes $2^{\Omega(e\log e)}$ time for these parameters. A target-dependent decision procedure can avoid enumerating those orbits.
 
 
 <a id="questions-quadraticinterfaces--every-small-width-computation-has-a-balanced-cut-with-few-rows"></a>
 
 #### Every small-width computation has a balanced cut with few rows
 
-Consider the decomposition of LiveRegisters.md. Assume $n\ge2$ essential variables, and put $t=\lceil n/3\rceil$. In a sequence computing any target, choose the first tree whose completion takes the used prefix to at least $t$ variables. Let $P$ be all the previously used variables, with $p=|P|<t$. In this tree choose a minimal subtree with at least $t-p$ fresh variables, and let $S$ be those variables. A leaf gives $p+|S|=t$. At an internal node each child has fewer than $t-p$ fresh variables, so $p+|S|\le 2t-p-2\le\lfloor2n/3\rfloor$. In either case $A=P\cup S$ is balanced.
+Consider the decomposition of LiveRegisters.md. Assume $n\ge2$ essential variables, and put $t=\lceil n/3\rceil$. In a sequence computing any target, choose the first tree whose completion takes the used prefix to at least $t$ variables. Let $P$ be all the previously used variables, with $p=|P|\lt t$. In this tree choose a minimal subtree with at least $t-p$ fresh variables, and let $S$ be those variables. A leaf gives $p+|S|=t$. At an internal node each child has fewer than $t-p$ fresh variables, so $p+|S|\le 2t-p-2\le\lfloor2n/3\rfloor$. In either case $A=P\cup S$ is balanced.
 
 The complete residual table after fixing $A$ is determined by the at most $w$ old signal values and the selected subtree's single output bit. All previously used inputs can affect the remainder only through the old signals. All fresh variables in $S$ are read once inside that subtree. Thus at most $2^{w+1}$ different residual tables occur at the balanced cut, even if an intermediate tree has arbitrarily many gates. For any given complete table this necessary condition can be checked directly in polynomial time in its length, by scanning the table for each of the at most $2^n$ candidate subsets.
 
-**Corollary.** If every balanced cut of $G$ has crossing adjacency matrix of binary rank at least $\rho$, every such program for $Q_G$ needs $w\ge \rho-1$, at any gate budget.
+**Corollary.** If every balanced cut of $G$ has crossing adjacency matrix of binary rank at least $\rho$, every such program for $`Q_G`$ needs $w\ge \rho-1$, at any gate budget.
 
 For a fixed assignment $a$ on $A$ the residual on $B=\bar A$ has the form
 
-$$
- Q_{G[B]}(y)\oplus (M^\mathsf T a)\cdot y\oplus Q_{G[A]}(a),
-$$
+```math
+Q_{G[B]}(y)\oplus (M^\mathsf T a)\cdot y\oplus Q_{G[A]}(a),
+```
 
 where $M$ is the crossing adjacency matrix. Distinct coefficient vectors $M^\mathsf T a$ give distinct residual tables regardless of the constant. There are $2^{\mathrm{rank}(M)}$ such vectors, which proves the claim.
 
 In a crossing graph of maximum degree $d$, a greedy induced matching has at least $|\partial A|/(2d^2)$ edges. Selecting an edge $uv$ requires discarding only edges incident to a crossing neighbor of $u$ or $v$, at most $2d^2$ in total. The matching endpoints give an identity submatrix, hence this is also a lower bound on the binary rank. In a cubic Ramanujan graph the second Laplacian eigenvalue is at least $3-2\sqrt2$. Applying the Rayleigh quotient to the centered indicator of $A$ gives $|\partial A|\ge(3-2\sqrt2)|A|(1-|A|/n)$. At a balanced cut this is at least $2(3-2\sqrt2)n/9$. Infinite simple cubic examples exist. [Marcus, Spielman and Srivastava](https://annals.math.princeton.edu/2015/182-1/p07)
 
-It follows that infinitely many scalar tables have ordinary circuits with $3n-1$ gates and need at least $(3-2\sqrt2)n/81-1$ live signals in every decomposition, even if its gate budget is increased. The donor cut of a minimum circuit gives width at most its excess, so the same argument directly implies the unrestricted size lower bound $C(Q_G)\ge n+(3-2\sqrt2)n/81-2$ for these graphs. Modulo three, by comparison, has a fixed-width construction and an unrestricted lower bound of $5n/2-O(1)$. The register criterion distinguishes two behaviors at linear circuit size.
+It follows that infinitely many scalar tables have ordinary circuits with $3n-1$ gates and need at least $(3-2\sqrt2)n/81-1$ live signals in every decomposition, even if its gate budget is increased. The donor cut of a minimum circuit gives width at most its excess, so the same argument directly implies the unrestricted size lower bound $`C(Q_G)\ge n+(3-2\sqrt2)n/81-2`$ for these graphs. Modulo three, by comparison, has a fixed-width construction and an unrestricted lower bound of $5n/2-O(1)$. The register criterion distinguishes two behaviors at linear circuit size.
 
 <a id="questions-smallexcess"></a>
 
@@ -299,7 +299,7 @@ Indeed each fixed class has at most `2^l` divided by this ball size many words, 
 
 ### 5.16  From quadratic truth tables to a graph deletion bound
 
-Let $C(f)$ count ordinary two-input Boolean gates with arbitrary truth tables, one scalar output, and free constants and polarity. A quadratic Boolean function has a unique multilinear polynomial over $\mathbb F_2$. Put an edge $ij$ in its graph $G_f$ when the coefficient of $x_i x_j$ is one. Isolated vertices may have nonzero linear coefficients. Let $p$ be the number of essential variables.
+Let $C(f)$ count ordinary two-input Boolean gates with arbitrary truth tables, one scalar output, and free constants and polarity. A quadratic Boolean function has a unique multilinear polynomial over $`\mathbb F_2`$. Put an edge $ij$ in its graph $`G_f`$ when the coefficient of $`x_i x_j`$ is one. Isolated vertices may have nonzero linear coefficients. Let $p$ be the number of essential variables.
 
 
 <a id="questions-quadratic-circuit-lower-bounds--the-graph-bound"></a>
@@ -308,45 +308,45 @@ Let $C(f)$ count ordinary two-input Boolean gates with arbitrary truth tables, o
 
 On the current induced graph use the following moves until it is empty.
 
-* Delete isolated vertices or whole connected components isomorphic to $K_{a,b}$, with $a,b\ge1$, for free.
+* Delete isolated vertices or whole connected components isomorphic to $`K_{a,b}`$, with $a,b\ge1$, for free.
 * Delete a nonempty independent set whose vertices have identical open neighborhoods for cost one. Singletons qualify. Recompute neighborhoods after each move.
 
 Let $D(G)$ be the minimum cost. For every nonconstant quadratic $f$,
 
-$$
+```math
 C(f)\ \ge\ p-1+D(G_f).
-$$
+```
 
 **Circuit excess.** Fix dummy inputs and simplify constant/unary gates, equal operands, and gates outside the output cone. A minimum circuit can therefore have exactly its $p$ essential inputs as sources and binary gates depending on both operands. The connected underlying undirected multigraph has $p+g$ vertices and $2g$ edges. Its cycle rank is $e=g-p+1$.
 
 Specializing inputs and simplifying cannot increase this rank. A unary gate is removed by contracting the edge from its surviving operand and dropping its other edge. A constant signal can be replaced by a separate constant leaf at each use. Splitting in this way, deleting unused vertices and fixing newly inessential inputs cannot create a cycle. Signed wires account for negations during contraction. A circuit for a single literal has rank zero. When specialization yields a constant, the resulting interaction graph is empty after isolated vertices are removed.
 
-**The tree case.** If $e=0$, the circuit is read-once, including at its inputs. At an affine gate with two genuine operands the interaction graph is a disjoint union. At a nonlinear gate with disjoint nonconstant operands $A,B$, the output is $AB+uA+vB+w$. Its degree is exactly $\deg A+\deg B$, since a top mixed term survives. If the output has degree at most two, both operands are affine and their interaction graph at this node is a complete bipartite graph on their two essential supports. Applying these facts down the tree proves $D(G_f)=0$. Arbitrary linear terms can affect the converse. For a homogeneous quadratic the converse holds by computing the two parities of each biclique, multiplying, then XORing the components. For a nonconstant affine function the graph has no edges, and the parity of its $p$ essential inputs costs exactly $p-1$.
+**The tree case.** If $e=0$, the circuit is read-once, including at its inputs. At an affine gate with two genuine operands the interaction graph is a disjoint union. At a nonlinear gate with disjoint nonconstant operands $A,B$, the output is $AB+uA+vB+w$. Its degree is exactly $\deg A+\deg B$, since a top mixed term survives. If the output has degree at most two, both operands are affine and their interaction graph at this node is a complete bipartite graph on their two essential supports. Applying these facts down the tree proves $`D(G_f)=0`$. Arbitrary linear terms can affect the converse. For a homogeneous quadratic the converse holds by computing the two parities of each biclique, multiplying, then XORing the components. For a nonconstant affine function the graph has no edges, and the parity of its $p$ essential inputs costs exactly $p-1$.
 
-**The shared case.** Choose a first vertex $z$ of fan-out at least two in topological order. Its entire input cone is a read-once tree $H$ on a nonempty block $U$. All wires carrying information from $U$ to the rest pass through $z$. The tree computes a nonconstant function depending on every input in $U$, because its children have disjoint supports and all gates genuinely depend on each child. A shared primary input is included by taking $U=\{i\}$ and $H(x_i)=x_i$. Writing $y$ for the other inputs gives the identity
+**The shared case.** Choose a first vertex $z$ of fan-out at least two in topological order. Its entire input cone is a read-once tree $H$ on a nonempty block $U$. All wires carrying information from $U$ to the rest pass through $z$. The tree computes a nonconstant function depending on every input in $U$, because its children have disjoint supports and all gates genuinely depend on each child. A shared primary input is included by taking $`U=\{i\}`$ and $`H(x_i)=x_i`$. Writing $y$ for the other inputs gives the identity
 
-$$
- f(u,y)=A(y)+H(u)B(y).
-$$
+```math
+f(u,y)=A(y)+H(u)B(y).
+```
 
-It follows by expanding the one-bit function of the wire $z$. If $B$ is nonconstant, the highest mixed term has degree $\deg H+\deg B$ and cannot cancel with $A$. Because the output is quadratic, $H$ and $B$ are affine. Every variable of $U$ occurs in $H$, so $G_f[U]$ has no edges and all its vertices have the same outside neighbors. The whole block can be deleted at cost one. If $B=1$, no edge crosses $U$ and $H$ is a read-once quadratic. All its graph components, determined solely by its quadratic terms, can be deleted for free even when $H$ has linear terms. The case $B=0$ is excluded by essentiality of $U$.
+It follows by expanding the one-bit function of the wire $z$. If $B$ is nonconstant, the highest mixed term has degree $\deg H+\deg B$ and cannot cancel with $A$. Because the output is quadratic, $H$ and $B$ are affine. Every variable of $U$ occurs in $H$, so $`G_f[U]`$ has no edges and all its vertices have the same outside neighbors. The whole block can be deleted at cost one. If $B=1$, no edge crosses $U$ and $H$ is a read-once quadratic. All its graph components, determined solely by its quadratic terms, can be deleted for free even when $H$ has linear terms. The case $B=0$ is excluded by essentiality of $U$.
 
-Fix $U$ to zero. This destroys at least one cycle. Indeed two different outgoing wires at $z$ have forward paths to the output. Until their first common vertex the paths form an undirected cycle containing a removed outgoing wire. Deleting the outgoing wires, then adding independent constant leaves at their former uses, decreases the rank by at least one. Further simplifications and pruning can only decrease it. The graph of the polynomial left over is $G_f-U$, up to newly inessential isolated vertices. If it is nonconstant, choose the resulting normalized circuit on exactly its essential variables by fixing any additional dummies to zero. Induction on $e$ proves the bound. If the restriction is constant then $D(G_f-U)=0$ directly, which finishes that branch.
+Fix $U$ to zero. This destroys at least one cycle. Indeed two different outgoing wires at $z$ have forward paths to the output. Until their first common vertex the paths form an undirected cycle containing a removed outgoing wire. Deleting the outgoing wires, then adding independent constant leaves at their former uses, decreases the rank by at least one. Further simplifications and pruning can only decrease it. The graph of the polynomial left over is $`G_f-U`$, up to newly inessential isolated vertices. If it is nonconstant, choose the resulting normalized circuit on exactly its essential variables by fixing any additional dummies to zero. Induction on $e$ proves the bound. If the restriction is constant then $`D(G_f-U)=0`$ directly, which finishes that branch.
 
 
 <a id="questions-quadratic-circuit-lower-bounds--keeping-the-linear-coefficients"></a>
 
 #### Keeping the linear coefficients
 
-Color each vertex $i$ by the coefficient $\ell_i$ of its linear monomial. Define $D_\ell(G)$ by imposing two extra conditions on the same moves. A free biclique must be monochromatic on each side, with the two sides allowed different colors. Isolated vertices of either color remain free. A paid group must have one common color. Then
+Color each vertex $i$ by the coefficient $`\ell_i`$ of its linear monomial. Define $`D_\ell(G)`$ by imposing two extra conditions on the same moves. A free biclique must be monochromatic on each side, with the two sides allowed different colors. Isolated vertices of either color remain free. A paid group must have one common color. Then
 
-$$
+```math
 C(f)\ge p-1+D_\ell(G_f)\ge p-1+D(G_f).
-$$
+```
 
-In a read-once formula, a nonlinear node with quadratic output has affine parities as its two children. The gate polynomial $AB+uA+vB+w$ therefore gives identical linear coefficients to every member of each side, even with input and output polarities. At an XOR root the graph is a disjoint union, and the same argument applies recursively, including any isolated linear variable. Thus a read-once quadratic permits only free colored components. Conversely a biclique with sides $S,T$ and common linear coefficients $a,b$ on those sides has polynomial $P_SP_T+aP_S+bP_T+c$ on its variables, where $P$ denotes parity. This is one binary gate on the two parities, with its constant adjustable at the output. Compute all components and XOR them with the isolated essential literals. It follows that **$C(f)=p-1$ exactly when $D_\ell(G_f)=0$** for every nonconstant quadratic.
+In a read-once formula, a nonlinear node with quadratic output has affine parities as its two children. The gate polynomial $AB+uA+vB+w$ therefore gives identical linear coefficients to every member of each side, even with input and output polarities. At an XOR root the graph is a disjoint union, and the same argument applies recursively, including any isolated linear variable. Thus a read-once quadratic permits only free colored components. Conversely a biclique with sides $S,T$ and common linear coefficients $a,b$ on those sides has polynomial $`P_SP_T+aP_S+bP_T+c`$ on its variables, where $P$ denotes parity. This is one binary gate on the two parities, with its constant adjustable at the output. Compute all components and XOR them with the isolated essential literals. It follows that **$`C(f)=p-1`$ exactly when $`D_\ell(G_f)=0`$** for every nonconstant quadratic.
 
-For the induction step, in the case $B=1$ the discarded read-once components meet the colored free rule. In the nonconstant case write $H=h_0+\sum_{i\in U}x_i$. Each linear coefficient on $U$ equals $B(0)$, so the paid deletion meets the common-color rule. The all-zero restriction changes none of the surviving linear coefficients. This proves the stronger bound and also gives its polynomial-time refuter by the same specialization algorithm below.
+For the induction step, in the case $B=1$ the discarded read-once components meet the colored free rule. In the nonconstant case write $`H=h_0+\sum_{i\in U}x_i`$. Each linear coefficient on $U$ equals $B(0)$, so the paid deletion meets the common-color rule. The all-zero restriction changes none of the surviving linear coefficients. This proves the stronger bound and also gives its polynomial-time refuter by the same specialization algorithm below.
 
 
 <a id="questions-quadratic-circuit-lower-bounds--exact-values-and-local-certificates"></a>
@@ -355,22 +355,22 @@ For the induction step, in the case $B=1$ the discarded read-once components mee
 
 For $k\ge1$, take the XOR of $k$ disjoint copies of the path polynomial $ab+bc+cd$. One copy costs four gates by computing $b(a+c)+cd$. Hence the XOR costs at most $5k-1$. Each untouched four-vertex path requires a paid move. A single group of equal-neighborhood vertices can touch at most one untouched path because those neighborhoods are nonempty and disjoint across components. One vertex deletion per path suffices, so $D=k$. This proves the exact unrestricted scalar gate count $5k-1$ on $4k$ essential inputs. Rank-four quadratics already separate in this metric. A two-edge matching on four variables has the same polar rank and costs three gates.
 
-For the complete graph $K_n$ with $n\ge2$, the lower bound gives $2n-3$. No two surviving vertices are independent, so each paid deletion removes a singleton until the last edge becomes free. The classical quadratic studied by Kloss and Malyshev in 1965 has this interaction graph. [Historical statement and circuit basis](https://eccc.weizmann.ac.il/report/2026/260/revision/1/download/)
+For the complete graph $`K_n`$ with $n\ge2$, the lower bound gives $2n-3$. No two surviving vertices are independent, so each paid deletion removes a singleton until the last edge becomes free. The classical quadratic studied by Kloss and Malyshev in 1965 has this interaction graph. [Historical statement and circuit basis](https://eccc.weizmann.ac.il/report/2026/260/revision/1/download/)
 
-For $k\ge1$, the XOR of $k$ independent three-input multiplexers costs exactly $4k-1$ gates on $3k$ essential inputs. A mux $m(a,b,c)=b+a(b+c)$ has a three-vertex star as its graph, with unequal linear coefficients on the two leaves. Each untouched star requires a paid colored deletion, and one paid move cannot meet two untouched stars. Deleting one leaf per star makes the rest free, so $D_\ell=k$. Three gates per mux and $k-1$ XORs attain the bound. Here the uncolored distance is zero.
+For $k\ge1$, the XOR of $k$ independent three-input multiplexers costs exactly $4k-1$ gates on $3k$ essential inputs. A mux $m(a,b,c)=b+a(b+c)$ has a three-vertex star as its graph, with unequal linear coefficients on the two leaves. Each untouched star requires a paid colored deletion, and one paid move cannot meet two untouched stars. Deleting one leaf per star makes the rest free, so $`D_\ell=k`$. Three gates per mux and $k-1$ XORs attain the bound. Here the uncolored distance is zero.
 
-The bound also applies to general total functions through coordinate restrictions. If $F$ has $p$ essential variables and a nonconstant restriction $q$ has $r$ essential variables, the cycle-rank minor argument gives $C(F)-p+1\ge C(q)-r+1$. In particular, one quadratic face certifies $C(F)\ge p-1+D_\ell(G_q)$, whatever higher-degree terms occur off that face.
+The bound also applies to general total functions through coordinate restrictions. If $F$ has $p$ essential variables and a nonconstant restriction $q$ has $r$ essential variables, the cycle-rank minor argument gives $C(F)-p+1\ge C(q)-r+1$. In particular, one quadratic face certifies $`C(F)\ge p-1+D_\ell(G_q)`$, whatever higher-degree terms occur off that face.
 
 
 <a id="questions-quadratic-circuit-lower-bounds--constructive-form"></a>
 
 #### Constructive form
 
-Given $f$ by its quadratic coefficients and an ordinary circuit of size $g<p-1+D(G_f)$, a deterministic algorithm finds a disagreeing row in time polynomial in the input representation, without computing $D$ or expanding the truth table.
+Given $f$ by its quadratic coefficients and an ordinary circuit of size $`g\lt p-1+D(G_f)`$, a deterministic algorithm finds a disagreeing row in time polynomial in the input representation, without computing $D$ or expanding the truth table.
 
 First fix target-inessential variables. If a target-essential input is absent from the candidate's cone, its nonzero affine Boolean derivative supplies an explicit pair of rows on which the target differs and the circuit agrees. If the circuit is read-once, compare it directly with $f$ by the polynomial procedure below.
 
-Otherwise choose $H,U,z$ as in the proof. For each outside assignment $y=0,e_1,\ldots,e_m$, evaluate the circuit tail with forced values $z=0,1$. The resulting function of $U$ is a constant, $H$, or $1+H$. Compare it with $f(\cdot,y)$. Any difference immediately gives the required row. If all these comparisons agree, the *target* factors through $H$ on $U$ for **every** $y$. Indeed, the difference between $f(u,y)$ and $f(u,0)+\sum_j y_j(f(u,e_j)+f(u,0))$ consists only of quadratic terms in $y$, independent of $u$. Sums of unary functions of $H$ are still unary functions of $H$. The proof above therefore charges deletion of $U$ at most one. Recurse only on the all-zero assignment to $U$. The rank drops by at least one while $D$ drops by at most one. Strict insufficiency persists. Every row returned by this recursion lifts by appending the fixed zeros.
+Otherwise choose $H,U,z$ as in the proof. For each outside assignment $`y=0,e_1,\ldots,e_m`$, evaluate the circuit tail with forced values $z=0,1$. The resulting function of $U$ is a constant, $H$, or $1+H$. Compare it with $f(\cdot,y)$. Any difference immediately gives the required row. If all these comparisons agree, the *target* factors through $H$ on $U$ for **every** $y$. Indeed, the difference between $f(u,y)$ and $`f(u,0)+\sum_j y_j(f(u,e_j)+f(u,0))`$ consists only of quadratic terms in $y$, independent of $u$. Sums of unary functions of $H$ are still unary functions of $H$. The proof above therefore charges deletion of $U$ at most one. Recurse only on the all-zero assignment to $U$. The rank drops by at least one while $D$ drops by at most one. Strict insufficiency persists. Every row returned by this recursion lifts by appending the fixed zeros.
 
 To compare a read-once function with an explicit quadratic, compute its degree and one top monomial by tree traversal. A nonlinear node on disjoint nonconstant supports takes the union of two top monomials. An XOR-type node takes a larger top monomial. Constant operands simplify first. If the degree is at most two, the rows of Hamming weight at most two determine the function. At degree greater than three, fix one variable in a top monomial, choosing a bit that preserves degree at least three. Some bit preserves degree at least the old degree minus one, since the difference of the two restrictions contains the corresponding shortened monomial. At degree exactly three, fix the variables outside a top cubic monomial to zero and check its eight remaining rows. The original quadratic remains quadratic under these restrictions, so at least one row differs. All steps take polynomial time. [Read-once polynomials](https://www.theoryofcomputing.org/articles/v010a018/v010a018.pdf) [Constructive circuit lower bounds](https://arxiv.org/abs/2604.23958)
 
@@ -379,18 +379,18 @@ To compare a read-once function with an explicit quadratic, compute its degree a
 
 #### A constraint on SAT reductions to globally low-degree truth tables
 
-Suppose a deterministic polynomial-time SAT reduction on source length $m$ outputs ordinary MCSP instances with $2^p\le O(m^k)$ rows. Suppose every output of sufficiently large arity has algebraic degree at most $\alpha p$, for fixed $0<\alpha<1/2$. If $kH_2(\alpha)<1$, then $\mathrm{NP}\subseteq\mathrm{coNP}/\mathrm{poly}$.
+Suppose a deterministic polynomial-time SAT reduction on source length $m$ outputs ordinary MCSP instances with $2^p\le O(m^k)$ rows. Suppose every output of sufficiently large arity has algebraic degree at most $\alpha p$, for fixed $0\lt \alpha\lt 1/2$. If $`kH_2(\alpha)\lt 1`$, then $\mathrm{NP}\subseteq\mathrm{coNP}/\mathrm{poly}$.
 
 Extract the algebraic normal form by the subset Möbius transform in $O(p2^p)$ bit operations. Encode its coefficients up to the actual degree $d$, listing them in public monomial order. Include $p,d$, and the cutoff clipped to $3(2^p-1)$, a universal bound from a full binary Shannon multiplexer tree. These fields use $O(p+1)$ additional bits. The unrestricted oracle receiver can exactly interpret this representation. The output has
 
-$$
- \sum_{i\le d}{p\choose i}+O(p+1)
- \ \le\ 2^{pH_2(\alpha)}+O(p+1)=O(m^{1-\epsilon})
-$$
+```math
+\sum_{i\le d}{p\choose i}+O(p+1)
+\ \le\ 2^{pH_2(\alpha)}+O(p+1)=O(m^{1-\epsilon})
+```
 
-bits for some $\epsilon>0$. For $t$ SAT formulas of length at most $s$, form their disjunction in $O(ts)$ symbols in an ordinary formula encoding (parenthesizing the disjunction suffices). Apply the compression and send the result to an unbounded receiver. Choose $t=\lceil s^c\rceil$ with $c>(1-\epsilon)/\epsilon$. The communication is $O(t)$ and the sender runs in polynomial time in the joint input. Dell and van Melkebeek's Complementary Witness Lemma implies $\mathrm{SAT}\in\mathrm{coNP}/\mathrm{poly}$, giving the claim. Small arities and exceptional finite lengths cost a fixed number of bits. The same calculation absorbs ordinary near-linear encoding overhead by reducing $\epsilon$ slightly. [Dell and van Melkebeek, Lemma 3](https://people.csail.mit.edu/rrw/presentations/p251-dell.pdf)
+bits for some $`\epsilon\gt 0`$. For $t$ SAT formulas of length at most $s$, form their disjunction in $O(ts)$ symbols in an ordinary formula encoding (parenthesizing the disjunction suffices). Apply the compression and send the result to an unbounded receiver. Choose $t=\lceil s^c\rceil$ with $`c\gt (1-\epsilon)/\epsilon`$. The communication is $O(t)$ and the sender runs in polynomial time in the joint input. Dell and van Melkebeek's Complementary Witness Lemma implies $\mathrm{SAT}\in\mathrm{coNP}/\mathrm{poly}$, giving the claim. Small arities and exceptional finite lengths cost a fixed number of bits. The same calculation absorbs ordinary near-linear encoding overhead by reducing $\epsilon$ slightly. [Dell and van Melkebeek, Lemma 3](https://people.csail.mit.edu/rrw/presentations/p251-dell.pdf)
 
-Consequently, under the usual noncollapse assumption, globally fixed-degree or $o(p)$-degree targets cannot support a deterministic SAT reduction of any polynomial output stretch. The quantitative conclusion concerns the bits used as truth-table addresses. A graph predicate on binary encodings of two vertices can have high algebraic degree in those bits. Restricting only one face to a quadratic also permits the rest of the table to have high degree. The graph invariant gives exact lower bounds and constructive witnesses, while the required SAT reduction for those more general targets remains open.
+Consequently, under the usual noncollapse assumption, globally fixed-degree or $`o(p)`$-degree targets cannot support a deterministic SAT reduction of any polynomial output stretch. The quantitative conclusion concerns the bits used as truth-table addresses. A graph predicate on binary encodings of two vertices can have high algebraic degree in those bits. Restricting only one face to a quadratic also permits the rest of the table to have high degree. The graph invariant gives exact lower bounds and constructive witnesses, while the required SAT reduction for those more general targets remains open.
 
 
 <a id="questions-quadratic-circuit-lower-bounds--finite-checks"></a>

@@ -10,4 +10,4 @@ The checks require only the Python standard library. The additive examples, quad
 
 golay/golay_membership.json contains the ordinary two-input gate list. Input wires are numbered 0 through 23, and gate outputs start at 24 in order. For a negative wire number use the complement of the wire with number ~i. The last gate is the output. The verifier regenerates the list from the smaller encoder certificate and compares every row with polynomial encoding.
 
-code_membership.py accompanies the first report as a separate standalone file. Its default invocation covers the code-size criteria and the 47-gate lower bound. The large numerical cutwidth certificates described in the cited McGuire-Schlesinger-Williams repository are external to this finite replay.
+From this directory, `python -B ../code-membership/code_membership.py` runs the companion [code-membership checks](../code-membership/code_membership.py), including the code-size criteria and the 47-gate lower bound. The large numerical cutwidth certificates described in the cited McGuire-Schlesinger-Williams repository are external to this finite replay.

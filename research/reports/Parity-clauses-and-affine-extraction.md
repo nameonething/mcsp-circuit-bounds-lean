@@ -20,13 +20,13 @@ A rank-two equation tests a few parities of the input. If many equations reuse t
 
 **One polynomial-time bit gives each color on at least 30% of every qualifying solution set.** For systems on $n$ bits with $e = o(n)$ independent consistency checks among the distinct parity directions, the required support is $2^{o(n)}$. The bit receives only the input $x$.
 
-Write $V = A^{-1}(\operatorname{sat} F)$, where $A$ records $m$ distinct affine parity atoms and $F$ is a conjunction of clauses of width at most two. Set $e = m - \operatorname{rank} A$. Let $k = \lceil C \log_{2} n\rceil$ be the affine dimension for Xin Li’s explicit one-bit extractor at error 0.1, and write $s = k + e$. Entropy here means $\log_{2} \vert V\vert$. [Li, Theorem 1.7](https://arxiv.org/html/2303.06802v2#S1.SS1).
+Write $`V = A^{-1}(\mathrm{sat}\,F)`$, where $A$ records $m$ distinct affine parity atoms and $F$ is a conjunction of clauses of width at most two. Set $`e = m - \mathrm{rank}\,A`$. Let $`k = \lceil C \log_{2} n\rceil`$ be the affine dimension for Xin Li’s explicit one-bit extractor at error 0.1, and write $s = k + e$. Entropy here means $`\log_{2} \vert V\vert`$. [Li, Theorem 1.7](https://arxiv.org/html/2303.06802v2#S1.SS1).
 
 | Presentation | Sufficient support entropy for 30% |
 | --- | --- |
-| Arbitrary clause graph | $O(k + \sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))$ |
-| $O(n)$ distinct clause edges | $O(k + \sqrt{ns \log_{2}(2 + n/s)})$ |
-| Bounded degree after merging equal variables | $O(k + s \log_{2}(2 + n/s))$ |
+| Arbitrary clause graph | $`O(k + \sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))`$ |
+| $O(n)$ distinct clause edges | $`O(k + \sqrt{ns \log_{2}(2 + n/s)})`$ |
+| Bounded degree after merging equal variables | $`O(k + s \log_{2}(2 + n/s))`$ |
 
 The estimates hold for $s = o(n)$. Their constants can depend on the fixed edge density or degree. In particular, independent atoms and bounded degree need only $O(\log^{2} n)$ entropy. The estimates in Sections 3–4 give finite constants and include the case of very small support.
 
@@ -36,25 +36,25 @@ The monograph’s full allowance of $\lceil (102n + 50)/50\rceil$ rank-two equat
 
 ## 2. A flat through a consistent solution
 
-Each rank-two test $ab = c$ of affine bits is equivalent to the two forbidden-pair tests $(1 + a)c = 0$ and $a(b + c) = 0$ over the binary field. A pure product $ab = 0$ needs one test. Merge literals with the same linear direction, absorbing constants into their signs. Gaussian elimination gives $a = n - \operatorname{rank} A$, the kernel dimension, and $e = m - \operatorname{rank} A$, the codimension of the affine image. Each realized signature has $2^{a}$ original inputs. [Arvind and Guruswami, Sections 1.3 and 2.4](https://doi.org/10.4230/LIPIcs.IPEC.2021.5).
+Each rank-two test $ab = c$ of affine bits is equivalent to the two forbidden-pair tests $(1 + a)c = 0$ and $a(b + c) = 0$ over the binary field. A pure product $ab = 0$ needs one test. Merge literals with the same linear direction, absorbing constants into their signs. Gaussian elimination gives $`a = n - \mathrm{rank}\,A`$, the kernel dimension, and $`e = m - \mathrm{rank}\,A`$, the codimension of the affine image. Each realized signature has $2^{a}$ original inputs. [Arvind and Guruswami, Sections 1.3 and 2.4](https://doi.org/10.4230/LIPIcs.IPEC.2021.5).
 
 ### 2.1 Order the variables from one satisfying signature
 
 Complement the coordinates of a satisfying signature that equal one. The zero signature now satisfies the 2-CNF. Each binary clause is an implication or forbids a pair of ones. A unit forces zero. In the positive implication digraph, identify the variables in every strongly connected component. Delete any component whose upward closure contains a forced zero or a forbidden pair. The $v$ remaining component coordinates map injectively and affinely to the original signatures.
 
-A legal active set $U$ is closed upward under implication. Its minimal components $M$ determine $U$, since their upward closure is $U$. Removing any subset of $M$ preserves upward closure and creates no forbidden pair. This gives a full $\vert M\vert$-dimensional affine cube through the chosen solution. Intersect it with the signature consistency conditions. The starting point survives and dimension drops by at most $e$. Lifting back to the input adds $a$ dimensions.
+A legal active set $U$ is closed upward under implication. Its minimal components $M$ determine $U$, since their upward closure is $U$. Removing any subset of $M$ preserves upward closure and creates no forbidden pair. This gives a full $`\vert M\vert`$-dimensional affine cube through the chosen solution. Intersect it with the signature consistency conditions. The starting point survives and dimension drops by at most $e$. Lifting back to the input adds $a$ dimensions.
 
 ### 2.2 An absolute minority count
 
-Let $B(v,j)$ be the sum of the binomial coefficients $(\binom{v}{i})$ for $0 \le i \le \min (v,j)$, with $B(v,j) = 0$ for $j < 0$. At most $2^{a}B(v,t-1)$ inputs have fewer than $t$ minimal active components, because each such component set specifies at most one signature.
+Let $B(v,j)$ be the sum of the binomial coefficients $(\binom{v}{i})$ for $0 \le i \le \min (v,j)$, with $B(v,j) = 0$ for $j \lt 0$. At most $2^{a}B(v,t-1)$ inputs have fewer than $t$ minimal active components, because each such component set specifies at most one signature.
 
-If $a \ge k$, both colors occupy at least $0.4\vert V\vert$. If $a < k$ and
+If $a \ge k$, both colors occupy at least $0.4\vert V\vert$. If $a \lt k$ and
 
-$$
-\vert V\vert > 2^{a}B(v, k - a + e - 1),
-$$
+```math
+\vert V\vert \gt 2^{a}B(v, k - a + e - 1),
+```
 
-then $V$ contains a $k$-flat and each color occurs at least $\lceil 0.4 \cdot 2^{k}\rceil$ times.
+then $V$ contains a $`k`$-flat and each color occurs at least $\lceil 0.4 \cdot 2^{k}\rceil$ times.
 
 For ordinary 2-CNF without extra parity equations, the sharp maximum size at bounded flat dimension follows from the equality of the affine, projection and VC dimensions. Starting a flat at a consistent solution gives the intersection guarantee used here. [Frankl, Gryaznov and Talebanfard, Theorems 7 and 19](https://doi.org/10.4230/LIPIcs.ITCS.2022.72).
 
@@ -62,13 +62,13 @@ For ordinary 2-CNF without extra parity equations, the sharp maximum size at bou
 
 ## 3. A random restriction with affine fibers
 
-Assume $a < k$ and write $\tau = k - a + e$. An affine extractor with fraction $\gamma$ for each color on $k$-flats has the same guarantee on every larger flat by partition. In Li’s application $\gamma = 0.4$. This section treats a normalized clause graph of maximum degree at most $D$, with $D \ge 1$.
+Assume $a \lt k$ and write $\tau = k - a + e$. An affine extractor with fraction $\gamma$ for each color on $`k`$-flats has the same guarantee on every larger flat by partition. In Li’s application $\gamma = 0.4$. This section treats a normalized clause graph of maximum degree at most $D$, with $D \ge 1$.
 
-Choose $0 < \delta < 1/2$ and set $p = \delta /(4D)$. Write
+Choose $0 \lt \delta \lt 1/2$ and set $p = \delta /(4D)$. Write
 
-$$
+```math
 t = \lceil \max (4\tau, 8 \ln (1/\delta))/p\rceil.
-$$
+```
 
 Each color occurs at least $\gamma (1 - 2\delta) \max {0, \vert V\vert - 2^{a}B(v,t-1)}$ times.
 
@@ -80,7 +80,7 @@ Take one solution with at least $t$ minimal active components, forming a set $M$
 
 The expected number of marks in $M$ with a marked neighbor is at most $\vert M\vert p^{2}D = \mu \delta /4$, by a union bound over neighbors. Markov’s inequality bounds the probability of more than $\mu /4$ such losses by $\delta$. With probability at least $1 - 2\delta$, at least $\mu /4 \ge \tau$ minimal components belong to $I$.
 
-At the chosen point these $\tau$ directions can toggle independently before imposing the parity checks. Inside its cell they give a flat of dimension at least $a + \tau - e = k$. At most $2^{a}B(v,t-1)$ points have fewer than $t$ minimal components. Averaging over $I$ bounds the total mass in $k$-dimensional or larger cells. Applying the extractor separately on each cell gives the displayed count.
+At the chosen point these $\tau$ directions can toggle independently before imposing the parity checks. Inside its cell they give a flat of dimension at least $a + \tau - e = k$. At most $2^{a}B(v,t-1)$ points have fewer than $t$ minimal components. Averaging over $I$ bounds the total mass in $`k`$-dimensional or larger cells. Applying the extractor separately on each cell gives the displayed count.
 
 Only the proof samples the independent set. Evaluation of the bit uses the original input and Li’s uniform algorithm.
 
@@ -93,7 +93,7 @@ Use $\tau, p$ and $t$ from Section 3 with any integer $D \ge 1$. For each color,
 | Clause graph | Admissible exceptional count $Q$ |
 | --- | --- |
 | Any graph, $m$ original atoms | $B(m, \lfloor 2m/D\rfloor) B(m,t-1)$ |
-| $v$ normalized vertices, $h$ of degree $> D$ | $2^{h}B(v-h,t-1)$, with $h \le 2E/(D+1)$ for $E$ edges |
+| $v$ normalized vertices, $h$ of degree $`\gt D`$ | $2^{h}B(v-h,t-1)$, with $h \le 2E/(D+1)$ for $E$ edges |
 | Maximum degree at most $D$ | $B(v,t-1)$ |
 
 ### 4.1 Arbitrary graph density
@@ -112,23 +112,23 @@ Setting $\delta = 1/20$ gives a leading fraction 0.36 when $\gamma = 0.4$. A sup
 
 ## 5. Entropy and shared parities
 
-Take $s = k + e = o(n)$, so $m \le n + e$. If $a \ge k$ there is no exceptional mass. Otherwise $a < k$, and the entropy cost of $2^{a}$ is at most $k$. To estimate the binomial sums one may use $B(m,j) \le 2^{m h_{2}(j/m)}$ for $0 \le j \le m/2$, where $h_{2}$ is binary entropy.
+Take $s = k + e = o(n)$, so $m \le n + e$. If $a \ge k$ there is no exceptional mass. Otherwise $a \lt k$, and the entropy cost of $2^{a}$ is at most $k$. To estimate the binomial sums one may use $`B(m,j) \le 2^{m h_{2}(j/m)}`$ for $0 \le j \le m/2$, where $`h_{2}`$ is binary entropy.
 
 ### 5.1 Optimizing the finite estimates
 
-**Any number of clauses.** Take $D = \lceil \sqrt{(n + e)/s}\rceil$. Both $2m/D$ and the threshold $t$ from Section 3 are $O(\sqrt{(n + e)s})$ for fixed $\delta$. The sum of the logarithms of the two binomial sums is $O(\sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))$. This is $o(n)$ whenever $s = o(n)$.
+**Any number of clauses.** Take $D = \lceil \sqrt{(n + e)/s}\rceil$. Both $2m/D$ and the threshold $t$ from Section 3 are $O(\sqrt{(n + e)s})$ for fixed $\delta$. The sum of the logarithms of the two binomial sums is $`O(\sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))`$. This is $o(n)$ whenever $s = o(n)$.
 
-**Linearly many edges.** For $E = O(n)$, take $D$ to be the larger of 1 and the ceiling of $\sqrt{n/[s \log_{2}(2 + n/s)]}$. The $h$ bits describing high-degree coordinates cost $O(n/D)$. The logarithm of $B(v-h,t-1)$ costs $O(Ds \log_{2}(2 + n/s))$. Both are $O(\sqrt{ns \log_{2}(2 + n/s)})$.
+**Linearly many edges.** For $E = O(n)$, take $D$ to be the larger of 1 and the ceiling of $`\sqrt{n/[s \log_{2}(2 + n/s)]}`$. The $h$ bits describing high-degree coordinates cost $O(n/D)$. The logarithm of $B(v-h,t-1)$ costs $`O(Ds \log_{2}(2 + n/s))`$. Both are $`O(\sqrt{ns \log_{2}(2 + n/s)})`$.
 
-**Bounded degree.** For constant $D$ the only binomial sum has upper index $O(s)$. The exceptional entropy is $O(k + s \log_{2}(2 + n/s))$. For $k = O(\log n)$ and $e = O(\log n)$ this is $O(\log^{2} n)$.
+**Bounded degree.** For constant $D$ the only binomial sum has upper index $O(s)$. The exceptional entropy is $`O(k + s \log_{2}(2 + n/s))`$. For $k = O(\log n)$ and $e = O(\log n)$ this is $O(\log^{2} n)$.
 
 ### 5.2 Conditioning common masks
 
-Let $W$ be any $u$-dimensional space of input parities. Fix its values and reduce all atom directions modulo $W$, dropping constants and merging coincidences. Gaussian elimination gives the rank and number of surviving distinct directions. Each nonempty slice is an affine chart in the original input space, so the same $H_{n}$ applies with its original dimension threshold.
+Let $W$ be any $`u`$-dimensional space of input parities. Fix its values and reduce all atom directions modulo $W$, dropping constants and merging coincidences. Gaussian elimination gives the rank and number of surviving distinct directions. Each nonempty slice is an affine chart in the original input space, so the same $`H_{n}`$ applies with its original dimension threshold.
 
-If every slice guarantees at least $\gamma '(\vert V_{\mathrm{slice}}\vert - B_{*})$ points of each color, then each color on $V$ has at least $\gamma ' \max {0, \vert V\vert - 2^{u}B_{*}}$ points.
+If every slice guarantees at least $`\gamma '(\vert V_{\mathrm{slice}}\vert - B_{*})`$ points of each color, then each color on $V$ has at least $`\gamma ' \max {0, \vert V\vert - 2^{u}B_{*}}`$ points.
 
-For example, occurrences of each independent $x_{i}$ may appear either as $x_{i}$ or as $x_{i} + z$ for one common independent coordinate $z$. The original atom list can have linear excess. Fixing $z$ recovers independent directions on the other coordinates. More generally $u = o(n)$ still permits a sublinear overall entropy threshold when all residual defects are $o(n)$ uniformly.
+For example, occurrences of each independent $`x_{i}`$ may appear either as $`x_{i}`$ or as $`x_{i} + z`$ for one common independent coordinate $z$. The original atom list can have linear excess. Fixing $z$ recovers independent directions on the other coordinates. More generally $u = o(n)$ still permits a sublinear overall entropy threshold when all residual defects are $o(n)$ uniformly.
 
 <a id="section-6"></a>
 
@@ -152,15 +152,15 @@ In every order of the presented equations, take the first prefix to see at least
 
 ## 7. A quantitative limit on representation
 
-Suppose a nonempty set $V$ has no $k$-dimensional affine flat, where $k = o(n)$. In any parity-clause presentation $a < k$. The pointwise counting argument in Section 2 uses no extractor and gives $\vert V\vert \le 2^{a}B(n + e, k - a + e - 1)$. If $\log_{2} \vert V\vert \ge (\rho - o(1))n$ and $e/n$ tends along a subsequence to $\lambda < 1$, the binary entropy bound gives
+Suppose a nonempty set $V$ has no $`k`$-dimensional affine flat, where $k = o(n)$. In any parity-clause presentation $a \lt k$. The pointwise counting argument in Section 2 uses no extractor and gives $\vert V\vert \le 2^{a}B(n + e, k - a + e - 1)$. If $`\log_{2} \vert V\vert \ge (\rho - o(1))n`$ and $e/n$ tends along a subsequence to $\lambda \lt 1$, the binary entropy bound gives
 
-$$
+```math
 \rho \le (1 + \lambda) \log_{2}(1 + \lambda) - \lambda \log_{2} \lambda,
-$$
+```
 
-where $0 \log_{2} 0 = 0$.
+where $`0 \log_{2} 0 = 0`$.
 
-The right side increases strictly with $\lambda$. Section 6.13 of the supplied monograph constructs full-budget product systems with no $\lceil \sqrt{\log_{2} n}\rceil$-flat and entropy at least $(\log_{2}(3/2) - o(1))n$. At $\rho = \log_{2}(3/2)$ the equality has root $0.1309867472315\ldots$. These systems require $e \ge (0.1309867472315\ldots - o(1))n$ in every representation.
+The right side increases strictly with $\lambda$. Section 6.13 of the supplied monograph constructs full-budget product systems with no $`\lceil \sqrt{\log_{2} n}\rceil`$-flat and entropy at least $`(\log_{2}(3/2) - o(1))n`$. At $`\rho = \log_{2}(3/2)`$ the equality has root $0.1309867472315\ldots$. These systems require $e \ge (0.1309867472315\ldots - o(1))n$ in every representation.
 
 Fixing $u = o(n)$ input parities leaves some slice with at least $\vert V\vert /2^{u}$ points. This slice still avoids the same flat and lives in $n - u$ dimensions. It retains the same asymptotic lower bound on its parity dependency count. The all-system sublinear-entropy problem therefore still needs an argument beyond reducing the number of parity directions in every large slice.
 
@@ -174,4 +174,4 @@ A standard-library Python checker enumerates all 165 nonempty three-variable 2-C
 | Pointwise cube intersections $/$ affine fibers | $38,073 / 149,455$ |
 | Terminal cells in the degree-reduction trees | 266 |
 
-Run python -$B$ `check_parity_clause_extraction.py` from the checker directory. The finite checks concern the combinatorial steps. Li’s extractor guarantee and the asymptotic estimates enter through the proofs.
+From `research/replays/masked-keys/parity_clauses`, run `python -B check_parity_clause_extraction.py`. The finite checks concern the combinatorial steps. Li’s extractor guarantee and the asymptotic estimates enter through the proofs.

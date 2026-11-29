@@ -6,13 +6,13 @@
 
 At gate count $\tau (H)-1$ the hidden support is a minimum cover and the input–gate wiring is a tree. Every support singleton has positive output because its vertex has a neighbor outside that minimum cover. Normalize each wire by its value at zero. A gate has values 0,1,1 at inputs 00,10,01, respectively, because each child’s singleton can change the final output. Hence all gates are OR or XOR. The next argument applies to any such read-once formula on its essential variables.
 
-Let $c_{T}$ be the coefficient of the nonempty squarefree monomial indexed by $T$ in the unique multilinear real polynomial of $F$. For any $T$ containing an ignored vertex it vanishes. For $T$ contained in the support, set other variables to zero and prune zero children in the read-once tree. At each joining node the top coefficient multiplies by $-1$ for OR or by $-2$ for XOR. Thus $c_{T}^{2}$ modulo three is exactly the indicator that $T$ is contained in $S$.
+Let $`c_{T}`$ be the coefficient of the nonempty squarefree monomial indexed by $T$ in the unique multilinear real polynomial of $F$. For any $T$ containing an ignored vertex it vanishes. For $T$ contained in the support, set other variables to zero and prune zero children in the read-once tree. At each joining node the top coefficient multiplies by $-1$ for OR or by $-2$ for XOR. Thus $`c_{T}^{2}`$ modulo three is exactly the indicator that $T$ is contained in $S$.
 
-From the public evaluations on subsets of $T$, inclusion–exclusion gives a known linear form in the decoder bits equal to $c_{T}$ modulo three. Its square lies in the space of the $M^{2}$ ordered products of decoder bits. For the empty subset use the square of the known-positive label on any edge. The same vector of unknown products works for every queried test.
+From the public evaluations on subsets of $T$, inclusion–exclusion gives a known linear form in the decoder bits equal to $`c_{T}`$ modulo three. Its square lies in the space of the $M^{2}$ ordered products of decoder bits. For the empty subset use the square of the known-positive label on any edge. The same vector of unknown products works for every queried test.
 
 ##### 12.1 Keep the whole candidate list polynomial
 
-For $k$ distinct binary points construct $k$ squarefree monomials whose incidence matrix on those points is nonsingular, over any field, and whose degrees are at most $\log_{2}k$. Split the last coordinate. Recursively use the union of the two projected sets, then use the intersection multiplied by the last coordinate. Subtract the two values on each doubled point to obtain independence. The recursive basis is monotone under inclusion of point sets and is downward closed. Since it has $k$ members, the degree bound follows.
+For $k$ distinct binary points construct $k$ squarefree monomials whose incidence matrix on those points is nonsingular, over any field, and whose degrees are at most $`\log_{2}k`$. Split the last coordinate. Recursively use the union of the two projected sets, then use the intersection multiplied by the last coordinate. Subtract the two values on each doubled point to obtain independence. The recursive basis is monotone under inclusion of point sets and is downward closed. Since it has $k$ members, the degree bound follows.
 
 Merge coordinate blocks in a binary tree. Form every union of candidate supports from the two children. If each list has at most $M^{2}$ members this gives $k\le M^{4}$ distinct tentative supports. Use their separating monomials as tests. Each needs at most $k$ public evaluations. Retain just the incidence signatures in the ternary column space of the decoder-product features. The tentative signatures are independent, so at most $M^{2}$ survive. The true support survives by the coefficient identity. At the root take the smallest candidate cover after direct edge verification.
 
@@ -22,31 +22,31 @@ For a signed read-once witness with support size within a constant of $\tau$ on 
 
 #### 13. A sharp obstruction for polynomial images
 
-Let $V$ be the set of common solutions of binary affine-product equations $a_{i}(x)b_{i}(x)=0$. A degree-$D$ polynomial source is $F(U)$, where $U$ is uniform on any number of independent bits and each output coordinate of $F$ has degree at most $D$. Its min-entropy $h$ means no output point has probability greater than $2^{-h}$.
+Let $V$ be the set of common solutions of binary affine-product equations $`a_{i}(x)b_{i}(x)=0`$. A degree-$`D`$ polynomial source is $F(U)$, where $U$ is uniform on any number of independent bits and each output coordinate of $F$ has degree at most $D$. Its min-entropy $h$ means no output point has probability greater than $2^{-h}$.
 
-For every fixed positive degree $D$ and fixed $\varepsilon >0$, there are sets $V$ of support entropy at least $(\log_{2}(3/2)-\varepsilon)n$ that capture at most $2^{-\Omega (h)}$ of every sufficiently high-entropy degree-$D$ source. The constants depend on $D$ and $\varepsilon$. The equations can be constructed in $2^{O(n)}$ time with those parameters fixed.
+For every fixed positive degree $D$ and fixed $`\varepsilon \gt 0`$, there are sets $V$ of support entropy at least $`(\log_{2}(3/2)-\varepsilon)n`$ that capture at most $2^{-\Omega (h)}$ of every sufficiently high-entropy degree-$`D`$ source. The constants depend on $D$ and $\varepsilon$. The equations can be constructed in $2^{O(n)}$ time with those parameters fixed.
 
-Use $t=\lceil (1+\delta)n\rceil$ random affine products with a small fixed rational $\delta >0$. These fit the monograph’s full weighted budget. The expected number of surviving points is $2^{n}(3/4)^{t}$. We remove all sufficiently large fixed-dimensional affine flats and finitely many types of polynomial images with independent highest-degree coefficients. Avoiding those witnesses controls all input lengths.
+Use $t=\lceil (1+\delta)n\rceil$ random affine products with a small fixed rational $`\delta \gt 0`$. These fit the monograph’s full weighted budget. The expected number of surviving points is $2^{n}(3/4)^{t}$. We remove all sufficiently large fixed-dimensional affine flats and finitely many types of polynomial images with independent highest-degree coefficients. Avoiding those witnesses controls all input lengths.
 
-Conversely the monograph’s affine-cover theorem gives a $b$-dimensional affine flat whenever $\vert V\vert >(3/2)^{n}(4/3)^{b-1}$. An affine source is available at every positive degree bound. Thus for any prescribed $h(n)\to \infty$ with $h=o(n)$, the supremal support-entropy rate for avoiding these sources, even up to vanishing captured mass, is exactly **$\log_{2}(3/2)$**.
+Conversely the monograph’s affine-cover theorem gives a $`b`$-dimensional affine flat whenever $`\vert V\vert \gt (3/2)^{n}(4/3)^{b-1}`$. An affine source is available at every positive degree bound. Thus for any prescribed $h(n)\to \infty$ with $h=o(n)$, the supremal support-entropy rate for avoiding these sources, even up to vanishing captured mass, is exactly **$`\log_{2}(3/2)`$**.
 
 ##### 13.1 Reduce an arbitrary polynomial image to a finite witness
 
-For degree $e\ge 2$ the $e$-fold additive derivative of a degree-$e$ map is an alternating multilinear map. On any basis its distinct $e$-subsets give the top coefficients. Color each $s$-subset of basis vectors by all linear relations among its $\binom{s}{e}$ coefficients, in their ordered positions. A large enough finite hypergraph Ramsey number gives a homogeneous collection of any prescribed constant size. [Ramsey, On a Problem of Formal Logic](https://doi.org/10.1112/plms/s2-30.1.264).
+For degree $e\ge 2$ the $`e`$-fold additive derivative of a degree-$`e`$ map is an alternating multilinear map. On any basis its distinct $`e`$-subsets give the top coefficients. Color each $`s`$-subset of basis vectors by all linear relations among its $\binom{s}{e}$ coefficients, in their ordered positions. A large enough finite hypergraph Ramsey number gives a homogeneous collection of any prescribed constant size. [Ramsey, On a Problem of Formal Logic](https://doi.org/10.1112/plms/s2-30.1.264).
 
-If the relation space is zero, there is an $s$-dimensional restriction with all top coefficients independent. Otherwise fix a nonzero relation and one contributing $e$-subset. At those $e$ positions vary between two separated basis axes and sum the $2^{e}$ relations. Terms omitting any varied position cancel. The derivative on the $e$ pair-sums is zero. Leave enough intervening axes to carry this out on every $e$ of any prescribed number of pairs. Their span reduces the polynomial degree. Induct to degree one, retaining injectivity on restrictions.
+If the relation space is zero, there is an $`s`$-dimensional restriction with all top coefficients independent. Otherwise fix a nonzero relation and one contributing $`e`$-subset. At those $e$ positions vary between two separated basis axes and sum the $2^{e}$ relations. Terms omitting any varied position cancel. The derivative on the $e$ pair-sums is zero. Leave enough intervening axes to carry this out on every $e$ of any prescribed number of pairs. Their span reduces the polynomial degree. Induct to degree one, retaining injectivity on restrictions.
 
 <a id="supplement-05-section-14"></a>
 
 #### 14. Why every high-entropy source has small capture
 
-Fix a parameter count $s$ for a degree-$e$ witness. Set $H=\binom{s}{e}$, and let $B$ be the number of monomials of lower degree. Each random ambient affine form pulls back to a uniform polynomial in a linear space of dimension at least $H$, since the top coefficients of the vector-valued map are independent.
+Fix a parameter count $s$ for a degree-$`e`$ witness. Set $H=\binom{s}{e}$, and let $B$ be the number of monomials of lower degree. Each random ambient affine form pulls back to a uniform polynomial in a linear space of dimension at least $H$, since the top coefficients of the vector-valued map are independent.
 
-There are at most $2^{1+JB}$ scalar degree-$e$ polynomials of absolute bias at least $1/3$, for a fixed odd $J$ depending only on $e$. In sign notation, multiply the derivative $g(x)g(x+y)$ by the sign of the mean. Its expectation at every $x$ is $g(x)\vert E g\vert$. A majority of enough random derivatives has error below $2^{-e-1}$ on average, hence some fixed list does. Degree-$e$ polynomials have pairwise relative distance at least $2^{-e}$, so the list specifies at most one. Each derivative has degree at most $e-1$.
+There are at most $2^{1+JB}$ scalar degree-$`e`$ polynomials of absolute bias at least $1/3$, for a fixed odd $J$ depending only on $e$. In sign notation, multiply the derivative $g(x)g(x+y)$ by the sign of the mean. Its expectation at every $x$ is $g(x)\vert E g\vert$. A majority of enough random derivatives has error below $2^{-e-1}$ on average, hence some fixed list does. Degree-$`e`$ polynomials have pairwise relative distance at least $2^{-e}$, so the list specifies at most one. Each derivative has degree at most $e-1$.
 
 If a random product $pq$ vanishes on the whole image, at least one of $p,q,p+q$ has absolute bias at least $1/3$, by expanding the indicator of $p=q=1$. The chance is at most $2^{3+JB-H}$. There are at most $2^{n(H+B)}$ parametrizations. Choose $s$ large enough that $\delta H$ dominates the fixed multiple of $B$. Then the expected number surviving all $t$ tests is at most $2^{-n}$. The affine case follows directly by counting the three ways two affine forms can have zero product. The volume indicators on distinct points are pairwise independent. Conditional expectations of the forbidden count and the squared volume deviation give deterministic construction time $2^{O(n)}$, with a constant depending on the fixed parameters.
 
-The Ramsey induction supplies a constant $k$ such that a contained injective polynomial image on $k$ inputs contains a forbidden witness. If the preimage of $V$ under $F$ has density $p$, all points of a random affine $k$-cube lie there with probability at least $p^{2^{k}}$, by repeated conditioning and convexity. Any two distinct cube positions are independent uniform points, so their $F$-values agree with probability at most $2^{-h}$. A union bound gives $p^{2^{k}} \le \binom{2^{k}}{2}\cdot 2^{-h}$. This yields the capture estimate, also for mixtures whose components each have the given entropy.
+The Ramsey induction supplies a constant $k$ such that a contained injective polynomial image on $k$ inputs contains a forbidden witness. If the preimage of $V$ under $F$ has density $p$, all points of a random affine $`k`$-cube lie there with probability at least $p^{2^{k}}$, by repeated conditioning and convexity. Any two distinct cube positions are independent uniform points, so their $`F`$-values agree with probability at most $2^{-h}$. A union bound gives $p^{2^{k}} \le \binom{2^{k}}{2}\cdot 2^{-h}$. This yields the capture estimate, also for mixtures whose components each have the given entropy.
 
 For degree two the archive gives a smaller explicit $k$ through an alternating-bilinear derivative argument and a classification of quadratic annihilators of polar rank at least six. For higher fixed degree the constants can be very large. This is an obstruction to representing the varieties by high-entropy polynomial images. A uniform polynomial-time dispersing bit on all the varieties at sublinear entropy is still open.
 
@@ -58,7 +58,7 @@ In XOR–AND circuits allow arbitrary affine combinations for free and count bin
 
 Across a block of $r$ independent producers and $r$ consumers, suppose one chosen input from each consumer has affine coefficient matrix $M$ on the producers and $M$ is invertible. Fix these $r$ chosen inputs to random bits. Solving $M$ gives affine replacements for all producers. Enforce their $r$ product equations and the consumers become affine. This costs $r$ constraints and preserves each assignment with probability $2^{-r}$. The block must be scheduled so the chosen inputs contain no unresolved earlier consumer output.
 
-Compared to paying for two independent marked products at the same saved-equation count, each usable producer$/$consumer pair gains one bit in the lower bound on monochromatic log-volume. In the fully paired regime this yields an asymptotic multiplicative-complexity obstruction of **$2.302108\ldots n$** at the monograph’s full budget. The earlier research note gives $2.136736\ldots n$ for general circuits. The stronger number here requires the stated dependency structure.
+Compared to paying for two independent marked products at the same saved-equation count, each usable producer$`/`$consumer pair gains one bit in the lower bound on monochromatic log-volume. In the fully paired regime this yields an asymptotic multiplicative-complexity obstruction of **$`2.302108\ldots n`$** at the monograph’s full budget. The earlier research note gives $2.136736\ldots n$ for general circuits. The stronger number here requires the stated dependency structure.
 
 ##### 15.1 What the replay checks
 
@@ -74,29 +74,29 @@ The gate construction answers the linear specification question. A reduction tha
 
 ##### 16.1 From polynomially many constraints up to a full table
 
-For any fixed $\delta >0$ the synthesis bound $(1+o(1))d/\log_{2}d$ holds throughout $n^{1+\delta}\le d\le 2^{n}$. Use the identity if the first hash would require more than $n$ address bits. Now $r,m=O(\log d)$ and the first arithmetic costs $O(n(\log d)^{2})$. Since $d/(\log d)^{3}$ grows with $d$ and already dominates $n$ at the lower endpoint, these gates are uniformly lower order. The rest of the arithmetic costs $\operatorname{polylog} d$, and the interval and memory estimates from Sections 4–5 apply as written. At $d=2^{n}$ this gives the classical $2^{n}/n$ leading worst-case size.
+For any fixed $`\delta \gt 0`$ the synthesis bound $`(1+o(1))d/\log_{2}d`$ holds throughout $n^{1+\delta}\le d\le 2^{n}$. Use the identity if the first hash would require more than $n$ address bits. Now $r,m=O(\log d)$ and the first arithmetic costs $O(n(\log d)^{2})$. Since $d/(\log d)^{3}$ grows with $d$ and already dominates $n$ at the lower endpoint, these gates are uniformly lower order. The rest of the arithmetic costs $`\mathrm{polylog}\,d`$, and the interval and memory estimates from Sections 4–5 apply as written. At $d=2^{n}$ this gives the classical $2^{n}/n$ leading worst-case size.
 
 At large $d$, the field construction can find its two sets of weights by random trials and exact rank tests. Each step has constant success probability. Construct the large field by a quadratic tower, finding a trace-one basis element by repeated squaring. Its degree is $O((\log d)^{4})$, and all rank tests are polynomial in the explicit table length. This gives an expected polynomial-time route. Section 21 gives a deterministic polynomial-time alternative at every rank in the theorem.
 
 ##### 16.2 Other cutoffs for ordinary MCSP
 
-For any fixed $\delta,\rho >0$ take a gate budget $s\ge n^{1+\delta}$ with $s \log_{2}s\le (1-\rho)2^{n}$. The sharp table-specific and randomized adaptive parity bounds remain $(1+o(1))s \log_{2}s$. The constructions in Sections 6–9 have overhead polynomial in $\log d$ plus $O(n(\log d)^{2})$, and their residual dimension $d/\sqrt{\log d}$ is still superlinear in $n$. The compact count leaves $\log_{2}\vert E_{s}\vert \le (1-\rho /2)2^{n}$ for all sufficiently large $n$, so a uniformly random table is still hard with overwhelming probability.
+For any fixed $`\delta,\rho \gt 0`$ take a gate budget $s\ge n^{1+\delta}$ with $`s \log_{2}s\le (1-\rho)2^{n}`$. The sharp table-specific and randomized adaptive parity bounds remain $`(1+o(1))s \log_{2}s`$. The constructions in Sections 6–9 have overhead polynomial in $\log d$ plus $O(n(\log d)^{2})$, and their residual dimension $d/\sqrt{\log d}$ is still superlinear in $n$. The compact count leaves $`\log_{2}\vert E_{s}\vert \le (1-\rho /2)2^{n}`$ for all sufficiently large $n$, so a uniformly random table is still hard with overwhelming probability.
 
-At the smaller budget $0\le s\le n-2$, consider the XOR of at least $s+2$ input variables. Its exact table-specific certificate rank is **$s+2$**.
+At the smaller budget $0\le s\le n-2$, consider the XOR of at least $s+2$ input variables. Its exact table-specific certificate rank is **$`s+2`$**.
 
-For the upper bound compare $T(0)$ with $T(e_{i})$ along $s+2$ active coordinates. Every agreeing table depends on all those variables and needs at least $s+1$ gates. Conversely take any $q\le s+1$ parity measurements. The syndrome of the target belongs to the binary span of the syndromes of the coordinate functions. At most $q$ basis columns suffice to represent it. XOR those coordinates using at most $\max (0,q-1)$ gates. This easy function agrees with all $q$ measurements. A free output sign covers a complemented target as well.
+For the upper bound compare $T(0)$ with $`T(e_{i})`$ along $s+2$ active coordinates. Every agreeing table depends on all those variables and needs at least $s+1$ gates. Conversely take any $q\le s+1$ parity measurements. The syndrome of the target belongs to the binary span of the syndromes of the coordinate functions. At most $q$ basis columns suffice to represent it. XOR those coordinates using at most $\max (0,q-1)$ gates. This easy function agrees with all $q$ measurements. A free output sign covers a complemented target as well.
 
 <a id="supplement-05-section-17"></a>
 
 #### 17. An interactive proof with two table parities
 
-An unbounded prover can establish $C(T)>s$ with perfect completeness and soundness error below $1/3$. The verifier needs two binary linear measurements of $T$ and $\operatorname{poly} (n,s)$ communication. Each parity has a succinct description and both can be computed in the same pass over an explicit table.
+An unbounded prover can establish $`C(T)\gt s`$ with perfect completeness and soundness error below $1/3$. The verifier needs two binary linear measurements of $T$ and $\mathrm{poly} (n,s)$ communication. Each parity has a succinct description and both can be computed in the same pass over an explicit table.
 
-Encode a candidate size-$s$ circuit as a polynomial-length bit string $c$, padding shorter circuits and specifying its output wire. Let Valid$(c)$ check the code. Let Trace$(c,x,w)$ check every gate value and output bit $w_{\mathrm{out}}$ in a claimed computation on $x$. These predicates have polynomial-size Boolean formulas. For example, for each gate reference enumerate its possible earlier sources, test the index and use the input or trace bit specified by that index.
+Encode a candidate size-$`s`$ circuit as a polynomial-length bit string $c$, padding shorter circuits and specifying its output wire. Let Valid$`(c)`$ check the code. Let Trace$`(c,x,w)`$ check every gate value and output bit $`w_{\mathrm{out}}`$ in a claimed computation on $x$. These predicates have polynomial-size Boolean formulas. For example, for each gate reference enumerate its possible earlier sources, test the index and use the input or trace bit specified by that index.
 
-Hardness says that for every $c$ there exist $x,w$ such that either $c$ is invalid or Trace$(c,x,w)$ holds and $T(x)$ differs from $w_{\mathrm{out}}$. The formula contains a single table atom. Over a binary extension field replace AND with multiplication, OR with $a+b-ab$, NOT with $1-a$ and XOR with addition. Replace the table atom by its multilinear extension, evaluated as a weighted sum of table entries.
+Hardness says that for every $c$ there exist $x,w$ such that either $c$ is invalid or Trace$`(c,x,w)`$ holds and $T(x)$ differs from $`w_{\mathrm{out}}`$. The formula contains a single table atom. Over a binary extension field replace AND with multiplication, OR with $a+b-ab$, NOT with $1-a$ and XOR with addition. Replace the table atom by its multilinear extension, evaluated as a weighted sum of table entries.
 
-At an address tuple $r$ the weight of Boolean row $z$ is $\chi_{z}(r)=\prod_{i:z_{i}=1} r_{i} \cdot \prod_{i:z_{i}=0}(1-r_{i})$. Write $\widetilde{T}(r)=\sum_{z} T(z)\chi_{z}(r)$. At Boolean addresses only the selected weight is one. The matrix of the quantified formula becomes a polynomial $P$ of known degree $D=\operatorname{poly} (n,s)$. With one claimed field value for $\widetilde{T}(r), P$ can be evaluated directly at any point.
+At an address tuple $r$ the weight of Boolean row $z$ is $`\chi_{z}(r)=\prod_{i:z_{i}=1} r_{i} \cdot \prod_{i:z_{i}=0}(1-r_{i})`$. Write $`\widetilde{T}(r)=\sum_{z} T(z)\chi_{z}(r)`$. At Boolean addresses only the selected weight is one. The matrix of the quantified formula becomes a polynomial $P$ of known degree $D=\mathrm{poly} (n,s)$. With one claimed field value for $\widetilde{T}(r), P$ can be evaluated directly at any point.
 
 ##### 17.1 Keep every univariate check short
 
@@ -108,17 +108,17 @@ This is the degree-reduction arithmetization of a quantified Boolean formula. [S
 
 #### 18. Why the two checks suffice
 
-Trace the expression backwards from the claimed final value one. At an operator in coordinate $i$ the prover sends a degree-at-most-$D$ univariate polynomial $g$ for its child, with the other coordinates fixed at the current point. The verifier checks the claimed parent value against the prescribed combination of $g(0)$ and $g(1)$. For a multilinearization that combination is the line’s value at the current coordinate.
+Trace the expression backwards from the claimed final value one. At an operator in coordinate $i$ the prover sends a degree-at-most-$`D`$ univariate polynomial $g$ for its child, with the other coordinates fixed at the current point. The verifier checks the claimed parent value against the prescribed combination of $g(0)$ and $g(1)$. For a multilinearization that combination is the line’s value at the current coordinate.
 
 If the local check passes, the verifier samples a fresh uniform field point a and continues with the child value $g(a)$. Whenever the parent claim is false, a polynomial that passes the local check must differ from the actual child restriction. The probability that the two agree at a is at most $D/\vert F\vert$. Summing over the $J$ steps bounds the chance of losing a false claim by $JD/\vert F\vert$.
 
-At the bottom the prover commits to a field value $v$ for $\widetilde{T}(r)$. Evaluate the public formula using $v$. Then compare two independent random binary coordinates of $v$ against the two actual table parities with weights $\lambda_{j}(\chi_{z}(r))$.
+At the bottom the prover commits to a field value $v$ for $\widetilde{T}(r)$. Evaluate the public formula using $v$. Then compare two independent random binary coordinates of $v$ against the two actual table parities with weights $`\lambda_{j}(\chi_{z}(r))`$.
 
-A false $v$ passes both comparisons with probability $1/4$, because each $\lambda_{j}$ is a fresh uniform binary linear functional on the field. If $v$ is correct, a false bottom claim fails the direct formula check. Take $\vert F\vert >16JD$, increasing $D$ to at least two. Total soundness error is at most $1/16+1/4=5/16$. An honest prover with a hard table passes with certainty.
+A false $v$ passes both comparisons with probability $1/4$, because each $`\lambda_{j}`$ is a fresh uniform binary linear functional on the field. If $v$ is correct, a false bottom claim fails the direct formula check. Take $`\vert F\vert \gt 16JD`$, increasing $D$ to at least two. Total soundness error is at most $1/16+1/4=5/16$. An honest prover with a hard table passes with certainty.
 
-The final address tuple is determined solely by the verifier’s field challenges and the fixed operator order. The verifier can privately sample these challenges and both functionals in advance, compute the two parities in one pass, and reveal challenges only as the protocol requires. The verifier keeps the final functionals, the two measurement masks and their answers private until the prover commits to $v$. Each row weight costs $\operatorname{poly} (n,s)$ work. Reading the explicit table takes $2^{n}\operatorname{poly} (n,s)$ time.
+The final address tuple is determined solely by the verifier’s field challenges and the fixed operator order. The verifier can privately sample these challenges and both functionals in advance, compute the two parities in one pass, and reveal challenges only as the protocol requires. The verifier keeps the final functionals, the two measurement masks and their answers private until the prover commits to $v$. Each row weight costs $\mathrm{poly} (n,s)$ work. Reading the explicit table takes $2^{n}\mathrm{poly} (n,s)$ time.
 
-For $s=n^{2}$ the unassisted decision problem needs $(1+o(1))s \log_{2}s$ parities. Polynomial interaction brings this down to two for verifying a claim of hardness. A short noninteractive proof with efficient deterministic verification for every hard table is still open.
+For $s=n^{2}$ the unassisted decision problem needs $`(1+o(1))s \log_{2}s`$ parities. Polynomial interaction brings this down to two for verifying a claim of hardness. A short noninteractive proof with efficient deterministic verification for every hard table is still open.
 
 The replay checks arithmetic transitions for all 16 two-input tables at gate budget zero and exhausts the binary fingerprint tests over an eight-element field. The general soundness bound uses the polynomial root argument above.
 
@@ -132,33 +132,33 @@ More generally, with any fixed $k$ measurements and perfect completeness, the op
 
 ##### 19.1 An easy distribution meeting every short transcript
 
-Choose a field $K$ with $\vert K\vert >n^{2}$ and binary degree $O(\log n)$. Fix a nonzero binary linear functional $\lambda$. Choose independent uniform elements $t_{1},\ldots,t_{n},\beta$. Use the table $U(x)=\lambda (\beta \prod_{i:x_{i}=1}t_{i})$. Each realized table has $O(n \log^{2}n)$ gates by conditional multiplication by fixed field elements. Thus it is easy for all sufficiently large $n$.
+Choose a field $K$ with $`\vert K\vert \gt n^{2}`$ and binary degree $O(\log n)$. Fix a nonzero binary linear functional $\lambda$. Choose independent uniform elements $`t_{1},\ldots,t_{n},\beta`$. Use the table $`U(x)=\lambda (\beta \prod_{i:x_{i}=1}t_{i})`$. Each realized table has $O(n \log^{2}n)$ gates by conditional multiplication by fixed field elements. Thus it is easy for all sufficiently large $n$.
 
-Take any nonzero parity mask a on table entries. The polynomial $\sum_{x}a_{x}\prod_{i:x_{i}=1}t_{i}$ is nonzero because distinct $x$ give distinct squarefree monomials. Its total degree is at most $n$. Averaging the character of the parity over $\beta$ gives zero unless this polynomial vanishes. Its absolute bias is therefore at most $n/\vert K\vert <1/n$. Fourier inversion gives mass at least $2^{-r}-1/n$ to each given affine flat of codimension $r$.
+Take any nonzero parity mask a on table entries. The polynomial $`\sum_{x}a_{x}\prod_{i:x_{i}=1}t_{i}`$ is nonzero because distinct $x$ give distinct squarefree monomials. Its total degree is at most $n$. Averaging the character of the parity over $\beta$ gives zero unless this polynomial vanishes. Its absolute bias is therefore at most $n/\vert K\vert \lt 1/n$. Fourier inversion gives mass at least $2^{-r}-1/n$ to each given affine flat of codimension $r$.
 
 ##### 19.2 Simulate the prover for a hard table
 
 Fix a hard table $T$ and one honest prover strategy for $T$. On an easy input, a cheating prover can simulate this strategy. Fix both parties’ coins. The genuine transcript for $T$ imposes at most $k$ independent parity equalities. Any easy table in that same affine flat gives the identical transcript, including all later probe choices. Perfect completeness makes that transcript accepting. Average over the coins and the easy distribution. Some fixed easy table is accepted with probability at least $2^{-k}-1/n$.
 
-Conversely, the protocol in Section 18 can use $k$ independent final functionals and a field with $\vert F\vert >nJD$. Its error is at most $2^{-k}+1/n$ and its honest prover always succeeds. The communication is polynomial in $n$ for $s=n^{2}$. The finite replay also checks the easy distribution’s Fourier bound directly for all nonzero two-input table masks.
+Conversely, the protocol in Section 18 can use $k$ independent final functionals and a field with $`\vert F\vert \gt nJD`$. Its error is at most $2^{-k}+1/n$ and its honest prover always succeeds. The communication is polynomial in $n$ for $s=n^{2}$. The finite replay also checks the easy distribution’s Fourier bound directly for all nonzero two-input table masks.
 
 <a id="supplement-05-section-20"></a>
 
 #### 20. How long must a single static proof be?
 
-At $s=n^{2}$, fix any $k\ge 1$ parity queries. With perfect completeness and error $2^{-k}$, the optimal length of a proof given before the verifier draws its coins is **$(1+o(1))s \log_{2}s$ bits** when verifier computation is unrestricted. This includes two queries at error $1/4$.
+At $s=n^{2}$, fix any $k\ge 1$ parity queries. With perfect completeness and error $2^{-k}$, the optimal length of a proof given before the verifier draws its coins is **$`(1+o(1))s \log_{2}s`$ bits** when verifier computation is unrestricted. This includes two queries at error $1/4$.
 
 ##### 20.1 One proof must survive repeated tests
 
-Let $L$ be the proof length, $c$ the completeness, and $0<e<c$ the soundness. Fix $0<\alpha <1$ and put $d=\lfloor \alpha s \log_{2}s\rfloor$. By Section 9 there is one distribution on easy inputs that puts at least $p$ times uniform mass on each affine flat of codimension at most $d$, for some fixed $p>0$.
+Let $L$ be the proof length, $c$ the completeness, and $0\lt e\lt c$ the soundness. Fix $0\lt \alpha \lt 1$ and put $`d=\lfloor \alpha s \log_{2}s\rfloor`$. By Section 9 there is one distribution on easy inputs that puts at least $p$ times uniform mass on each affine flat of codimension at most $d$, for some fixed $`p\gt 0`$.
 
-Choose a uniform $L$-bit proof. Test it $R=\lfloor d/k\rfloor$ times with independent coins and accept only if all repetitions succeed. On a uniform table the probability of acceptance is at least $(1-o(1))2^{-L}c^{R}$, since almost all tables are hard and each hard table has a valid proof. On each easy table it is at most $e^{R}$. For fixed proof and coins, the accepting leaves are disjoint flats at depth at most $d$. Summing their domination bounds and averaging gives $L\ge R \log_{2}(c/e)-O(1)$. Setting $c=1$ and $e=2^{-k}$, then taking $\alpha$ toward one, gives the claimed lower bound.
+Choose a uniform $`L`$-bit proof. Test it $R=\lfloor d/k\rfloor$ times with independent coins and accept only if all repetitions succeed. On a uniform table the probability of acceptance is at least $(1-o(1))2^{-L}c^{R}$, since almost all tables are hard and each hard table has a valid proof. On each easy table it is at most $e^{R}$. For fixed proof and coins, the accepting leaves are disjoint flats at depth at most $d$. Summing their domination bounds and averaging gives $`L\ge R \log_{2}(c/e)-O(1)`$. Setting $c=1$ and $e=2^{-k}$, then taking $\alpha$ toward one, gives the claimed lower bound.
 
 ##### 20.2 A short index selects a common fingerprint
 
-Put $N=2^{n}$ and choose a binary field of degree $m$ with $2^{m}>4N\vert E_{s}\vert$, using the compact count from Section 5. For each particular hard table, at most a quarter of the field points collide with any easy table’s polynomial evaluation. A list of $N+1$ independently sampled points misses that table with probability at most $4^{-(N+1)}$. Union over all $2^{N}$ tables. There is one fixed list with a separating point for every hard table.
+Put $N=2^{n}$ and choose a binary field of degree $m$ with $`2^{m}\gt 4N\vert E_{s}\vert`$, using the compact count from Section 5. For each particular hard table, at most a quarter of the field points collide with any easy table’s polynomial evaluation. A list of $N+1$ independently sampled points misses that table with probability at most $4^{-(N+1)}$. Union over all $2^{N}$ tables. There is one fixed list with a separating point for every hard table.
 
-The proof gives the list index and the claimed field value $v$, using at most $n+1+m=(1+o(1))s \log_{2}s$ bits. Check that $v$ is outside the easy range at this point. Compare $k$ independent random binary coordinates of $v$ with the corresponding $k$ actual table parities. A false value passes with probability $2^{-k}$. An honest separating value always passes.
+The proof gives the list index and the claimed field value $v$, using at most $`n+1+m=(1+o(1))s \log_{2}s`$ bits. Check that $v$ is outside the easy range at this point. Compare $k$ independent random binary coordinates of $v$ with the corresponding $k$ actual table parities. A false value passes with probability $2^{-k}$. An honest separating value always passes.
 
 A uniform unbounded verifier can find the first suitable list by exhaustive search. Alternatively its $O(Nm)$ bits can be public advice. Even given the list, the range check here enumerates small circuits. Efficient static verification for all hard tables is still open.
 
@@ -166,15 +166,15 @@ A uniform unbounded verifier can find the first suitable list by exhaustive sear
 
 #### 21. A deterministic compiler for dense systems
 
-Use the first hash and weights from Section 3, then the consecutive intervals and single binary row transformation from Section 4. Write $k=\lceil (\log_{2}(d+2))^{4}\rceil, m$ for the global field degree, and $K=k+m-1$. Each interval $g$ contributes $q_{g}\le K$ independent diagonal rows on binary coordinates $(y,j)$, where $j$ indexes a field bit. They vanish on earlier intervals. Pad coordinates outside the current interval with zeros.
+Use the first hash and weights from Section 3, then the consecutive intervals and single binary row transformation from Section 4. Write $`k=\lceil (\log_{2}(d+2))^{4}\rceil, m`$ for the global field degree, and $K=k+m-1$. Each interval $g$ contributes $`q_{g}\le K`$ independent diagonal rows on binary coordinates $(y,j)$, where $j$ indexes a field bit. They vanish on earlier intervals. Pad coordinates outside the current interval with zeros.
 
-Each local coordinate has $u=O(\log d)$ bits. Apply the deterministic first-fold method again to that local binary system, using $O(\log \log d)$ hash bits and a field of $O(\log \log d)$ binary degree. The pivot search and the univariate determinant tests are polynomial in $2^{u}=\operatorname{poly} (d)$. Expand the folded entries in binary. Each resulting diagonal row space $V_{g}$ is still $q_{g}$-dimensional, and its new ambient dimension $P$ is only $\operatorname{polylog} d$. The local multiplier and field weights need $O(\log d \log \log d)$ bits per interval.
+Each local coordinate has $u=O(\log d)$ bits. Apply the deterministic first-fold method again to that local binary system, using $O(\log \log d)$ hash bits and a field of $O(\log \log d)$ binary degree. The pivot search and the univariate determinant tests are polynomial in $2^{u}=\mathrm{poly} (d)$. Expand the folded entries in binary. Each resulting diagonal row space $`V_{g}`$ is still $`q_{g}`$-dimensional, and its new ambient dimension $P$ is only $`\mathrm{polylog}\,d`$. The local multiplier and field weights need $O(\log d \log \log d)$ bits per interval.
 
-One shared binary matrix $R$ of shape $P$ by $\ell$, where $\ell =K+\lceil \log_{2}(2J+2)\rceil$ for $J$ intervals, is injective on every known $V_{g}$. It can be constructed in deterministic polynomial time.
+One shared binary matrix $R$ of shape $P$ by $\ell$, where $`\ell =K+\lceil \log_{2}(2J+2)\rceil`$ for $J$ intervals, is injective on every known $`V_{g}`$. It can be constructed in deterministic polynomial time.
 
-For random $R$ the expected number of surviving pairs $(g,v)$, with nonzero $v\in V_{g}$ and $vR=0$, is at most $J\cdot 2^{K-\ell}<1$. Construct $R$ column by column. Let $W_{g}$ be the subspace annihilating the completed columns. Given a partly fixed column, let $U_{g}$ consist of vectors in $W_{g}$ supported on the fixed coordinates. Let $U_{0}$ be its subspace orthogonal to the prescribed bits. The conditional expected number of nonzero survivors of this column in group $g$ is $(2^{\dim W}-2^{\dim U})/2+2^{\dim U_{0}}-1$. The remaining columns contribute the same positive factor. Binary elimination computes all three dimensions. Choose each next bit so the total expectation does not increase. The final nonnegative integer is zero.
+For random $R$ the expected number of surviving pairs $(g,v)$, with nonzero $`v\in V_{g}`$ and $vR=0$, is at most $J\cdot 2^{K-\ell}\lt 1$. Construct $R$ column by column. Let $`W_{g}`$ be the subspace annihilating the completed columns. Given a partly fixed column, let $`U_{g}`$ consist of vectors in $`W_{g}`$ supported on the fixed coordinates. Let $`U_{0}`$ be its subspace orthogonal to the prescribed bits. The conditional expected number of nonzero survivors of this column in group $g$ is $`(2^{\dim W}-2^{\dim U})/2+2^{\dim U_{0}}-1`$. The remaining columns contribute the same positive factor. Binary elimination computes all three dimensions. Choose each next bit so the total expectation does not increase. The final nonnegative integer is zero.
 
-At each local address combine the appropriate rows of $R$ using its local weight bits as in Section 8. The compressed diagonal blocks retain their rank and the earlier-interval zeros persist. One $\ell$-bit word per interval therefore supplies every syndrome. Solve the block system with free coordinates zero for a linear right inverse. The gate cost for the common $R$ and all local calculations is $\operatorname{polylog} d$. One pooled lookup contains $(1+o(1))d$ bits, including interval seeds. The leading gate count remains $d/\log_{2}d$. All compilation steps are now deterministic and polynomial in $2^{n}$.
+At each local address combine the appropriate rows of $R$ using its local weight bits as in Section 8. The compressed diagonal blocks retain their rank and the earlier-interval zeros persist. One $`\ell`$-bit word per interval therefore supplies every syndrome. Solve the block system with free coordinates zero for a linear right inverse. The gate cost for the common $R$ and all local calculations is $`\mathrm{polylog}\,d`$. One pooled lookup contains $(1+o(1))d$ bits, including interval seeds. The leading gate count remains $`d/\log_{2}d`$. All compilation steps are now deterministic and polynomial in $2^{n}$.
 
 The archived compiler emits signed two-input gates for any prescribed syndrome. Five test systems gave 282 circuits and 8,580 address checks against the formula above. A second checker evaluated another 72 gate lists one address at a time and verified the original parities and additivity of the right inverse.
 
@@ -201,7 +201,7 @@ The archived compiler emits signed two-input gates for any prescribed syndrome. 
 
 #### 1. The circuit model and the minimum
 
-Three selector bits give an address $i$ from 0 to 7. The circuit receives eight independent data bits $x_{0}$ through $x_{7}$ and must output $x_{i}$. A binary tree of seven two-way switches does this in 21 gates. Can sharing signals across switches save one gate?
+Three selector bits give an address $i$ from 0 to 7. The circuit receives eight independent data bits $`x_{0}`$ through $`x_{7}`$ and must output $`x_{i}`$. A binary tree of seven two-way switches does this in 21 gates. Can sharing signals across switches save one gate?
 
 **Exactly 21 gates are necessary and sufficient.** Count fan-in-two AND and OR gates. Allow free wire inversions, constants, and arbitrary fan-out. In particular, the lower bound covers circuits in which the same intermediate result feeds several gates.
 
@@ -242,11 +242,11 @@ For other settings, fix the absorbing matches first, then save at least the one 
 
 #### 3. Forced wiring near a data input
 
-Assume a $20$-gate circuit exists. The $\ge 18$ seven-data floor rules out a multiply read datum. The eight distinct reader gates have the form $G_{i}=y_{i} \land W_{i}$, with $y_{i}=x_{i} \oplus d_{i}$ and $d_{i}$ the setting forcing $G_{i}$ to zero. Each reader has an output path avoiding all other readers because its datum remains selectable when they are all forced to zero.
+Assume a $`20`$-gate circuit exists. The $\ge 18$ seven-data floor rules out a multiply read datum. The eight distinct reader gates have the form $`G_{i}=y_{i} \land W_{i}`$, with $`y_{i}=x_{i} \oplus d_{i}`$ and $`d_{i}`$ the setting forcing $`G_{i}`$ to zero. Each reader has an output path avoiding all other readers because its datum remains selectable when they are all forced to zero.
 
-Forcing one reader can remove at most two gates. Its output has exactly one successor, reading $\neg G_{i}$. Two successors would both simplify. A positive occurrence of $G_{i}$ would make the successor constant and simplify one further gate. The restricted output must still select seven data.
+Forcing one reader can remove at most two gates. Its output has exactly one successor, reading $`\neg G_{i}`$. Two successors would both simplify. A positive occurrence of $`G_{i}`$ would make the successor constant and simplify one further gate. The restricted output must still select seven data.
 
-If two readers meet, the shared gate computes $B=\neg G_{i} \land \neg G_{j}$. Forcing both readers removes three gates inside the pair. The $\ge 16$ six-data floor allows at most one further gate to disappear. Consequently the pair also has one successor, reading $B$ positively. Every other group input remains selectable.
+If two readers meet, the shared gate computes $`B=\neg G_{i} \land \neg G_{j}`$. Forcing both readers removes three gates inside the pair. The $\ge 16$ six-data floor allows at most one further gate to disappear. Consequently the pair also has one successor, reading $B$ positively. Every other group input remains selectable.
 
 ##### 3.1 Contract closed groups and expose bigger groups
 
@@ -286,15 +286,15 @@ Toggle one missing datum while the other stays at its absorbing value. If the mi
 
 To see why this list is complete, trace each branch after the original closing gate through the bypassed inactive operations. It ends at a raw input, a surviving guard or the output. A branch reaching an inactive guard has no effect. The changing datum’s own guard precedes its reader. After the bypasses it is a signed available wire. It cannot tap the private interior of a surviving triple or directly reread an existing datum.
 
-Let $I_{S}$ be the change in the output table if the signal is inverted at exactly $S$. The change from a conditional clamp is
+Let $`I_{S}`$ be the change in the output table if the signal is inverted at exactly $S$. The change from a conditional clamp is
 
-$$
+```math
 I_{S} \land (v \oplus t) \land W.
-$$
+```
 
 At the missing address this must be one for every assignment of the six free data. At every other address it must be zero.
 
-The checker tries every eligible $v$ and nonempty $S$, both $t$, and both signs of every available $W$. Admitting guards regardless of their raw order includes every legal guard. For each intervention it evaluates all 512 rows. All 1,200 records have zero individually restorable addresses. A separately implemented $C$# test also rules out simultaneous restoration for every record. Both implementations accept restoration of addresses 3 and 7 in the positive 21-gate control.
+The checker tries every eligible $v$ and nonempty $S$, both $t$, and both signs of every available $W$. Admitting guards regardless of their raw order includes every legal guard. For each intervention it evaluates all 512 rows. All 1,200 records have zero individually restorable addresses. A separately implemented $`C`$# test also rules out simultaneous restoration for every record. Both implementations accept restoration of addresses 3 and 7 in the positive 21-gate control.
 
 This eliminates the 3-and-3 case and completes the lower bound. The output identity compares full truth tables. Checking it only at the all-absorbing data assignment would leave candidates that a remaining free datum can distinguish.
 
@@ -308,7 +308,7 @@ Unpack the companion archive. From its root run `python -B multiplexer/mux-resto
 
 ##### 6.2 Regenerate the catalogue from gate lists
 
-Run `python -B multiplexer/verify_exact.py`. This compiles the supplied $C$# code, rebuilds the five-input leaves and deletion profiles, replays the 19-gate and seven-data exclusions, proves the six-data floor, and runs the full 20-gate exclusion. It compares the final catalogue byte for byte and runs the acceptance controls. The longer run needs the .NET Framework $C$# compiler on Windows or mcs with Mono.
+Run `python -B multiplexer/verify_exact.py`. This compiles the supplied $`C`$# code, rebuilds the five-input leaves and deletion profiles, replays the 19-gate and seven-data exclusions, proves the six-data floor, and runs the full 20-gate exclusion. It compares the final catalogue byte for byte and runs the acceptance controls. The longer run needs the .NET Framework $`C`$# compiler on Windows or mcs with Mono.
 
 The source archive includes the full structural proofs in `multiplexer/mux-exact-proof.md` and the three prerequisite proofs beside it. Retaining the wiring identities in each record matters here. Two circuits with the same output may expose different wires when a missing datum is restored.
 
@@ -316,17 +316,17 @@ With just one datum fixed the exact value is still 18 or 19. A separate optional
 
 ##### 6.3 Consequence for larger powers of two
 
-Let $C(D)$ denote the minimum size of the same multiplexer model on $D$ data. In a circuit on $2D$ data, freeze the $D$ entries in one half one at a time. At each step force a last direct reader to a constant. At least that reader and a consumer disappear, or at least two direct readers disappear. Until these restrictions finish the other half has a selectable datum. The high selector is still essential and fixing it to the live half saves at least one more gate. The resulting function on the remaining inputs is the $D$-data multiplexer.
+Let $C(D)$ denote the minimum size of the same multiplexer model on $D$ data. In a circuit on $2D$ data, freeze the $D$ entries in one half one at a time. At each step force a last direct reader to a constant. At least that reader and a consumer disappear, or at least two direct readers disappear. Until these restrictions finish the other half has a selectable datum. The high selector is still essential and fixing it to the live half saves at least one more gate. The resulting function on the remaining inputs is the $`D`$-data multiplexer.
 
 Thus $C(2D) \ge C(D)+2D+1$. Starting with $C(8)=21$ and summing gives
 
-$$
+```math
 C(D) \ge 2D+\log_{2}D+2
-$$
+```
 
 for every power of two $D\ge 8$. At $D=16$ the resulting lower bound is 38.
 
-The exact count here concerns eight data and three selector inputs in the signed AND$/$OR model. Table 1 of Carmosino, Dang and Jackman gives context for asymptotic multiplexer bounds. [STACS 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2026.23).
+The exact count here concerns eight data and three selector inputs in the signed AND$`/`$OR model. Table 1 of Carmosino, Dang and Jackman gives context for asymptotic multiplexer bounds. [STACS 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2026.23).
 
 <a id="supplement-07"></a>
 
@@ -371,7 +371,7 @@ The last step works backwards. Keep the wires of every possible four- and five-d
 
 #### 2. Finding a pair that loses five gates
 
-Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $G_{i} = y_{i} \land W_{i}$, where $y_{i} = x_{i} \oplus d_{i}$ and $d_{i}$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $G_{i}$, or a positive reading of $G_{i}$ would allow its removal to save at least three. Hence its unique successor reads $\neg G_{i}$. Distinct data have distinct direct readers because all are independently selectable.
+Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $`G_{i} = y_{i} \land W_{i}`$, where $`y_{i} = x_{i} \oplus d_{i}`$ and $`d_{i}`$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $`G_{i}`$, or a positive reading of $`G_{i}`$ would allow its removal to save at least three. Hence its unique successor reads $`\neg G_{i}`$. Distinct data have distinct direct readers because all are independently selectable.
 
 ##### 2.1 Collect the private reader wires
 
@@ -383,7 +383,7 @@ A closed group can be reassociated into a sequence of singleton operations at th
 
 At least two groups stop. If each contains three or more data, the sizes must be 3 and 3 with one closed singleton, or 3 and 4. Absorb the optional singleton. Both patterns have six raw gates on the selectors and two activity flags. The 1,088 admissible seven-free baseline and address-mask pairs project to 142 distinct baseline vectors.
 
-Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $3$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $A = G_{i} \lor G_{j}$ costs three gates, and absorbing it removes at least two more.
+Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $`3`$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $`A = G_{i} \lor G_{j}`$ costs three gates, and absorbing it removes at least two more.
 
 <a id="supplement-07-section-3"></a>
 
@@ -435,7 +435,7 @@ The two-pair search can assign the zero-source sockets to the two distinct activ
 
 For a proposed wire and a nonempty set of receiving sockets, temporarily clamp that signal to either bit. For a two-branch restoration make both clamps at once. Let $\Delta$ be the bitwise change in the cofactor output table over every selector and data assignment.
 
-To restore address $i$, $\Delta\land W_i$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
+To restore address $i$, $`\Delta\land W_i`$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
 
 A stopped pair has two member guards. Each one must isolate its own missing address under the same clamp choices and the same common guard. Both guards are earlier than the activity signal they create. Trace their original wires through the bypassed gates to enumerate every possible signed cofactor wire. Existing data primaries and constants are admitted.
 

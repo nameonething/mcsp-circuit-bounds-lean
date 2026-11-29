@@ -51,26 +51,26 @@ Let $F$ mark the free addresses and $B$ the addresses fixed to one. Address zero
 
 ### 2.1 The hardest four-free case
 
-Choose $F=23$ and $B=104$. Addresses 0, 1, 2 and 4 are free. Addresses 3, 5 and 6 contain one, and address 7 contains zero. The following circuit has thirteen gates. The lower bound in Section 4 proves that it is minimum. Here $s_{0}$ is the low selector bit and $x_{i}$ is the datum at address $i$.
+Choose $F=23$ and $B=104$. Addresses 0, 1, 2 and 4 are free. Addresses 3, 5 and 6 contain one, and address 7 contains zero. The following circuit has thirteen gates. The lower bound in Section 4 proves that it is minimum. Here $`s_{0}`$ is the low selector bit and $`x_{i}`$ is the datum at address $i$.
 
-$$
+```math
 \begin{aligned}
-g_{1} &= \neg s_1 \land \neg s_2 \\
-g_{2} &= \neg s_1 \land \neg x_4 \\
-g_{3} &= s_2 \land \neg g_{2} \\
-g_{4} &= s_1 \land x_2 \\
-g_{5} &= \neg g_{3} \land \neg g_{4} \\
-g_{6} &= x_0 \land g_{1} \\
-g_{7} &= g_{5} \land \neg g_{6} \\
-g_{8} &= \neg s_0 \land g_{7} \\
-g_{9} &= \neg x_1 \land g_{1} \\
-g_{10} &= s_1 \land s_2 \\
-g_{11} &= \neg g_{9} \land \neg g_{10} \\
-g_{12} &= s_0 \land \neg g_{11} \\
-g_{13} &= \neg g_{8} \land \neg g_{12} \\
+g_{1} &= \neg s_1 \land \neg s_2 \cr
+g_{2} &= \neg s_1 \land \neg x_4 \cr
+g_{3} &= s_2 \land \neg g_{2} \cr
+g_{4} &= s_1 \land x_2 \cr
+g_{5} &= \neg g_{3} \land \neg g_{4} \cr
+g_{6} &= x_0 \land g_{1} \cr
+g_{7} &= g_{5} \land \neg g_{6} \cr
+g_{8} &= \neg s_0 \land g_{7} \cr
+g_{9} &= \neg x_1 \land g_{1} \cr
+g_{10} &= s_1 \land s_2 \cr
+g_{11} &= \neg g_{9} \land \neg g_{10} \cr
+g_{12} &= s_0 \land \neg g_{11} \cr
+g_{13} &= \neg g_{8} \land \neg g_{12} \cr
 \mathrm{output} &= g_{13}
 \end{aligned}
-$$
+```
 
 Permuting or complementing selector coordinates moves this pattern to a new address. Complementing the output and every free datum swaps its fixed zeros and ones. These operations preserve circuit size and give exactly the 16 hardest four-free choices.
 
@@ -126,7 +126,7 @@ At seven free data, a hypothetical eighteen-gate circuit must reduce to one of t
 
 If a datum has several direct readers, fixing it eliminates at least two gates. If it has just one reader, its absorbing setting eliminates both the reader and a successor. The reader cannot itself be the output because a seven-free restriction still selects other data. A full circuit must therefore have at least $19+2=21$ gates. The balanced tree of seven three-gate switches attains twenty-one.
 
-For $D$ a power of two at least eight, this base case yields $C(D)\ge 2D+\log_{2} D+2$. Fixing one half of the data removes at least $D$ gates, and fixing the selector that chooses that half removes one more. Iterating $C(D)\ge C(D/2)+D+1$ proves the formula. [Carmosino, Dang and Jackman, proof of Theorem 12](https://arxiv.org/pdf/2604.23958).
+For $D$ a power of two at least eight, this base case yields $`C(D)\ge 2D+\log_{2} D+2`$. Fixing one half of the data removes at least $D$ gates, and fixing the selector that chooses that half removes one more. Iterating $C(D)\ge C(D/2)+D+1$ proves the formula. [Carmosino, Dang and Jackman, proof of Theorem 12](https://arxiv.org/pdf/2604.23958).
 
 ## Appendix A. Proof for one fixed datum
 
@@ -154,7 +154,7 @@ The last step works backwards. Keep the wires of every possible four- and five-d
 
 ### A.2. Finding a pair that loses five gates
 
-Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $G_{i} = y_{i} \land W_{i}$, where $y_{i} = x_{i} \oplus d_{i}$ and $d_{i}$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $G_{i}$, or a positive reading of $G_{i}$ would allow its removal to save at least three. Hence its unique successor reads $\neg G_{i}$. Distinct data have distinct direct readers because all are independently selectable.
+Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $`G_{i} = y_{i} \land W_{i}`$, where $`y_{i} = x_{i} \oplus d_{i}`$ and $`d_{i}`$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $`G_{i}`$, or a positive reading of $`G_{i}`$ would allow its removal to save at least three. Hence its unique successor reads $`\neg G_{i}`$. Distinct data have distinct direct readers because all are independently selectable.
 
 #### A.2.1 Collect the private reader wires
 
@@ -166,7 +166,7 @@ A closed group can be reassociated into a sequence of singleton operations at th
 
 At least two groups stop. If each contains three or more data, the sizes must be 3 and 3 with one closed singleton, or 3 and 4. Absorb the optional singleton. Both patterns have six raw gates on the selectors and two activity flags. The 1,088 admissible seven-free baseline and address-mask pairs project to 142 distinct baseline vectors.
 
-Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $3$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $A = G_{i} \lor G_{j}$ costs three gates, and absorbing it removes at least two more.
+Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $`3`$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $`A = G_{i} \lor G_{j}`$ costs three gates, and absorbing it removes at least two more.
 
 <a id="section-a-3"></a>
 
@@ -218,7 +218,7 @@ The two-pair search can assign the zero-source sockets to the two distinct activ
 
 For a proposed wire and a nonempty set of receiving sockets, temporarily clamp that signal to either bit. For a two-branch restoration make both clamps at once. Let $\Delta$ be the bitwise change in the cofactor output table over every selector and data assignment.
 
-To restore address $i$, $\Delta\land W_i$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
+To restore address $i$, $`\Delta\land W_i`$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
 
 A stopped pair has two member guards. Each one must isolate its own missing address under the same clamp choices and the same common guard. Both guards are earlier than the activity signal they create. Trace their original wires through the bypassed gates to enumerate every possible signed cofactor wire. Existing data primaries and constants are admitted.
 
@@ -241,16 +241,16 @@ There are 70 choices of four free addresses and 16 assignments to the other four
 
 | Low selector bits | One free face, high selector 0 | One free face, high selector 1 | Two free parallel edges, high selector 0 | Two free parallel edges, high selector 1 |
 | --- | --- | --- | --- | --- |
-| $00_2$ | $0 \mapsto x_{0}$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $4 \mapsto x_{4}$ |
-| $01_2$ | $1 \mapsto x_{1}$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $5 \mapsto x_{5}$ |
-| $10_2$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ |
-| $11_2$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ |
+| $`00_2`$ | $`0 \mapsto x_{0}`$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $`4 \mapsto x_{4}`$ |
+| $`01_2`$ | $`1 \mapsto x_{1}`$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $`5 \mapsto x_{5}`$ |
+| $`10_2`$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ |
+| $`11_2`$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ |
 
-Each entry gives an address and its value. The variable $x_{i}$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
+Each entry gives an address and its value. The variable $`x_{i}`$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
 
 #### A.6.1 Run the finite proof
 
-From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $C$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
+From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $`C`$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
 
 The three-free census checks 1,720,320 six-variable target words in 30 classes. Its seven-gate layer visits 15,440 wirings and 2,187,440 final evaluations with no matches. The complete derivation of the six-free minimum floor and the earlier seven-free lower bound is reproduced separately by `python -B verify_exact.py`.
 
@@ -297,15 +297,15 @@ Fifteen ordinary circuits attain the lower bounds for every symmetry class with 
 
 Let $a, b$ and $c$ be the low, middle and high selector bits. Computing $\neg b \land \neg c$ once and reusing its output gives 14-gate circuits for two five-free representatives. One fixes addresses 5 and 6 to one and address 7 to zero. The other fixes addresses 2, 4 and 7 to zero. Their free-address and fixed-one masks are **(31, 96)** and **(107, 0)**, with 48 and 16 functions in their respective classes.
 
-The same shared conjunction yields a $16$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
+The same shared conjunction yields a $`16`$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
 
 #### A.8.2 A sixteen-gate formula with unequal fixed values
 
 Fix address 4 at one and address 7 at zero. When $c = 1$, four gates select the required value for the high addresses.
 
-$$
+```math
 (\neg a \land (\neg b \lor x_{6})) \lor (\neg b \land x_{5})
-$$
+```
 
 A nine-gate four-data multiplexer supplies the low addresses. Choosing between the two branch results on $c$ takes three more gates.
 
