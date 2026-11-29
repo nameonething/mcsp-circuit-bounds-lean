@@ -93,7 +93,7 @@ The identity yields $`K^*_{\rm rank\,2}(n)=(n-\log n)/2+O(\log\log n)`$. Indeed 
 
 ## 4. Verifiable tests on gate-elimination paths
 
-The weighted result in the supplied monograph takes $`K_w=\lceil(102n+50)/50\rceil`$, permits $`s\ge1`$ with $`4s\le2^t`$, and gives $`61n\le20g+102t`$ from the stated universal dispersal hypothesis. Its rank-two specialization uses the same budget. At $`K_w`$ the $`d`$ in Section 2 is zero. Universal dispersal at polynomial support, or even support $`2^{o(n)}`$, therefore still needs an argument for large varieties at this larger budget. The following tests apply to individual reachable leaves. [Weighted theorem in the pinned Lean repository](https://github.com/nameonething/mcsp-circuit-bounds-lean/blob/0d4bc4081e7a5dc2100ec667f329027783d4c728/McspLean/WeightedQuadElim.lean#L15948-L15962)
+The weighted result in the supplied monograph takes $`K_w=\lceil(102n+50)/50\rceil`$, permits $`s\ge1`$ with $`4s\le2^t`$, and gives $`61n\le20g+102t`$ from the stated universal dispersal hypothesis. Its rank-two specialization uses the same budget. At $`K_w`$ the $`d`$ in Section 2 is zero. Universal dispersal at polynomial support, or even support $`2^{o(n)}`$, therefore still needs an argument for large varieties at this larger budget. The following tests apply to individual reachable leaves. [Weighted disperser bound](https://github.com/nameonething/mcsp-circuit-bounds-lean/blame/add7a5a1e0fdc75fa4f6e5c463748f44db574db5/McspLean/WeightedQuadElim.lean#L15701-L15715) · [Rank-two specialization](https://github.com/nameonething/mcsp-circuit-bounds-lean/blame/add7a5a1e0fdc75fa4f6e5c463748f44db574db5/McspLean/WeightedQuadElim.lean#L19012-L19026)
 
 ### Indicator degree
 

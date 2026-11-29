@@ -136,7 +136,7 @@ In cslib-frontier, `four_mul_le_cost_add` gives $4n\le\mathrm{binaryCost}(C)+9d$
 
 The companion `QuadAffineBridge.lean` checks the pairing construction, its exact length, its zero-set semantics, its exact $2^d$ cardinality for a supplied defining list and the resulting Hamming-robust nonconstancy on that chart. It passes Lean 4.36.0 with warnings as errors against the pinned MCSP checkout. Producing the defining list for every chart by basis extension, proving the equation-count lower bound, and transferring the circuit between libraries are mathematical proofs in this note. The two pinned developments separately contain the Hamming lemma and the four-$`n`$ lower bound.
 
-For an explicit hard center this implication still requires a uniform point evaluator satisfying the stated variety-extractor bounds. If an existence theorem delivers a larger threshold such as `extractorThreshold n s j`, its delivered threshold is the argument of the logarithm. [Repository existential radius and threshold](https://github.com/nameonething/mcsp-circuit-bounds-lean/blob/0d4bc4081e7a5dc2100ec667f329027783d4c728/McspLean/WeightedQuadElim.lean#L16140-L16165)
+For an explicit hard center this implication still requires a uniform point evaluator satisfying the stated variety-extractor bounds. If an existence theorem delivers a larger threshold such as `extractorThreshold n s j`, its delivered threshold is the argument of the logarithm. [Repository existential radius and threshold](https://github.com/nameonething/mcsp-circuit-bounds-lean/blame/add7a5a1e0fdc75fa4f6e5c463748f44db574db5/McspLean/WeightedQuadElim.lean#L16158-L16166)
 
 <a id="pnp-livedisperserbarrier"></a>
 
