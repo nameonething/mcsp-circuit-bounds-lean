@@ -1,6 +1,6 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← Quadratic varieties, finite witnesses and explicit extraction, page 5](06-quadratic-varieties/page-5.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [What joshlf/pnp contributes, page 1 →](08-joshlf-pnp/page-1.md)
+[← Quadratic varieties, finite witnesses and explicit extraction, page 5](06-quadratic-varieties/page-5.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Related Lean work: the joshlf/pnp project, page 1 →](08-joshlf-pnp/page-1.md)
 
 <!-- navigation:end -->
 
@@ -381,6 +381,6 @@ Run <code>python verify_signed_forests.py</code> for an independent finite check
 
 ---
 
-[← Quadratic varieties, finite witnesses and explicit extraction, page 5](06-quadratic-varieties/page-5.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [What joshlf/pnp contributes, page 1 →](08-joshlf-pnp/page-1.md)
+[← Quadratic varieties, finite witnesses and explicit extraction, page 5](06-quadratic-varieties/page-5.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Related Lean work: the joshlf/pnp project, page 1 →](08-joshlf-pnp/page-1.md)
 
 <!-- navigation:end -->

@@ -6,7 +6,7 @@
 
 <a id="verification"></a>
 
-# Verification, sources and executable replay
+# Replay record, driver and sources
 
 The historical source revision and replay instructions below refer to Parts 1–8. The supplied master had SHA-256 `63a81f0f924c95331462697eb29ea97c01134e8e8424246a9b4f942079c295f3`. This repository edition preserves all 76 embedded file names, contents, and SHA-256 digests. It retains attachment citation labels and omits their account-specific destinations. The pages of this edition are its source text, and the 76 files are held on the [source pages](../README.md#embedded-sources-and-certificates). [Original source manifest](../../../research/embedded-sources.sha256) · [Current verification commands](../verification.md)
 

@@ -1,6 +1,6 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[Contents](../README.md) · [Verification ledger](../verification.md) · [The starting monograph and the formal circuit model, page 1 →](01-foundations/page-1.md)
+[Contents](../README.md) · [Verification ledger](../verification.md) · [Background: the earlier monograph and the formal circuit model, page 1 →](01-foundations/page-1.md)
 
 <!-- navigation:end -->
 
@@ -10,25 +10,25 @@
 
 **Levin’s question remains open.** Does a deterministic polynomial-time algorithm transform each SAT formula $\varphi$ into one explicitly written, fully labeled Boolean truth table $`T_\varphi`$ and an integer $`s_\varphi`$ such that $\varphi$ is satisfiable exactly when $`T_\varphi`$ has a circuit of at most $`s_\varphi`$ gates? This volume gives a conditional construction with that precise output format, proves limits on several concrete proposals, and identifies weaker ways to obtain the quadratic extraction needed by gate elimination. The strongest positive construction still requires quantitative hardness and proof-system assumptions. [Hirahara and Ilango, FOCS 2025](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf) · [Goldberg, Juvekar and Kabanets, 2026](https://eccc.weizmann.ac.il/report/2026/091/)
 
-**Repository edition, 29 November 2026.** Part 9 records the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar, and hard-output results. [Current results](09-current-results.md#current-results) · [Browsable edition](../README.md) · [Verification ledger](../verification.md)
+**Repository edition, 29 November 2026.** Part 9 records the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar, and hard-output results. [Current results](09-current-results.md#current-results) · [Contents](../README.md) · [Verification ledger](../verification.md)
 
 <a id="contents"></a>
 
 ## Contents
 
-1. [The question, the circuit model and the main implications](#model)
-2. [The starting monograph and the formal circuit model](01-foundations/page-1.md#foundations)
-3. [A conditional reduction to one ordinary MCSP instance](02-conditional-reduction/page-1.md#records)
-4. [Partial tables, total writers and unrestricted sharing](03-partial-tables-and-writers/page-1.md#writers)
-5. [Graph encodings, equality of minima and SAT self-reduction](04-graph-encodings/page-1.md#selection)
-6. [Alternative questions about hardness and exact synthesis](05-alternative-questions/page-1.md#questions)
-7. [Quadratic varieties, finite witnesses and explicit extraction](06-quadratic-varieties/page-1.md#quad)
-8. [The affine record attempt](07-affine-record.md#record)
-9. [What joshlf/pnp contributes](08-joshlf-pnp/page-1.md#pnp)
-10. [What the later proofs settle](09-current-results.md#current-results)
-11. [Complete research supplements](10-research-reports.md#supplements)
-12. [Open proof obligations](11-open-problems.md#open)
-13. [Verification, sources and executable replay](12-replay-and-sources.md#verification)
+- [The question, the circuit model and the main implications](#model)
+- Part 1. [Background: the earlier monograph and the formal circuit model](01-foundations/page-1.md#foundations)
+- Part 2. [A conditional reduction to one ordinary MCSP instance](02-conditional-reduction/page-1.md#records)
+- Part 3. [Partial tables, total writers and unrestricted sharing](03-partial-tables-and-writers/page-1.md#writers)
+- Part 4. [Graph encodings, equality of minima and SAT self-reduction](04-graph-encodings/page-1.md#selection)
+- Part 5. [Alternative questions about hardness and exact synthesis](05-alternative-questions/page-1.md#questions)
+- Part 6. [Quadratic varieties, finite witnesses and explicit extraction](06-quadratic-varieties/page-1.md#quad)
+- Part 7. [The affine record attempt](07-affine-record.md#record)
+- Part 8. [Related Lean work: the joshlf/pnp project](08-joshlf-pnp/page-1.md#pnp)
+- Part 9. [The newest results](09-current-results.md#current-results)
+- Part 10. [Research reports](10-research-reports.md#supplements)
+- [Open proof obligations](11-open-problems.md#open)
+- [Replay record, driver and sources](12-replay-and-sources.md#verification)
 
 <a id="model"></a>
 
@@ -168,12 +168,12 @@ The same map gives a positive example and a counterexample for one explicit bit.
 | Two-biclique swap controls | Nine-point row minus column is one gate. The $`K_6`$ difference is zero. | The replay compares 4,194,304 and 16,777,216 packed table entries respectively. [Finite certificates](04-graph-encodings/page-1.md#selection-weighted-pair-swap-rule) |
 | BCH curve over $`\mathbb F_{65536}`$ | At least 8,849 points of each color on every invertible field-affine placement in four words for the specified bit. The identity placement has 21,860 ones. | The universal statement uses the character estimate. The replay counts the identity placement. [Field calculation](06-quadratic-varieties/page-3.md#quad-fieldcurvecriterion) |
 
-The original Revision 5 text is preserved below with integrated navigation. Its source SHA-256 is `0609a0f99bd6519441dd37faa5e95aa76ba071c2932021158e120c526243e17f`. Its chapter and page references describe that edition. Later sections state the advances and narrower hypotheses explicitly. Supplied monograph
+The original Revision 5 text is preserved below with integrated navigation. Its source SHA-256 is `0609a0f99bd6519441dd37faa5e95aa76ba071c2932021158e120c526243e17f`. Its chapter and page references describe that edition. Later sections state the advances and narrower hypotheses explicitly.
 
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
 ---
 
-[Contents](../README.md) · [Verification ledger](../verification.md) · [The starting monograph and the formal circuit model, page 1 →](01-foundations/page-1.md)
+[Contents](../README.md) · [Verification ledger](../verification.md) · [Background: the earlier monograph and the formal circuit model, page 1 →](01-foundations/page-1.md)
 
 <!-- navigation:end -->

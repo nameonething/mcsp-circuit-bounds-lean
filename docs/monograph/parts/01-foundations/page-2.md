@@ -2,7 +2,7 @@
 
 [← Page 1](page-1.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 2 of 5 · [Page 3 →](page-3.md)
 
-# Part 1. The starting monograph and the formal circuit model
+# Part 1. Background: the earlier monograph and the formal circuit model
 
 <!-- navigation:end -->
 

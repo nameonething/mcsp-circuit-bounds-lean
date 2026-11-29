@@ -1,6 +1,7 @@
 import Std
 
-/-!+# A support-product inequality for the binary Pascal transform
+/-!
+# A support-product inequality for the binary Pascal transform
 
 If a coefficient at a binary index of weight `k` occurs on either side of the
 upper-subset transform, the input and output support sizes have product at

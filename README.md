@@ -79,7 +79,7 @@ The second rung assumes a Kloosterman bound. Dispersers with the required parame
 - On a matching of `2^r` edges, the circuit cost is exactly `2r + 1` gates and the rectangle cost exactly `2^(r+1)`.
 - For the 32-vertex Möbius ladder: minimum vertex cover 17, minimum rectangle cover 65, and between 13 and 52 gates.
 
-[Hypotheses, declaration names and caveats for every result](McspLean/README.md#scope-of-each-result)
+Hypotheses, declaration names and caveats: [circuit-library results](McspLean/README.md#scope-of-each-result) · [graph-encoding results](docs/monograph/verification.md#status-at-a-glance)
 
 ### 📝 Proved in writing
 
@@ -108,14 +108,14 @@ Fourteen replay suites and ten LRAT certificates reproduce the finite checks tha
 |---|---|
 | Understand the question | [The question and the circuit model](docs/monograph/parts/00-introduction.md) |
 | Read the monograph | [Contents](docs/monograph/README.md) |
-| See the newest results | [What the later proofs settle](docs/monograph/parts/09-current-results.md) |
+| See the newest results | [Part 9 of the monograph](docs/monograph/parts/09-current-results.md) |
 | Check a claim against Lean | [Verification ledger](docs/monograph/verification.md) |
-| Browse the Lean modules | [Library reference](McspLean/README.md) |
+| Browse the Lean modules | [`McspLean` reference](McspLean/README.md) · [`Monograph` proofs](Monograph/README.md) |
 | Re-run the computations | [Reports and replays](research/README.md) |
 
 ## Build and verify
 
-You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy (`pip install -r requirements.txt`).
+You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy (`pip install -r requirements.txt`). Where the interpreter is named `python`, as on Windows, use that in place of `python3`.
 
 ```bash
 lake build                                          # both Lean libraries

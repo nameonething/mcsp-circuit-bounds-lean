@@ -1,6 +1,6 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← The starting monograph and the formal circuit model, page 5](../01-foundations/page-5.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 1 of 4 · [Page 2 →](page-2.md)
+[← Background: the earlier monograph and the formal circuit model, page 5](../01-foundations/page-5.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 1 of 4 · [Page 2 →](page-2.md)
 
 <!-- navigation:end -->
 
@@ -349,6 +349,6 @@ This is a normalization with explicit advice and clock cost. In fact any exact, 
 
 ---
 
-[← The starting monograph and the formal circuit model, page 5](../01-foundations/page-5.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 1 of 4 · [Page 2 →](page-2.md)
+[← Background: the earlier monograph and the formal circuit model, page 5](../01-foundations/page-5.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 1 of 4 · [Page 2 →](page-2.md)
 
 <!-- navigation:end -->

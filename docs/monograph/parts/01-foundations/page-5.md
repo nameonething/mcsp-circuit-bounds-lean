@@ -2,7 +2,7 @@
 
 [← Page 4](page-4.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 5 of 5 · [A conditional reduction to one ordinary MCSP instance, page 1 →](../02-conditional-reduction/page-1.md)
 
-# Part 1. The starting monograph and the formal circuit model
+# Part 1. Background: the earlier monograph and the formal circuit model
 
 <!-- navigation:end -->
 

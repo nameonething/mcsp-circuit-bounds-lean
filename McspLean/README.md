@@ -2,11 +2,12 @@
 
 [Repository overview](../README.md) · [Documentation](../docs/README.md) · [Verification ledger](../docs/monograph/verification.md)
 
-This page is the reference for the original circuit-bounds library: what it formalizes, the exact scope of each headline theorem, and a module-by-module index. The later graph-encoding proofs and the `Monograph` library are covered by the [verification ledger](../docs/monograph/verification.md).
+This page is the reference for the original circuit-bounds library: what it formalizes, the exact scope of each headline theorem, and a module-by-module index. The modules added later are listed at the end, and the `Monograph` library is covered by the [verification ledger](../docs/monograph/verification.md).
 
 - [What the library formalizes](#what-the-library-formalizes)
 - [Scope of each result](#scope-of-each-result)
 - [Module reference](#module-reference-27-module-milestone)
+- [Modules added after the milestone](#modules-added-after-the-milestone)
 
 ## What the library formalizes
 
@@ -159,3 +160,21 @@ The line counts and theorem descriptions below describe base commit `1c384431ff0
 | [`McspLean/KraftLimit.lean`](KraftLimit.lean) | 34 | 3 | Symmetric integer Kraft-branch ceiling (`symmetric_ceiling`, `fixed_drops_cannot_reach_103`: the `(102, 102)` drop caps retuned branch splits at $C \lt 103$). |
 | [`McspLean/PartialMultioutput.lean`](PartialMultioutput.lean) | 72 | 4 | Shared-gate-list multi-output `MultiCircuit` and 3-valued `PartialTable` MCSP model (`weaken`, `feasible_iff_completion`, `one_output_iff`, `component_bound`). |
 | [`McspLean/AsconMultiplicative.lean`](AsconMultiplicative.lean) | 277 | 20 | Kernel-certified exact multiplicative complexity `5` for the NIST SP 800-232 5-bit Ascon S-box (`Ascon.lower_bound`, `Ascon.five_gates`, `Ascon.upper_correct`). |
+
+## Modules added after the milestone
+
+Eleven modules joined the library after the 27-module milestone. The descriptions are the modules’ own headings, and the counts describe the current files. `TaggedRectangles` and `TaggedMatching` hold the exact graph-encoding results listed in the [verification ledger](../docs/monograph/verification.md). The other nine are the extension modules recorded, with their public theorems, in the [archived source inventory](../Monograph/LegacySources.md). `import McspLean` does not load those nine. They are imported by `Monograph/Legacy.lean`, so use `import Monograph` or import the module by name.
+
+| Module | Lines | Theorems | Subject |
+|---|---:|---:|---|
+| [`McspLean/TaggedRectangles.lean`](TaggedRectangles.lean) | 294 | 14 | Rectangle covers of a tagged edge-incidence table. |
+| [`McspLean/TaggedMatching.lean`](TaggedMatching.lean) | 336 | 18 | Exact rectangle and ordinary circuit costs for the same matching table. |
+| [`McspLean/LiteralRepair.lean`](LiteralRepair.lean) | 398 | 20 | Repairing an explicitly given partial truth table. |
+| [`McspLean/OrthogonalCompletion.lean`](OrthogonalCompletion.lean) | 417 | 21 | Atom bounds from orthogonal tests of a random truth table. |
+| [`McspLean/PartialCompletionBounds.lean`](PartialCompletionBounds.lean) | 527 | 28 | Completing a partial single-output table with a circuit-size gap. |
+| [`McspLean/ResidualInterfaces.lean`](ResidualInterfaces.lean) | 163 | 9 | Semantic lemmas for decomposing a complete table through Boolean signals. |
+| [`McspLean/RowChoice.lean`](RowChoice.lean) | 169 | 11 | Counting cheap scalar tables that match many independently sampled label rows. |
+| [`McspLean/ScalarIndex.lean`](ScalarIndex.lean) | 209 | 9 | The complexity of indexing a list of scalar outputs. |
+| [`McspLean/SeparatedGap.lean`](SeparatedGap.lean) | 352 | 20 | Separated encoders on the set-intersection slice. |
+| [`McspLean/TupleCover.lean`](TupleCover.lean) | 222 | 15 | Covering finite inputs by witnesses common to tuples. |
+| [`McspLean/XorSelector.lean`](XorSelector.lean) | 198 | 9 | Exact single-output complexity of translating the data by a selector. |
