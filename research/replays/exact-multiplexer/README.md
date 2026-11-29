@@ -1,6 +1,6 @@
 # Exact synthesis of the eight-data multiplexer
 
- Run from an extracted directory. Use Python 3.10 or later, with NumPy 2.0 or later for the optional three-gate equation scan. The other Python programs use the standard library. Do not run with Python's -O assertion-removal flag.
+Run from this directory with Python 3.10 or later and assertions enabled. The default `verify.py` command requires NumPy 2.0 or later for its three-gate equation scan. The other Python programs use the standard library.
 
 ```sh
 python -B verify.py

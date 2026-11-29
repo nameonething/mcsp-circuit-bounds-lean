@@ -4,16 +4,16 @@
     "archive_sha256": "53969f1cccf1205b255448bdf931883163295304b9fefa581f72c7802f7be8aa",
     "runner": "replay_all.py",
     "files": {
-      "README.md": "24dccd7976b362f16d57c373edbededb6901cb1bb7e81b3820e7c566a3cbc6e6",
+      "README.md": "8374c260f36e6ef3fb260cf120f2fede9b2a6dba425024b48f27f6ec4dc6b21c",
       "additive/additive_tables.py": "d7fe17a41ea4c93e514a896e2edb988acca746b2629752365831c9cc6f4bcd15",
       "completion/check_masked_frontier.py": "782f2848d71fe922fa86f337baff8df92974948464ef3d5d744171113df423b9",
-      "completion/proof.md": "4a348bb3c02533285432646b33c0f27c89a3ab54c43362265cf4f3c09568812c",
+      "completion/proof.md": "ffa1bf144511d56aefdd2f7884b6a1e5d5315c6f7373f3b670ffd5926aa28259",
       "cutwidth/check_read_once_rectangles.py": "9af29dad0d3255f0f0fe0dbad8257d91fc007ee809cf3c417e31a5bbbd96c7e7",
       "golay/check_golay.py": "60e042fe426379110dc19aa86348103db5fb281a603392a41c87272e3572915b",
       "golay/golay_encoder.json": "d61a51f8b18f34c95158af405251220dc6dc3557b5b692f061762ea83151381c",
       "golay/golay_membership.json": "3560644829e84da107663a2a65d1f76623caa2130bc1d06fa9564c35c85d0eaa",
       "quadratics/check_equation_budget.py": "a04c7e1b9251697c0ae057815f71981f13d7405fe5dcbe4fd2af9c83d252f86a",
-      "quadratics/proof.md": "2f277b7d2ad0fd0fba67874579fec3f4387620652bed9bbd3d5ae8ae3cac4f13",
+      "quadratics/proof.md": "c808c0429fd46b619d89fd96161b94e11a2f3165dd4912a243ef62950e98be1a",
       "records/check_sparse_hits.py": "21d814170cdabe0e37422c5617ee8f282cd58e7d70c916f66f438a629e5d4935",
       "records/proof.md": "c2b22b6c9f38a2f3a73b054cdf8b0b6d68e070f5b1ddbb999abaebcc931a0358",
       "replay_all.py": "c84e987d67bfb089c369567a35ef0232f4a886dd69fdbd87f17af36df0adfeef"
@@ -22,6 +22,14 @@
       "README.md": {
         "source_path": "READ-ME.txt",
         "source_sha256": "6f492e2421b6b08e42c20e1d95617cc90630226b056a398aa502b85ad83515d5"
+      },
+      "completion/proof.md": {
+        "source_path": "completion/proof.md",
+        "source_sha256": "4a348bb3c02533285432646b33c0f27c89a3ab54c43362265cf4f3c09568812c"
+      },
+      "quadratics/proof.md": {
+        "source_path": "quadratics/proof.md",
+        "source_sha256": "2f277b7d2ad0fd0fba67874579fec3f4387620652bed9bbd3d5ae8ae3cac4f13"
       }
     }
   },
@@ -31,16 +39,16 @@
     "runner": "replay.py",
     "files": {
       "README.md": "142f328aa6767af883403b7363185fc4ea657cfbffe6723dc9fe4b67d207d46d",
-      "SHA256SUMS": "df184a77ea29e718c952b27ec9e9edf43b8caf5ede7a84c98f9bede4e41049d6",
+      "SHA256SUMS": "5953a8fa445f132df0aad470f4228de7f11d54bcdceddd2cbddfd455582f9582",
       "affine/affine_writer.py": "35dfe5228ef4034220cd803b0c1d3f2be3b53b604e7c64f63b7bcab7d4c3756f",
       "affine/check_measurements.py": "2116a973b587e2474220db557b00f219f7db35b464630497d69dc23eed73dd2d",
       "original-writer/check_original.py": "7fbbdbc106230714f4b282aec7cf8d493e851f6afc5a73bce34660450c3de94f",
-      "original-writer/original-writer.md": "92c0914bd2d9927224af4e36b7513bf2273e6ad97a7db8f27219af484cd2e916",
+      "original-writer/original-writer.md": "3383be4e20a1b7bc5d3b508fb503f6c49d55ce24ca2a1f8c40aa7fcc63770ea9",
       "proofs.md": "9145e414188f528c9f740fcbd02bb36aa1422276de24b54f85ce278020000a2b",
       "record-selection/check_planar.py": "c6022ed32b6730da4b7ca3bfbb6b81537327ffea2c4842e864bd03f1abec8633",
       "record-selection/check_selection.py": "78929aa116fca26b9c6e07e6fb4c9188d3635011a5fce4f04421a2aeacf6912c",
       "record-selection/edge-placements.md": "5b16ec35a1f0e4a4c4fa4fa0d0c4648a3921121c2e1907b940013f67884eee17",
-      "record-selection/record-selection.md": "478a40680f0771b0d827da537419734c35c5490421fdbe19c0628d395abae5e2",
+      "record-selection/record-selection.md": "2ecd287688f385e950819ea2da3746e10c0bfbe4cae067b887d452ab88dec92e",
       "replay.py": "ab1e86e386ffa5f1bc86818d5c561aa48d1f1fabb3170beea8fbb067e6e4cad4"
     },
     "edition_changes": {
@@ -52,6 +60,10 @@
         "source_path": "SHA256SUMS",
         "source_sha256": "70d739ef2d8adf8a2287f4573433f10ff4a9fed157646d9fddefd3893195a6d1"
       },
+      "original-writer/original-writer.md": {
+        "source_path": "original-writer/original-writer.md",
+        "source_sha256": "92c0914bd2d9927224af4e36b7513bf2273e6ad97a7db8f27219af484cd2e916"
+      },
       "proofs.md": {
         "source_path": "proofs.html",
         "source_sha256": "bea41c00e52e62ef821a38165840331e8923b8cd0ece3decc0da17a66b354898"
@@ -59,6 +71,10 @@
       "record-selection/edge-placements.md": {
         "source_path": "record-selection/edge-placements.txt",
         "source_sha256": "a4756b9e167c59b9ce56e8929968f49511f36328a8d2064057e3ec36eed6718e"
+      },
+      "record-selection/record-selection.md": {
+        "source_path": "record-selection/record-selection.md",
+        "source_sha256": "478a40680f0771b0d827da537419734c35c5490421fdbe19c0628d395abae5e2"
       }
     }
   },
@@ -70,11 +86,11 @@
       "README.md": "900039486b6d822e3481448473504cf35fca508242f70977ee2496a49d106237",
       "cutwidth/cut_rank.py": "dcd1576430b065daf977081b48cccf97cad506f232734c5670f648bc2e5cb7db",
       "evidence/check_global_evidence.py": "11fa42d9f55599aae71c66bb01f87542c2dca3044d3463e846a3310971552561",
-      "evidence/proof.md": "ad0b06abd990fd44fd65f8092a72bb34b561a7df6f953cf16653c8706970c699",
-      "graph_masks/bounded-norms.md": "0a479034a9c90c174165942f3205838e6894a5ecf71e21715794bcc5547cb04b",
+      "evidence/proof.md": "352a1abc2c6a350a2e9a5812a87ff8a5acc4cfa51594a88786cf8e054e28af6f",
+      "graph_masks/bounded-norms.md": "ad4b6eeae6009458bda553eecadb3b7bded56390078b17bbfb1b1d43b5f882c2",
       "graph_masks/check_denominators.py": "7968457bf2ed41bcf134b03b2e5aa63652dbfe9b5118f5a18b586a093cad29c3",
       "graph_masks/check_modular_lifts.py": "7de5012f4b2a7d48ab7e4de1c042009103a9034435d7c00819517a587c2f8277",
-      "graph_masks/modular-lifts.md": "43add260ee7499e007cce5fccf3f5cfff42151e7926cd0835b13514d1793afc7",
+      "graph_masks/modular-lifts.md": "749e7bd154d8092d78815ee96f7020a5df3cc5006d8b06fd24680520f0937696",
       "multiplexer/extended/MuxCorePairs.cs": "933c3aa407ee5bcde7db0a516d4b5d570774ab4cf52f544be5332a9755e2053b",
       "multiplexer/extended/MuxCoreSeven.cs": "370814d1bdfa4c2d5dfff0d594c59990d361528ecf03b971f8c54dcb37525f61",
       "multiplexer/extended/MuxThree.cs": "bff86a3e83bc0fc8590cbd4782943bd82b6ee3e44f53d41204abcf90d159dec4",
@@ -87,20 +103,52 @@
       "multiplexer/extended/verify_twenty.py": "fd459579e77648006656ce9d05276ffd378905dd140306c5bf857b3d356ea164",
       "multiplexer/mux_census.py": "59831f98a532f8bb3d21685139a41ded90cacaa1bf94a9aa8b03a47c4987f4d0",
       "multiplexer/mux_deletion.py": "ee320137f32ed7678a054d229412c3092af079c778c4c269d0658678997e5f61",
-      "multiplexer/seven-free-data.md": "825306d7f48f2f3ab614e7a90774307ea4bc7444b345f5a560b3cab57e311c7c",
-      "multiplexer/twenty-gate-lower-bound.md": "2bf99c1841333e491a340b2fb1a51a2bdd72f16d85edbdd9707485fb767dad02",
+      "multiplexer/seven-free-data.md": "1f946bfa289ff18a29bd2c24279c953f06156ad0d7e42867f5140bd78c5c5f13",
+      "multiplexer/twenty-gate-lower-bound.md": "6b4482e92fd98ecc0a2558a68211787a3224a5a458e7662848fa85a6510b9113",
       "quadratics/check_projected_leaves.py": "7dfa5e4a0b091bb962e34aae2101e48a099aeccd8867190ce6d0a3dfac3213fb",
       "quadratics/check_quadratic_key.py": "570e53cec012c7ee853150af9664333983f5b1646022392b166c3e4e157019f9",
-      "quadratics/projected_quadratic_leaves.md": "c4276eebe54ff5daedef12f014c449b11fe5e67fcccec6fdc4e402cd5ba38a86",
-      "quadratics/select_quadratic_key.md": "65e4842a96db32c8369d05b300d523746d9f132c64926df45459c5e210d821a7",
+      "quadratics/projected_quadratic_leaves.md": "ecde52fc81980d5d623196e681bdf1f7d07dc578e0d60553f1101b94e1038604",
+      "quadratics/select_quadratic_key.md": "d12a66c3101f91fc6e3aff5492fc5c4bba688562a80a0becba1ef852fb1a5525",
       "symmetry/check_symmetry.py": "c8264fd4ecce4ae9f4ca691ca5d7ebc66d34dc1345d53acfcdb43975d67e3fb4",
-      "symmetry/proof.md": "6525e2fa61db9371b106e7badc76678b6c9e00616b8447781a9ebfe6197c8d5d",
+      "symmetry/proof.md": "ad19495cbf1c8ac21d64579e8f5c23d086ee474a4f6a4ad2af29a73f56ed6b57",
       "verify.py": "c0a75eff30173c48a5123acf65c607b7e6168135588d791297b955d6193a3f9c"
     },
     "edition_changes": {
       "README.md": {
         "source_path": "README.txt",
         "source_sha256": "550a58c1b3d8054a09d961d7ea976bf7a63f250804a98ae74a03e3e5565c9575"
+      },
+      "evidence/proof.md": {
+        "source_path": "evidence/proof.md",
+        "source_sha256": "ad0b06abd990fd44fd65f8092a72bb34b561a7df6f953cf16653c8706970c699"
+      },
+      "graph_masks/bounded-norms.md": {
+        "source_path": "graph_masks/bounded-norms.md",
+        "source_sha256": "0a479034a9c90c174165942f3205838e6894a5ecf71e21715794bcc5547cb04b"
+      },
+      "graph_masks/modular-lifts.md": {
+        "source_path": "graph_masks/modular-lifts.md",
+        "source_sha256": "43add260ee7499e007cce5fccf3f5cfff42151e7926cd0835b13514d1793afc7"
+      },
+      "multiplexer/seven-free-data.md": {
+        "source_path": "multiplexer/seven-free-data.md",
+        "source_sha256": "825306d7f48f2f3ab614e7a90774307ea4bc7444b345f5a560b3cab57e311c7c"
+      },
+      "multiplexer/twenty-gate-lower-bound.md": {
+        "source_path": "multiplexer/twenty-gate-lower-bound.md",
+        "source_sha256": "2bf99c1841333e491a340b2fb1a51a2bdd72f16d85edbdd9707485fb767dad02"
+      },
+      "quadratics/projected_quadratic_leaves.md": {
+        "source_path": "quadratics/projected_quadratic_leaves.md",
+        "source_sha256": "c4276eebe54ff5daedef12f014c449b11fe5e67fcccec6fdc4e402cd5ba38a86"
+      },
+      "quadratics/select_quadratic_key.md": {
+        "source_path": "quadratics/select_quadratic_key.md",
+        "source_sha256": "65e4842a96db32c8369d05b300d523746d9f132c64926df45459c5e210d821a7"
+      },
+      "symmetry/proof.md": {
+        "source_path": "symmetry/proof.md",
+        "source_sha256": "6525e2fa61db9371b106e7badc76678b6c9e00616b8447781a9ebfe6197c8d5d"
       }
     }
   },
@@ -109,10 +157,10 @@
     "archive_sha256": "0558862a184ec89fda036824ad6b84d06c8e4543bd04ac01792766a6a1f6ad0e",
     "runner": "verify.py",
     "files": {
-      "README.md": "62dce250335ad4d161825a91813fad2cadb57200689aa840720dfe942ccadcaa",
+      "README.md": "db08e434b33843631e2ef3397f71a7bd8cfab6623fc645ff15890d43cb5c974d",
       "encoders/check_wide.py": "97de338461814684de6efda63e86716e77c3ce763420460c029d724b417dc075",
-      "encoders/wide-nonlinear.md": "8a9902a321874bd27c3d99809190cef11cc15fc563db5080fcbbbf9324f36436",
-      "encoders/wide-structured.md": "507c8d549e6ad16297df5c08576221640b8c7953fc55527a33305b2a63f04e2d",
+      "encoders/wide-nonlinear.md": "4e8e6944b9e0621663f1468eaa9e241db694fd3de70196934c41bd8d3936f406",
+      "encoders/wide-structured.md": "07a14f50866467ca2a70125c14a0a1b7d7d758f15f47eebf8149237659717786",
       "multiplexer/MuxCanonicalTwenty.cs": "4d1f50433bd45e9d9eff5b1ffa3a330d23bab1977cd69e6faa4f2d85973dc98d",
       "multiplexer/MuxCorePairs.cs": "933c3aa407ee5bcde7db0a516d4b5d570774ab4cf52f544be5332a9755e2053b",
       "multiplexer/MuxCoreSeven.cs": "370814d1bdfa4c2d5dfff0d594c59990d361528ecf03b971f8c54dcb37525f61",
@@ -126,17 +174,17 @@
       "multiplexer/MuxTwoClusters.cs": "bb563bb5dd2c109070dae5e132b8f49f26003107b502b0ef0f9be7ed5f97e7c8",
       "multiplexer/MuxTwoClustersSeven.cs": "4ccd9bb835082ff49841d905c5993c6469d187cd98e03c76e2e106de5bc84c08",
       "multiplexer/cofactors.bin": "788f16d775fa3e5e8e3b03d4a18568245da79674acf3af4fe38fe8b262c31764",
-      "multiplexer/mux-exact-proof.md": "ab300d8fa340fad4d6b699447c095fb7c3911db64c2402d77776a7aeb7a7db91",
+      "multiplexer/mux-exact-proof.md": "ed833b9f2afd4aa61b98d8f0e33681df1c191941e4cf3cbd7e655c8d1815cc62",
       "multiplexer/mux-final-profiles.py": "f3dcbb303e7d04f5bccf09b908274820c48298ef1921d05896e4968099d0a611",
       "multiplexer/mux-restore-singletons.py": "1961826d9fd67c85787dbc1c158accbda0ec9117666cdf1391921921c23d5443",
-      "multiplexer/mux-seven-18-frontier.md": "26ff7ec1e1756ed16bde93151adfc72e45822966786c99f86d929b43f871881c",
+      "multiplexer/mux-seven-18-frontier.md": "43bd68758922982b169426d4df64ced503c35e75d0336dcc3e4d37c539e4dbed",
       "multiplexer/mux-seven-18-profiles.py": "8bd85999913142708d30a6bc5f8069fd46da888537878b10b5250560f5e3cdc1",
-      "multiplexer/mux-seven-free-proof.md": "ba4173f187bcf03946e5983889aadd16e93348c5f6e5f86e8bf024db6d6362b4",
+      "multiplexer/mux-seven-free-proof.md": "8a4291721308ae596a5f6c7a600e166e8dcbd7ff077a3b6257db0b49401fe5f6",
       "multiplexer/mux-seven-profiles.py": "0f07c3970722e8e4683ad6844e5019214ebc4f1a9cde55bbef08c938e2a5c190",
-      "multiplexer/mux-six-free-proof.md": "99843b37c73249e0253d85ac63f508ad408a2bceeda7a555736cedb0ac79ffa6",
+      "multiplexer/mux-six-free-proof.md": "5e5bfe915f7b16dd012ff3efe6d11c145600b2ff533476ce8850e0adf1923665",
       "multiplexer/mux-six-profiles.py": "5d06b0c4fe7edb3027dc8af25a3e99ce6eaecd08ae3b2fe13734b1b8d75057a8",
       "multiplexer/mux-small-witnesses.py": "2342227eded92d630dcc34e2005bb72eca9302bdf57c1ac33364908bb14ba9ec",
-      "multiplexer/mux-twenty-proof.md": "6180bb5f9db06bcf2df8fcd8ac102d67708a3025894d3ab9f5b88db258f2f75b",
+      "multiplexer/mux-twenty-proof.md": "73a6f9d331ead22103342731fc74b3aca282b9243fe6c731f37a01744d7219a0",
       "multiplexer/mux_census.py": "59831f98a532f8bb3d21685139a41ded90cacaa1bf94a9aa8b03a47c4987f4d0",
       "multiplexer/mux_deletion.py": "ee320137f32ed7678a054d229412c3092af079c778c4c269d0658678997e5f61",
       "multiplexer/mux_three_nine.tsv": "7802ab6e821ea849311b291168da9e1195cc7d578fa09eaceef1f46cb4552851",
@@ -146,8 +194,8 @@
       "multiplexer/verify_seven_partial.py": "61216003323aeadc7a694ab4dcc9446e2e03284347a2419113e94622a610d16d",
       "multiplexer/verify_six.py": "235496ca020b2176b54c8d5d69bf4af38d3d15bc0df45963c82815b33358bea9",
       "multiplexer/verify_twenty.py": "fd459579e77648006656ce9d05276ffd378905dd140306c5bf857b3d356ea164",
-      "parities/adaptive-parities.md": "e80071262f9eba5332a3c114296f1c49b7e6997d9c59fe07ec0f92915c7bdaac",
-      "parities/affine-specifications.md": "249c80920958e822327cda3f5b2d4d616e229dfb5bf91177752e197097be9615",
+      "parities/adaptive-parities.md": "cc4bac8b2ce521862fda7e1d717bc109647d91dfbe0b6f367c53364118d914f9",
+      "parities/affine-specifications.md": "7bd52a4e8eafe1e9a3220e56f1a3cf19da855b57123d29bc8aea7212021dfb55",
       "parities/check_adaptive_parities.py": "40f69e23b8ed83b41e96bca17a5e91461cc8931ddb06375de5a29c202c183d01",
       "parities/check_affine_specs.py": "43346d0eb34761d481faca5eebbc917c75128e5c3ca5bb3a5e4f4f1a8b6b304c",
       "parities/check_dense_gates.py": "a6d880404a473926a29715102c5d34d046856020af757e28eb967d95a7c58018",
@@ -155,19 +203,19 @@
       "parities/check_random_parities.py": "b5defd07e0c20d2c4f81258d2d7e7435f41475880a9a14ca6cc60e171cf991d0",
       "parities/check_static_parities.py": "660a1799fb5d35b067ad1b560e894ed0f3314daa46829ea14f7a30eb34f37491",
       "parities/dense_compiler.py": "0904338a404f3feafeeabdffab3880ef6b84b790cdb8ad855c2b349702f47e45",
-      "parities/deterministic-dense.md": "907344ef20c8431c6e30468b3f0114eaffcab67a1a78d2511d1fa41bd0b8ab17",
+      "parities/deterministic-dense.md": "077cd1bd3a36ff608dfb686a46d0b1b4e80ae5ca50f515c2ff9d4d9858901d24",
       "parities/deterministic_dense_packing.py": "7eca681b4adb58654d3982072a5a867ce9dae9847889d6c6bbcfc5b73b7c8939",
-      "parities/interactive-parities.md": "a50374e4feaf20e4c7261455fd916e944a1f281a7863a259bc58278ba16e4d6b",
+      "parities/interactive-parities.md": "0dc4421d12caa21a577b1fc7349033b43ad25c415952e0ea79cfa89b66a71e93",
       "parities/parity_completion.py": "e2591c2fd37c1878199a340140cfc00c85d7fe338ef38a50281c931fbf38440a",
       "parities/parity_gates.py": "527d98fa3e940e0b64a4fddbcaed0e7d9d9fa538c8f24689c7b2d9e92eded6fe",
-      "parities/random-parities.md": "096d0f26d000135d8b9696d68f925faae2be54e58efd83f5c65b5958e390ee83",
-      "parities/static-parities.md": "bbdf046a552921a3c7033a3aeb4e0120f7c4d6c0f543033a63f055f936d8582a",
+      "parities/random-parities.md": "21dea9ad2d7465c4cf2ccdf853098ea1aefb205f25fc04db766718f150c12f65",
+      "parities/static-parities.md": "3545e4673035966a91a338a6885d0055557de4856cd0ab4712f795b3af0d39d6",
       "quadratic_sets/check_dense_quadratic_image.py": "a0a67e927e6728d7e8126ac749141bd136b99f5066bffe95cce031efc7569324",
       "quadratic_sets/check_dependent_ands.py": "02fd95dd31f710de6228e4cc47c0934511c75324a469768ac2c4066da0f1a8dc",
       "quadratic_sets/check_fixed_degree_image.py": "74eaa6f9d728ff095d661ea83c23e84c3693a6da8657ac305458af88b0c20d1a",
-      "quadratic_sets/dense_quadratic_image_obstruction.md": "e7f5762dfcdbc70cd5e9baee212689298af7965261f0d2488d8de60ec654d5aa",
-      "quadratic_sets/dependent_and_certificates.md": "0f84c08dd8ab914c03c6db53523ec5ec6f12c492b6b0dcffc13dd47b88db1390",
-      "quadratic_sets/fixed_degree_image_obstruction.md": "62baf138b2eff48712581983e74251c3e36c32b123c54e30639dd7cede6bdc96",
+      "quadratic_sets/dense_quadratic_image_obstruction.md": "bd0f6063ca7ee89c05ba49138b01c2139b6b244871ea896343129fa79fcef47b",
+      "quadratic_sets/dependent_and_certificates.md": "37211fd78f00bda01166e3926f86f1684c4ec62561f5d9a1b2c31e7ffc48332c",
+      "quadratic_sets/fixed_degree_image_obstruction.md": "911799e2ce35e9344ab384dbf9bedea4a791fe6b23a0125acf3ff29ecffbddb0",
       "quadratic_sets/three_gate_probe.py": "7741ca23d7c8ceaef2f450bc292669a2ede5b9ba0dcc9c2f8d5d01649afea198",
       "verify.py": "dd6a159e7f7a0c502ac8a784ac343b3ee1421a7fbd2ea9eb6c632b9affc86113"
     },
@@ -175,6 +223,70 @@
       "README.md": {
         "source_path": "README.txt",
         "source_sha256": "6903b76dd104eb1220788c95d4d3c406880c6d44c3c6093ee39202cef9393ee9"
+      },
+      "encoders/wide-nonlinear.md": {
+        "source_path": "encoders/wide-nonlinear.md",
+        "source_sha256": "8a9902a321874bd27c3d99809190cef11cc15fc563db5080fcbbbf9324f36436"
+      },
+      "encoders/wide-structured.md": {
+        "source_path": "encoders/wide-structured.md",
+        "source_sha256": "507c8d549e6ad16297df5c08576221640b8c7953fc55527a33305b2a63f04e2d"
+      },
+      "multiplexer/mux-exact-proof.md": {
+        "source_path": "multiplexer/mux-exact-proof.md",
+        "source_sha256": "ab300d8fa340fad4d6b699447c095fb7c3911db64c2402d77776a7aeb7a7db91"
+      },
+      "multiplexer/mux-seven-18-frontier.md": {
+        "source_path": "multiplexer/mux-seven-18-frontier.md",
+        "source_sha256": "26ff7ec1e1756ed16bde93151adfc72e45822966786c99f86d929b43f871881c"
+      },
+      "multiplexer/mux-seven-free-proof.md": {
+        "source_path": "multiplexer/mux-seven-free-proof.md",
+        "source_sha256": "ba4173f187bcf03946e5983889aadd16e93348c5f6e5f86e8bf024db6d6362b4"
+      },
+      "multiplexer/mux-six-free-proof.md": {
+        "source_path": "multiplexer/mux-six-free-proof.md",
+        "source_sha256": "99843b37c73249e0253d85ac63f508ad408a2bceeda7a555736cedb0ac79ffa6"
+      },
+      "multiplexer/mux-twenty-proof.md": {
+        "source_path": "multiplexer/mux-twenty-proof.md",
+        "source_sha256": "6180bb5f9db06bcf2df8fcd8ac102d67708a3025894d3ab9f5b88db258f2f75b"
+      },
+      "parities/adaptive-parities.md": {
+        "source_path": "parities/adaptive-parities.md",
+        "source_sha256": "e80071262f9eba5332a3c114296f1c49b7e6997d9c59fe07ec0f92915c7bdaac"
+      },
+      "parities/affine-specifications.md": {
+        "source_path": "parities/affine-specifications.md",
+        "source_sha256": "249c80920958e822327cda3f5b2d4d616e229dfb5bf91177752e197097be9615"
+      },
+      "parities/deterministic-dense.md": {
+        "source_path": "parities/deterministic-dense.md",
+        "source_sha256": "907344ef20c8431c6e30468b3f0114eaffcab67a1a78d2511d1fa41bd0b8ab17"
+      },
+      "parities/interactive-parities.md": {
+        "source_path": "parities/interactive-parities.md",
+        "source_sha256": "a50374e4feaf20e4c7261455fd916e944a1f281a7863a259bc58278ba16e4d6b"
+      },
+      "parities/random-parities.md": {
+        "source_path": "parities/random-parities.md",
+        "source_sha256": "096d0f26d000135d8b9696d68f925faae2be54e58efd83f5c65b5958e390ee83"
+      },
+      "parities/static-parities.md": {
+        "source_path": "parities/static-parities.md",
+        "source_sha256": "bbdf046a552921a3c7033a3aeb4e0120f7c4d6c0f543033a63f055f936d8582a"
+      },
+      "quadratic_sets/dense_quadratic_image_obstruction.md": {
+        "source_path": "quadratic_sets/dense_quadratic_image_obstruction.md",
+        "source_sha256": "e7f5762dfcdbc70cd5e9baee212689298af7965261f0d2488d8de60ec654d5aa"
+      },
+      "quadratic_sets/dependent_and_certificates.md": {
+        "source_path": "quadratic_sets/dependent_and_certificates.md",
+        "source_sha256": "0f84c08dd8ab914c03c6db53523ec5ec6f12c492b6b0dcffc13dd47b88db1390"
+      },
+      "quadratic_sets/fixed_degree_image_obstruction.md": {
+        "source_path": "quadratic_sets/fixed_degree_image_obstruction.md",
+        "source_sha256": "62baf138b2eff48712581983e74251c3e36c32b123c54e30639dd7cede6bdc96"
       }
     }
   },
@@ -183,13 +295,13 @@
     "archive_sha256": "3460521b231a355d910cbdd7d9ca2e1ffd4840cb2693b5d311f2dc9d7107f113",
     "runner": "verify.py",
     "files": {
-      "README.md": "360902b2a0b13519e09f34988fd91de230d35e6797a9efd5af1c86d28b52c85a",
-      "SHA256SUMS.txt": "765c58860b6dc395775c649ad9a3ea7fbf4c35b4d735446e945a777b313d5b83",
+      "README.md": "2c80dead7a8aa6e8ccdfe874b41d89369cfd9fff0229290e4a4a16694ccf5d52",
+      "SHA256SUMS.txt": "22f4f597f7dc8ed46351331ef3039c370f16cb6a34b49135667af355fcf921ba",
       "four_free/DirectThree.cs": "b2c27d92955134c0de11c4b29bd765435ce2093b6f71ca2e4a4c4cba137a575e",
       "four_free/FourTwoFlags.cs": "03dad10d9db5fe3f3eea85cce0078d9208684e81259a014d485ee05b3a3192c7",
       "four_free/MuxReaderCatalog.cs": "d20131e7791a7edced7e2ec006d8aa4d0a9ce2690ea93f9774e30946d0ee4594",
       "four_free/MuxTwoPairCatalog.cs": "aa087e2c9ce5595040204cc544360da781ab1f592539f87b0667ec3b8d82a216",
-      "four_free/PROOF.md": "f6e019586338c7ad4ade31f1d97d1d4f88c0170e13b74eb2f95aba141231adcf",
+      "four_free/PROOF.md": "08e77b6bc82d876216a19901ac4d423953171694f0238f46f8ba0123c409d2fe",
       "four_free/full-replay.log": "b2e3d39fb585a7f431b806ca2a951672c5e430b78731b6fe85f3c75d5177f372",
       "four_free/independent/ThreeRestore.cs": "c08501c897d3a0e1b556be61ccea4f172db103b1089be5edfe6d8b7b7eb14979",
       "four_free/independent/TwoPairDerivative.cs": "b0c5398c19a74a032288842582724d46c3b67329151660a8e6d8ec6ae92cea02",
@@ -228,10 +340,10 @@
       "multiplexer/MuxTwoClusters.cs": "bb563bb5dd2c109070dae5e132b8f49f26003107b502b0ef0f9be7ed5f97e7c8",
       "multiplexer/MuxTwoClustersSeven.cs": "4ccd9bb835082ff49841d905c5993c6469d187cd98e03c76e2e106de5bc84c08",
       "multiplexer/MuxTwoPairCatalog.cs": "aa087e2c9ce5595040204cc544360da781ab1f592539f87b0667ec3b8d82a216",
-      "multiplexer/audit/README.md": "c5d04fcf2e334f048bccd8b9118fec819d091f0bcdf2b0ffeb9ade14d662d8f1",
+      "multiplexer/audit/README.md": "a7e98e9f98357a6d2ddf2ad654f7f94c23fc4f32ca30e724fbd1c62e26823cc2",
       "multiplexer/audit/check_reader_filters.py": "c5c0c71f931b1689b8287c6976d8a87edfb5aef4dfcad0c970cde652745550f8",
       "multiplexer/audit/compare_gate_order.py": "bff1297c836ac66f4359b550e6b2c4c33263ff35de6d1c2e1d3a60915d30fd70",
-      "multiplexer/audit/five-free-classification.md": "f9228e0be798d797b72f55d6960c09b03c32a1fdb0c0657c2ce9c67413462941",
+      "multiplexer/audit/five-free-classification.md": "5fc7aafab82a57771f850c11ee04b5aa6e54ba4a5c62a32c5d31f05aabb58425",
       "multiplexer/audit/logs/check-4-0.log": "9ddc1a683facae25c5747bebc36b68aaec61d810934b00bd2cb0b636f4ee750c",
       "multiplexer/audit/logs/check-4-1.log": "4c28ac6c7bbd04154a9ea820964914a446ba5ad79c16ca1fe1304f2901f40c56",
       "multiplexer/audit/logs/check-4-2.log": "48d9ab10d5224cb8aff71641d84c4ad5e0f42ac754f98b7fdcf4be31016fe707",
@@ -259,7 +371,7 @@
       "multiplexer/audit/verify_small_upper.py": "fea6bdcbc4acd95460863aa7f727e189f3f527369261f64049df93ba7222833f",
       "multiplexer/cofactors.bin": "788f16d775fa3e5e8e3b03d4a18568245da79674acf3af4fe38fe8b262c31764",
       "multiplexer/double-reader-replay.log": "3a2034b974bec058d707f9c80b7b9dfafbb85bafc5c79b4cebc4860582fa5691",
-      "multiplexer/five-free-double-reader-review.md": "432efdf00d2a7a653eff08f664970902411dafd238fe27ed1fba83682d6fafcd",
+      "multiplexer/five-free-double-reader-review.md": "d943010c6da105e8862dd95111493396fb1924b34ed1a6818e8a5134c6dcdb4c",
       "multiplexer/mux-4-reader-allowed.bin": "19ba58625ba6c9de9fc272510e93fb7661c1b1b85eae345d237bc7c8875aa671",
       "multiplexer/mux-4-restore-control.txt": "9344f06c7d82665991c16f625836cb352a14a2e51928521f2cdb26c401c8cf81",
       "multiplexer/mux-5-reader-allowed.bin": "f4d0f07ada9b203eabd4124c82df836e5ffc129665f16184ffe3a513f6fade57",
@@ -267,7 +379,7 @@
       "multiplexer/mux-check-bad-restore.py": "7544698486a6a468269324a6a369c26438c9566442ef7b45e14375238b3dab6f",
       "multiplexer/mux-check-reader-records.py": "0873fa681d18803511d4246774556db8367359db1e949b26fe6c87e924e8d7b8",
       "multiplexer/mux-double-reader-control.py": "c80b800499037922002afde63253906dbd631f22fac1fce176ac78da0e1e566b",
-      "multiplexer/mux-exact-proof.md": "ab300d8fa340fad4d6b699447c095fb7c3911db64c2402d77776a7aeb7a7db91",
+      "multiplexer/mux-exact-proof.md": "ed833b9f2afd4aa61b98d8f0e33681df1c191941e4cf3cbd7e655c8d1815cc62",
       "multiplexer/mux-final-profiles.py": "f3dcbb303e7d04f5bccf09b908274820c48298ef1921d05896e4968099d0a611",
       "multiplexer/mux-five-k0-nets.txt": "0412eafa6b0d414ac23742ec4b42d408fd44da296d3335001fe807107523f27b",
       "multiplexer/mux-five-k1-nets.txt": "a3d8f652a0d8672c02edc08c2d5e58fcc5496a49776c72d4159f7408593f6af5",
@@ -277,16 +389,16 @@
       "multiplexer/mux-four-k2-fast.txt": "0fff17cc685878157ea32d88e4ce807aa56e9908a933b9af56b36dbcaac964ba",
       "multiplexer/mux-regular-orbits.py": "e1a655b3dca3d30ffeb8896a633b878bdc64362fbf14bd0a3cd64fb2bce196b5",
       "multiplexer/mux-restore-singletons.py": "1961826d9fd67c85787dbc1c158accbda0ec9117666cdf1391921921c23d5443",
-      "multiplexer/mux-seven-18-frontier.md": "26ff7ec1e1756ed16bde93151adfc72e45822966786c99f86d929b43f871881c",
+      "multiplexer/mux-seven-18-frontier.md": "43bd68758922982b169426d4df64ced503c35e75d0336dcc3e4d37c539e4dbed",
       "multiplexer/mux-seven-18-profiles.py": "8bd85999913142708d30a6bc5f8069fd46da888537878b10b5250560f5e3cdc1",
       "multiplexer/mux-seven-19-profiles.py": "b00bbdf218ec5c9fc3a5e4c657e03890a635b1ac8d6155b5dbada11c4fcaff56",
-      "multiplexer/mux-seven-19-proof.md": "953932ae181823e5beb1e0bcfa7f350952c385d39d1a6a7fecfafc2171f2c22c",
-      "multiplexer/mux-seven-free-proof.md": "ba4173f187bcf03946e5983889aadd16e93348c5f6e5f86e8bf024db6d6362b4",
+      "multiplexer/mux-seven-19-proof.md": "bf22c46376f7f78898ac34e4eee472115cce80c8740964b92052cc9eea605dd2",
+      "multiplexer/mux-seven-free-proof.md": "8a4291721308ae596a5f6c7a600e166e8dcbd7ff077a3b6257db0b49401fe5f6",
       "multiplexer/mux-seven-profiles.py": "0f07c3970722e8e4683ad6844e5019214ebc4f1a9cde55bbef08c938e2a5c190",
-      "multiplexer/mux-six-free-proof.md": "99843b37c73249e0253d85ac63f508ad408a2bceeda7a555736cedb0ac79ffa6",
+      "multiplexer/mux-six-free-proof.md": "5e5bfe915f7b16dd012ff3efe6d11c145600b2ff533476ce8850e0adf1923665",
       "multiplexer/mux-six-profiles.py": "5d06b0c4fe7edb3027dc8af25a3e99ce6eaecd08ae3b2fe13734b1b8d75057a8",
       "multiplexer/mux-small-witnesses.py": "2342227eded92d630dcc34e2005bb72eca9302bdf57c1ac33364908bb14ba9ec",
-      "multiplexer/mux-twenty-proof.md": "6180bb5f9db06bcf2df8fcd8ac102d67708a3025894d3ab9f5b88db258f2f75b",
+      "multiplexer/mux-twenty-proof.md": "73a6f9d331ead22103342731fc74b3aca282b9243fe6c731f37a01744d7219a0",
       "multiplexer/mux_census.py": "59831f98a532f8bb3d21685139a41ded90cacaa1bf94a9aa8b03a47c4987f4d0",
       "multiplexer/mux_deletion.py": "ee320137f32ed7678a054d229412c3092af079c778c4c269d0658678997e5f61",
       "multiplexer/mux_three_nine.tsv": "7802ab6e821ea849311b291168da9e1195cc7d578fa09eaceef1f46cb4552851",
@@ -301,10 +413,10 @@
       "multiplexer/verify_six.py": "235496ca020b2176b54c8d5d69bf4af38d3d15bc0df45963c82815b33358bea9",
       "multiplexer/verify_twenty.py": "fd459579e77648006656ce9d05276ffd378905dd140306c5bf857b3d356ea164",
       "parity_clauses/check_parity_clause_extraction.py": "1138a92840a91db3e918eb3bc161e3b8cf4cf21a5768dfac5507f0fee399a063",
-      "parity_clauses/parity_clause_extraction.md": "9cdd961b3429fb4412f14aac5eb2b73e91dd3d326bd4084c49da98a91423439b",
+      "parity_clauses/parity_clause_extraction.md": "4e7fe7d52bbdc613792e7b32f0c90bd7ec8508c25e0130bf1b3b08beb4823a9d",
       "portable-replay.log": "144de3594b06e7a7c546d9704f82642ee2947f0fbdd53ec11ddba58adc6854bb",
       "small_free/MuxThree.cs": "bff86a3e83bc0fc8590cbd4782943bd82b6ee3e44f53d41204abcf90d159dec4",
-      "small_free/README.md": "5a039b543478e83e1ebe5b06e2ea622e6b059571db6588a61a163ea9b619f2b4",
+      "small_free/README.md": "7eb37f28d1ee69ef2c9e38f77526d53eae6c152939175c480d29ad3b01b9347b",
       "small_free/SmallAigCensus.cs": "f021111a0ed43f06638eaccf2dae4bfc3e35c612c3ede3ae848a5a5885c237da",
       "small_free/clamp_eight.py": "46302e36d1dc56965def4dc60754fbd68d7bd1bbf813b6f31f87037743b788d6",
       "small_free/full-replay.log": "b8850940888fadebb5712f4a808c90258ed5da311528a3b9d06f7f429477f0eb",
@@ -330,6 +442,54 @@
       "SHA256SUMS.txt": {
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "357b0febb36777a8400a4a9bd89ae08ae0ebfe805b6e7b51cdddfe662e4e93b8"
+      },
+      "four_free/PROOF.md": {
+        "source_path": "four_free/PROOF.md",
+        "source_sha256": "f6e019586338c7ad4ade31f1d97d1d4f88c0170e13b74eb2f95aba141231adcf"
+      },
+      "multiplexer/audit/README.md": {
+        "source_path": "multiplexer/audit/README.md",
+        "source_sha256": "c5d04fcf2e334f048bccd8b9118fec819d091f0bcdf2b0ffeb9ade14d662d8f1"
+      },
+      "multiplexer/audit/five-free-classification.md": {
+        "source_path": "multiplexer/audit/five-free-classification.md",
+        "source_sha256": "f9228e0be798d797b72f55d6960c09b03c32a1fdb0c0657c2ce9c67413462941"
+      },
+      "multiplexer/five-free-double-reader-review.md": {
+        "source_path": "multiplexer/five-free-double-reader-review.md",
+        "source_sha256": "432efdf00d2a7a653eff08f664970902411dafd238fe27ed1fba83682d6fafcd"
+      },
+      "multiplexer/mux-exact-proof.md": {
+        "source_path": "multiplexer/mux-exact-proof.md",
+        "source_sha256": "ab300d8fa340fad4d6b699447c095fb7c3911db64c2402d77776a7aeb7a7db91"
+      },
+      "multiplexer/mux-seven-18-frontier.md": {
+        "source_path": "multiplexer/mux-seven-18-frontier.md",
+        "source_sha256": "26ff7ec1e1756ed16bde93151adfc72e45822966786c99f86d929b43f871881c"
+      },
+      "multiplexer/mux-seven-19-proof.md": {
+        "source_path": "multiplexer/mux-seven-19-proof.md",
+        "source_sha256": "953932ae181823e5beb1e0bcfa7f350952c385d39d1a6a7fecfafc2171f2c22c"
+      },
+      "multiplexer/mux-seven-free-proof.md": {
+        "source_path": "multiplexer/mux-seven-free-proof.md",
+        "source_sha256": "ba4173f187bcf03946e5983889aadd16e93348c5f6e5f86e8bf024db6d6362b4"
+      },
+      "multiplexer/mux-six-free-proof.md": {
+        "source_path": "multiplexer/mux-six-free-proof.md",
+        "source_sha256": "99843b37c73249e0253d85ac63f508ad408a2bceeda7a555736cedb0ac79ffa6"
+      },
+      "multiplexer/mux-twenty-proof.md": {
+        "source_path": "multiplexer/mux-twenty-proof.md",
+        "source_sha256": "6180bb5f9db06bcf2df8fcd8ac102d67708a3025894d3ab9f5b88db258f2f75b"
+      },
+      "parity_clauses/parity_clause_extraction.md": {
+        "source_path": "parity_clauses/parity_clause_extraction.md",
+        "source_sha256": "9cdd961b3429fb4412f14aac5eb2b73e91dd3d326bd4084c49da98a91423439b"
+      },
+      "small_free/README.md": {
+        "source_path": "small_free/README.md",
+        "source_sha256": "5a039b543478e83e1ebe5b06e2ea622e6b059571db6588a61a163ea9b619f2b4"
       }
     }
   },
@@ -339,17 +499,17 @@
     "runner": "run_checks.py",
     "files": {
       "README.md": "651b2dae98cddfcb5fbf1cf5341bc68c44bd10f71651e4754619d136d753c4b1",
-      "SHA256SUMS.txt": "30e3bdce6e1fac69c075ca05421b88eb1d2f73e5a8572ba78f846a6465932a8e",
+      "SHA256SUMS.txt": "9b849a69fbdc883585d93792fd24fc37a4d78701b7882d31a642be61bac04ef2",
       "cubic-benchmark-next/check_readers.py": "eccdba754d8406317052f90dd36c105c277e366d835a00e801bed21c9f08743d",
-      "cubic-benchmark-next/cubic-primary-readers.md": "1876ff7540955162a6801ed6afa1923dd7ed48568d0280ad90ec445219465f63",
+      "cubic-benchmark-next/cubic-primary-readers.md": "d4cd9d6c2ba472965f446bb1e47e610680e00cff4483eea0d746941346428c53",
       "cubic-benchmark-next/reader-check.log": "4abb0c19a95170ca9639c06a9cce8c365ab25c45effadd6b9fd94791b030911a",
       "cubic-coefficient-next/check_cubic.py": "ec36b7535a44a785262307c207253fa4a0aaad6a8c2a691761b922926d579570",
       "cubic-coefficient-next/check_odd_girth_lift.py": "625d5b8d1fb63629b1168e4f84135fb89a60b538e5f355a5000cf3b4f11a8f3e",
-      "cubic-coefficient-next/cubic-odd-girth.md": "861e60b950b568e39d55018302f4b1a362417a4626454ae12bf5308e4662caef",
+      "cubic-coefficient-next/cubic-odd-girth.md": "e9762f765370a606acff6155e37826dde6ec9e9de1aa0f7c32c3693f34a7009a",
       "cubic-coefficient-next/odd-girth-gap.md": "b697c8180f63166661dd7c3304d77f64a1fa358ac1cdc09bb9e7ebbe48278a4f",
       "fixed-surplus-extraction.md": "c793003e5f9ae22af885b0b7bb5460b743755f9c8679b7f50e5fc0a0426ea728",
       "measurement-completion/edge-placements.md": "5b16ec35a1f0e4a4c4fa4fa0d0c4648a3921121c2e1907b940013f67884eee17",
-      "one-extra-checks/README.md": "bbfdbae1ff719f8e6c05ae4792bdd9880a975938bb9881896e91e08efdff1e0b",
+      "one-extra-checks/README.md": "421be62599d624552233c48634b2573cc97667c4ee303dac59c3e5f782faf232",
       "one-extra-checks/verified.log": "6511ac2bb46b732aac3694769a51438368deb0cbd6b3c8371bcd82f93fe48a38",
       "one-extra-checks/verify_one_extra.py": "5a598169baa2ad9c03e0677b0c4da8acdac0ebb87e1d2fa247ac3fb8ec8f4906",
       "one-extra-wire/check_coefficient_states.py": "6067d7e391f7e9a03bfdb66b9b1a82e7207432832804cdcccdfd55ba9bfc4458",
@@ -357,10 +517,10 @@
       "one-extra-wire/check_support_count.py": "0742254c67f2c6f523eebd7588bc96c3ba6516e5273459a1d71edffc486fcaff",
       "one-extra-wire/check_unrestricted.py": "497fce8e540117617e80b4b49aca6819655a90b4372bceec51defa8a77e6f819",
       "one-extra-wire/one_extra.py": "96581663b6dec6345e065e93d17ebf8ec75ed1882956e09e20197aa19faa397c",
-      "one-extra-wire/ordinary-questions.md": "cec91da26e5f8ebbab90fc3c0f8246dff47895cf08f6e988285696db719c70b5",
+      "one-extra-wire/ordinary-questions.md": "9a738adb1bcc1ac028d9f3946f64d0a405cf24b815691ff9e29845eb22f48cce",
       "one-extra-wire/unrestricted.py": "01bfb743ea02b66a1071a8bfd43216c6ffda2294784887f2f2cf0a1c019d0a3f",
       "run_checks.py": "5e073d1d9ed3b46c82ba093f99e64600cea0b5d82ee06ce1375bdf708c6b58a3",
-      "surplus-gluing-checks/README.md": "bdcb8625323f97513fec5fe9a643bd993922181741bf4a8385e11a6fcb7ec41b",
+      "surplus-gluing-checks/README.md": "4285fe65da39a04f233eb70f25e347a827bde993fe3e0aec34bde763f5db9e25",
       "surplus-gluing-checks/check_gluing.py": "240bbde38625cdab1d1334c2b0d5c93584fe5f274391fd4ff9d1bc4d5ad4ec70",
       "surplus-gluing-checks/verification.md": "fb3e85d39f73aceac35a3a3b5eecb9c0b0db1ddec7f93393995ffd7008dfa448",
       "verification.md": "fd3ecb7e894aa89de9be7ff7a9dba2a7afab409ce5982b6d04f82fa2f0b60507"
@@ -374,9 +534,21 @@
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "5726d017171b8337013c7cdcdb0f2dac307ac23fb4e9811bbb26ae318e16258a"
       },
+      "cubic-benchmark-next/cubic-primary-readers.md": {
+        "source_path": "cubic-benchmark-next/cubic-primary-readers.md",
+        "source_sha256": "1876ff7540955162a6801ed6afa1923dd7ed48568d0280ad90ec445219465f63"
+      },
+      "cubic-coefficient-next/cubic-odd-girth.md": {
+        "source_path": "cubic-coefficient-next/cubic-odd-girth.md",
+        "source_sha256": "861e60b950b568e39d55018302f4b1a362417a4626454ae12bf5308e4662caef"
+      },
       "measurement-completion/edge-placements.md": {
         "source_path": "measurement-completion/edge-placements.txt",
         "source_sha256": "a4756b9e167c59b9ce56e8929968f49511f36328a8d2064057e3ec36eed6718e"
+      },
+      "one-extra-checks/README.md": {
+        "source_path": "one-extra-checks/README.md",
+        "source_sha256": "bbfdbae1ff719f8e6c05ae4792bdd9880a975938bb9881896e91e08efdff1e0b"
       },
       "one-extra-wire/ordinary-questions.md": {
         "source_path": "one-extra-wire/ordinary-questions.md",
@@ -402,38 +574,38 @@
     "runner": "run_checks.py",
     "files": {
       "README.md": "692bf72e2b7e2e48b1d82acb1188bb04c2ec0d935f6c141521596920ed9cfb82",
-      "SHA256SUMS.txt": "afd79423dbfac016a50378822d9ef82cb4f4122211710a149cd3c0c0f744b81d",
-      "bilinear-next/bilinear-gate-bounds.md": "36ddb6a0a12d1778158071b9faa6b6e33576bea6c3f7bc9bc750114433b3a09c",
+      "SHA256SUMS.txt": "4f15145d48e03c7e05987ff658e44d6ffb7e5d2d4e4cdb3f5ec30d3b42fca14f",
+      "bilinear-next/bilinear-gate-bounds.md": "6f9ec247c40ef0a680b26cf223e7294d987b7601cf5022e7da582f29987be7a4",
       "bilinear-next/check_scalar.py": "224baa9094dbeb0942ca91572a769ddaf194afb62a68c04d620a2032ff8040e5",
-      "bilinear-next/index-table-proof.md": "247ec517ff70780bfce42a380e2f9462297f82cb9d2425f1ca8dd048ced4c3b0",
+      "bilinear-next/index-table-proof.md": "bd90168f1b6fca3a1fbcfaae5bc9e1ff5edce980122611837cee442d98e912e0",
       "bilinear-next/index_table.py": "300e28e1d37598b9a9bc1a37c1414bec81d07ffd9ca3f61a75006021fd54ffa7",
-      "bilinear-next/rank-one-and-scalar.md": "fe712fe1a703f4473fe53fb3b9a63cf7cf3c68990e76b589637e7110e8132613",
+      "bilinear-next/rank-one-and-scalar.md": "497e55b47200573047987a657108ee7077456d6670f5083b02a4cb5cbce0d2bb",
       "bilinear-next/rank_one.py": "91b7c0355e148d33a9f216cc73c8dfcfd04ddf29222324dba218536e48f9c63c",
-      "complete-ordinary-circuit-evidence/encoders/wide-nonlinear.md": "8a9902a321874bd27c3d99809190cef11cc15fc563db5080fcbbbf9324f36436",
+      "complete-ordinary-circuit-evidence/encoders/wide-nonlinear.md": "4e8e6944b9e0621663f1468eaa9e241db694fd3de70196934c41bd8d3936f406",
       "cover-hardness/basis_layers.py": "88c427da9679b756b4048f102620d28735584c8443bd3e92005e1dda6acca043",
       "cover-hardness/check_reductions.py": "1dac69f82ec05967d38c61dbf55dc94d93f148b5307e32b41667cf9a43797a37",
       "cover-recovery.md": "c25680701c452ff92c7b0dc4cd411bd97c86058dcd92a16294b9f2992d78eb4a",
-      "inverse/bounded-degree-next.md": "f74ac2bbd951a314973675abc81de4376f6cd83a7544358c6c4d28dd2117d960",
+      "inverse/bounded-degree-next.md": "d974b98f1f34daa39e14f7e044cb2965253eca95988f702faefdca0e06b8a93e",
       "measurement-completion/edge-placements.md": "5b16ec35a1f0e4a4c4fa4fa0d0c4648a3921121c2e1907b940013f67884eee17",
       "measurement-completion/paper.md": "8fd30ac8ed2354f2a2dcfbcc178b567d6926142db985ef0c904c6585f5f0cfd2",
-      "neighborhood-next/all-slack-audit.md": "67d23126ed0b7d8d8ee097841513ffca37074598e3225d6281e17351cb3984cd",
+      "neighborhood-next/all-slack-audit.md": "44a1b3cabd06b7f4a8207c19e5e4c3d6357f2bce02779816522109e208a84506",
       "neighborhood-next/check_all_slack.py": "cbe0380f0de6cbb0c47a5b7dc7c21673477ca818744901bf726987b6fda79486",
       "neighborhood-next/check_group_slack.py": "e7146f2c36338dfbbd8f3c9d6b8cd51b2217fb5be7bce62350b12f6d40fb9e31",
       "neighborhood-next/check_neighborhood.py": "20b12c6f2672f6a5b04cc7d8eba34a6cc0d73f6b3fcfb22313bf002119361adc",
-      "neighborhood-next/neighborhood.md": "ed8c2f84b8bfcf303e17a89e377151fd78d83a7ef6574e1823ca2d6213b85d4f",
-      "nonlinear-next/aperiodic-stabilizer-followup.md": "83230c08e6ad924971c43f2b5d425839ef70d28a866a61a5616fb47b86e67d99",
-      "nonlinear-next/arbitrary-encoder-pooling.md": "aab3675aae043d6470e3f515516739e94dde3d711bdae7a441a3f68b96b1d05e",
+      "neighborhood-next/neighborhood.md": "c53905fe21ced07894f22594d771b3a0896414c21e2394f3ed21d2863d23aff4",
+      "nonlinear-next/aperiodic-stabilizer-followup.md": "92755c12375b53bbd0f9cd746f7666d3360346730dd62bc7becdc0df2329199a",
+      "nonlinear-next/arbitrary-encoder-pooling.md": "86d21a96fa2e475add76efc3bea60ae93616618c86e5e7fee50fd94ecc9299a2",
       "nonlinear-next/check_aperiodic_stabilizer.py": "2a56f441048d1228bd62ff981792bd113c15f23d3b63035fb7868262aa8d21b6",
       "nonlinear-next/check_monoids.py": "a85dcbf572f58a79dd17efae4d814cb18ee44ede4ecf2c6b888ceadf5eb5698f",
       "nonlinear-next/check_neighborhood.py": "19af2471c197b104ee6424888dfecae90c2a9a89f3449be132a42b1482f5e562",
       "nonlinear-next/check_one_sided.py": "87878af544e5d2d3d0f7b329bfa7eaf825752bb44fc6879a0e1539f5ef2eca30",
       "nonlinear-next/check_sampler_barrier.py": "0d80a8a771f7d4eaa67a049f8cd633f2af67b74b696d98c9f4f70ef30fc6f2d5",
       "nonlinear-next/check_signed_spans.py": "a7045f784e75dbf47476a18a111b197424b9298c708d4d362b925cea8a5a4f84",
-      "nonlinear-next/closed-neighborhoods.md": "9d43a48316f9cf7973f8ab4b57e320da1795a2c66be6620f2c17d8babe189a45",
-      "nonlinear-next/commutative-encoders.md": "1cefe85f3dd1fbb7833da4a1399a81ce4da7c6d834ce9cc6a25946b3c8c48b6d",
-      "nonlinear-next/nonbinary-signed-spans.md": "9e601130cfc59925dbe86257b1286366bbb9e41f1347c3826019a962306c11d3",
-      "nonlinear-next/sparse-sampling-barrier.md": "a351aba5db41dcc84f303f6ecd829b26e3b165cfb047cd445a8bf7ba24f81a5c",
-      "one-extra-wire/ordinary-questions.md": "cec91da26e5f8ebbab90fc3c0f8246dff47895cf08f6e988285696db719c70b5",
+      "nonlinear-next/closed-neighborhoods.md": "cbf9134ec528e5ff77d7e4ecf42863408015ff60409e1b6dbe0f0108896bf6af",
+      "nonlinear-next/commutative-encoders.md": "3a65e5ba5cecf29693b4c9c1db197954367c322b184c1153a5d3f556e635bec5",
+      "nonlinear-next/nonbinary-signed-spans.md": "ea9d7326c0ac7823eab2d8a2bcf4f6cac7b257194b6f4c1524b0a7264580b3a9",
+      "nonlinear-next/sparse-sampling-barrier.md": "a299f3484b8f379d03a020c620f6c48ad3d089f67dad0be22ca4894aebb7a053",
+      "one-extra-wire/ordinary-questions.md": "9a738adb1bcc1ac028d9f3946f64d0a405cf24b815691ff9e29845eb22f48cce",
       "prior-support-extraction.md": "c793003e5f9ae22af885b0b7bb5460b743755f9c8679b7f50e5fc0a0426ea728",
       "run_checks.py": "ec69f917b1b403ec35b0460dfe5be38bdd4b1066a71a66205e88370839d69444",
       "verification.md": "27d24c7b71a6bbffe7c3ac4559ad87dca08305212bd7b7ae12887be3ee76f241"
@@ -447,9 +619,25 @@
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "c38ee06b056da96e48d601837598bf89b53afebc8babc415286c9ddf8b2cd200"
       },
+      "bilinear-next/bilinear-gate-bounds.md": {
+        "source_path": "bilinear-next/bilinear-gate-bounds.md",
+        "source_sha256": "36ddb6a0a12d1778158071b9faa6b6e33576bea6c3f7bc9bc750114433b3a09c"
+      },
+      "bilinear-next/index-table-proof.md": {
+        "source_path": "bilinear-next/index-table-proof.md",
+        "source_sha256": "247ec517ff70780bfce42a380e2f9462297f82cb9d2425f1ca8dd048ced4c3b0"
+      },
       "bilinear-next/rank-one-and-scalar.md": {
         "source_path": "bilinear-next/rank-one-and-scalar.md",
         "source_sha256": "2bc7cabefd204d1dc260339a242aae0483ba9db8b3928e4e1d628a2e4d7e62db"
+      },
+      "complete-ordinary-circuit-evidence/encoders/wide-nonlinear.md": {
+        "source_path": "complete-ordinary-circuit-evidence/encoders/wide-nonlinear.md",
+        "source_sha256": "8a9902a321874bd27c3d99809190cef11cc15fc563db5080fcbbbf9324f36436"
+      },
+      "inverse/bounded-degree-next.md": {
+        "source_path": "inverse/bounded-degree-next.md",
+        "source_sha256": "f74ac2bbd951a314973675abc81de4376f6cd83a7544358c6c4d28dd2117d960"
       },
       "measurement-completion/edge-placements.md": {
         "source_path": "measurement-completion/edge-placements.txt",
@@ -459,13 +647,37 @@
         "source_path": "measurement-completion/paper.txt",
         "source_sha256": "dee2afd955fd7b5b5c0b9ca8f66df36961708e7b965d0a7c7ef54d284ac90f8a"
       },
+      "neighborhood-next/all-slack-audit.md": {
+        "source_path": "neighborhood-next/all-slack-audit.md",
+        "source_sha256": "67d23126ed0b7d8d8ee097841513ffca37074598e3225d6281e17351cb3984cd"
+      },
+      "neighborhood-next/neighborhood.md": {
+        "source_path": "neighborhood-next/neighborhood.md",
+        "source_sha256": "ed8c2f84b8bfcf303e17a89e377151fd78d83a7ef6574e1823ca2d6213b85d4f"
+      },
       "nonlinear-next/aperiodic-stabilizer-followup.md": {
         "source_path": "nonlinear-next/aperiodic-stabilizer-followup.md",
         "source_sha256": "b60644b3c3f034bccba1a1c9ed5b467495b8c44e6b0753c2825f2afb227fb552"
       },
+      "nonlinear-next/arbitrary-encoder-pooling.md": {
+        "source_path": "nonlinear-next/arbitrary-encoder-pooling.md",
+        "source_sha256": "aab3675aae043d6470e3f515516739e94dde3d711bdae7a441a3f68b96b1d05e"
+      },
+      "nonlinear-next/closed-neighborhoods.md": {
+        "source_path": "nonlinear-next/closed-neighborhoods.md",
+        "source_sha256": "9d43a48316f9cf7973f8ab4b57e320da1795a2c66be6620f2c17d8babe189a45"
+      },
+      "nonlinear-next/commutative-encoders.md": {
+        "source_path": "nonlinear-next/commutative-encoders.md",
+        "source_sha256": "1cefe85f3dd1fbb7833da4a1399a81ce4da7c6d834ce9cc6a25946b3c8c48b6d"
+      },
       "nonlinear-next/nonbinary-signed-spans.md": {
         "source_path": "nonlinear-next/nonbinary-signed-spans.md",
         "source_sha256": "bb77fe3bf2d8e311518f02972d891691776c53628fb2f594ef7f753dbbcee0fd"
+      },
+      "nonlinear-next/sparse-sampling-barrier.md": {
+        "source_path": "nonlinear-next/sparse-sampling-barrier.md",
+        "source_sha256": "a351aba5db41dcc84f303f6ecd829b26e3b165cfb047cd445a8bf7ba24f81a5c"
       },
       "one-extra-wire/ordinary-questions.md": {
         "source_path": "one-extra-wire/ordinary-questions.md",
@@ -483,28 +695,28 @@
     "runner": "run_checks.py",
     "files": {
       "README.md": "270846b73702230ec8620ae41ddc9ceccdb5954c3cfe3276f1cd71d4bad86949",
-      "SHA256SUMS.txt": "172dbf9ba42c9d1be6fc655942cb1bd2feac5523c7c56c4f3e1f28e1dff8d929",
-      "bilinear-next/index-table-proof.md": "247ec517ff70780bfce42a380e2f9462297f82cb9d2425f1ca8dd048ced4c3b0",
-      "directions/wide-structured.md": "507c8d549e6ad16297df5c08576221640b8c7953fc55527a33305b2a63f04e2d",
+      "SHA256SUMS.txt": "3325216f3aeae02fa022e56f0abba3ea866ca46b0495ea2c9aed900259a93b34",
+      "bilinear-next/index-table-proof.md": "bd90168f1b6fca3a1fbcfaae5bc9e1ff5edce980122611837cee442d98e912e0",
+      "directions/wide-structured.md": "07a14f50866467ca2a70125c14a0a1b7d7d758f15f47eebf8149237659717786",
       "endpoint-exact/EndpointSearch.cs": "69c0aa356ecd0da8f5620a68617baa81fc441153260dd0325f14472739b0ae7e",
-      "endpoint-exact/endpoint-exact.md": "41556eaec945b4d2e183ccf49e5e02be5a03530b61023c7b8696fe2d97607404",
+      "endpoint-exact/endpoint-exact.md": "223ec4673aaeb4cd4452af1a0b05a322772b3d0a09bddb5ae1197dadb872fae8",
       "endpoint-exact/run_both.py": "22f51341e44cef2bcd1019479c96dc4b0f7bec707782f615d1009f9a5803b7b3",
       "endpoint-exact/verified.md": "0435c3f2401fd765384443b26674292a4a88f861c75c286b3b0ed9c9fcea1a13",
       "endpoint-exact/verify_endpoint.py": "ebefccbd57344fb468a82d76d5618a022fef0bcd729d095acbe60735d1399da7",
       "graph-access.md": "022282e521beefdd364f114775b4bf4da7446e33d365133055051d0c917f30e2",
       "nonlinear-addresses.md": "aef1161727db6bcecf2cf7c615a7094e7379c31d044c6115173d4a9953a2a5f8",
-      "nonlinear-next/aperiodic-stabilizer-followup.md": "83230c08e6ad924971c43f2b5d425839ef70d28a866a61a5616fb47b86e67d99",
+      "nonlinear-next/aperiodic-stabilizer-followup.md": "92755c12375b53bbd0f9cd746f7666d3360346730dd62bc7becdc0df2329199a",
       "nonlinear-next/check_aperiodic_stabilizer.py": "2a56f441048d1228bd62ff981792bd113c15f23d3b63035fb7868262aa8d21b6",
       "nonlinear-next/check_signed_spans.py": "a7045f784e75dbf47476a18a111b197424b9298c708d4d362b925cea8a5a4f84",
-      "nonlinear-next/nonbinary-signed-spans.md": "9e601130cfc59925dbe86257b1286366bbb9e41f1347c3826019a962306c11d3",
-      "nonlinear-phase2/adaptive-query-barrier.md": "be24360433b2cc50a196ea974b7df316599424ff21ce27b466096e6386960068",
+      "nonlinear-next/nonbinary-signed-spans.md": "ea9d7326c0ac7823eab2d8a2bcf4f6cac7b257194b6f4c1524b0a7264580b3a9",
+      "nonlinear-phase2/adaptive-query-barrier.md": "cd9ddcdcfbfc411afe64e470ddec0bd4dbd54bde8157bdcb9d47e7588212906e",
       "nonlinear-phase2/check_physical_parities.py": "d3ded83a550fcd211bdcd639bee923aed82e042eb1b11c90d202ba255a85e8fc",
       "nonlinear-phase2/check_sparse_prime.py": "f4b5e6d1e277df10a8dc5891cb117f79ca0e9297197b9a978614b46a7387399c",
       "nonlinear-phase2/check_static_obstruction.py": "3e2d6cdf776e62352550813274522641c8237da5922685074a87b958be9de551",
-      "nonlinear-phase2/physical-parities.md": "a41e355e20ed43be5074e5c5097c9818bd6b36d6f6098ec430b297b057ffcfb4",
-      "nonlinear-phase2/sparse-prime-exact.md": "df5e2bd182999c5a97cd77eb38a771426624d42e7a98f70e6bc3d3bcb3deafc8",
-      "nonlinear-phase2/static-sampling-obstruction.md": "91b44811b36150918780b9e1e0040cd12e0126699fa9a6f726c83b108e63052c",
-      "ordinary-forward/adjacency-probe-cutoffs.md": "d49e40cffeaefb5c91a7daee44e22c7e3a9ddf1a2457dbb4df7ddf3c491bc7fc",
+      "nonlinear-phase2/physical-parities.md": "8f01c095598e8b51a0f085cef3853d461d2fb9213d8b3a23779607ce30ee9223",
+      "nonlinear-phase2/sparse-prime-exact.md": "e3fb7831c1d3c0d869d271a7c783d4d935decbda1c5b7da8d56074a139878e71",
+      "nonlinear-phase2/static-sampling-obstruction.md": "95c5fab997c6d05bd26b18f116351e90a9c8fc2b10e8a5b3039952480885b732",
+      "ordinary-forward/adjacency-probe-cutoffs.md": "a390bc3ecd2eae47b9b13338c09402ab752c2eb30b180ea5257eb0b2ecbee5c1",
       "ordinary-forward/check_probe_family.py": "570522d268ef706934ef88d086b6e89e6a69202dcc9f555642ab7bf2264ed3ce",
       "research-questions.md": "4ff270b0571707e1cabd690913bb75be9090a37748ae8c5492e245fa63f96d2b",
       "run_checks.py": "6e3e6dfad2bfc74a7ae70634324c5693ab084962fc84a1fbe37db5cafcdead85",
@@ -523,6 +735,18 @@
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "2a406ebbd1b9034cf4a05f984324007c733ac59b9f815bfb58920622a9b5308e"
       },
+      "bilinear-next/index-table-proof.md": {
+        "source_path": "bilinear-next/index-table-proof.md",
+        "source_sha256": "247ec517ff70780bfce42a380e2f9462297f82cb9d2425f1ca8dd048ced4c3b0"
+      },
+      "directions/wide-structured.md": {
+        "source_path": "directions/wide-structured.md",
+        "source_sha256": "507c8d549e6ad16297df5c08576221640b8c7953fc55527a33305b2a63f04e2d"
+      },
+      "endpoint-exact/endpoint-exact.md": {
+        "source_path": "endpoint-exact/endpoint-exact.md",
+        "source_sha256": "41556eaec945b4d2e183ccf49e5e02be5a03530b61023c7b8696fe2d97607404"
+      },
       "endpoint-exact/verified.md": {
         "source_path": "endpoint-exact/verified.txt",
         "source_sha256": "c17764d6aa8dbc274bb8d39a8c66f2864429c1665e92243f2b030b517da4fba9"
@@ -535,9 +759,25 @@
         "source_path": "nonlinear-next/nonbinary-signed-spans.md",
         "source_sha256": "bb77fe3bf2d8e311518f02972d891691776c53628fb2f594ef7f753dbbcee0fd"
       },
+      "nonlinear-phase2/adaptive-query-barrier.md": {
+        "source_path": "nonlinear-phase2/adaptive-query-barrier.md",
+        "source_sha256": "be24360433b2cc50a196ea974b7df316599424ff21ce27b466096e6386960068"
+      },
+      "nonlinear-phase2/physical-parities.md": {
+        "source_path": "nonlinear-phase2/physical-parities.md",
+        "source_sha256": "a41e355e20ed43be5074e5c5097c9818bd6b36d6f6098ec430b297b057ffcfb4"
+      },
       "nonlinear-phase2/sparse-prime-exact.md": {
         "source_path": "nonlinear-phase2/sparse-prime-exact.md",
         "source_sha256": "93a9d09ffcf11754116a816a34cb0f926b1646fc1259a6e431d3430b5de56bc1"
+      },
+      "nonlinear-phase2/static-sampling-obstruction.md": {
+        "source_path": "nonlinear-phase2/static-sampling-obstruction.md",
+        "source_sha256": "91b44811b36150918780b9e1e0040cd12e0126699fa9a6f726c83b108e63052c"
+      },
+      "ordinary-forward/adjacency-probe-cutoffs.md": {
+        "source_path": "ordinary-forward/adjacency-probe-cutoffs.md",
+        "source_sha256": "d49e40cffeaefb5c91a7daee44e22c7e3a9ddf1a2457dbb4df7ddf3c491bc7fc"
       },
       "verification.md": {
         "source_path": "verification.txt",
@@ -551,7 +791,7 @@
     "runner": "run_checks.py",
     "files": {
       "README.md": "3a0f55d5d5f3dd4f377ef5539e252bcf7ff847f7d5369987593c53ef4ed6d641",
-      "SHA256SUMS.txt": "f0eb1ab69f30ace3f83c35b4ad91c17e888da8bdf3a44eae62a9a874694e7197",
+      "SHA256SUMS.txt": "c674ba96921c259bfd83a9fcf911bf86e94db3fa92f80f40bcdc0e8bf281327f",
       "bounded-alphabets.md": "62f665f04c8ff3415651fb70372ecdf1b41dc590dbcf55a4b82286788376bc72",
       "check_cubic_paths.py": "2c4e4713cbca54657c8c64a32f4fd106ec2e2aa90ed0adeb5710a07668e458aa",
       "check_cubic_triangles.py": "503ca69da8d0d30f798378e0cbb50773edee33f5c090110f6fa2a61baf9a75d9",
@@ -561,17 +801,17 @@
       "check_relations.py": "7f954b1e4ba022458830411f2f8d6b7744759a1b1ac39d6d602dc9465cd26327",
       "check_selector_product.py": "ad896e9be186d605f17ed16251f60d4ba4e9fce34e8dcf046e3bc079eeb870ab",
       "check_triangle_ratio.py": "76bc2bfc86177a2152e84db8b8dc67737f6c551c760e468f2ac594a2d9a01ef5",
-      "cubic-affine-gates.md": "10041220f9255ed6955965097a01f664e7a7bf15a92444a8ac4a3b2fb6ae0d7d",
-      "cubic-triangles.md": "f5e8da1a850568a5bd50fa923a832c2c3d535425a2e16766b69ab32f4fd5f137",
+      "cubic-affine-gates.md": "06773727c8a289b33113d1bfe2ca57babc45b94cddd2d04af5b06e2cdb2ac32d",
+      "cubic-triangles.md": "9b4f3b0ffe23ee6900acac9daf055c5fe63410e09ffb3d0618f659867e5110e0",
       "global-row-cutoffs.md": "d83270261466cbb95bbd55843cd1f9238988740da6ea4c5bf57cdb4349faf2e5",
-      "multiple-relations.md": "4d77898016a6adcf5d7c763f919a15f77f63af194b077f450dd26a61b6920f43",
+      "multiple-relations.md": "c8ce3c8bfced6193387ca0a1a7d5288cfbb59b8288a1ada566422dbd22060700",
       "ordinary-open-problems.md": "df3c6cbcba623abc32a10c283663ee2d01cda92cb884605686a95a2b26e7a9a6",
-      "prerequisites/bounded-norms.md": "0a479034a9c90c174165942f3205838e6894a5ecf71e21715794bcc5547cb04b",
+      "prerequisites/bounded-norms.md": "ad4b6eeae6009458bda553eecadb3b7bded56390078b17bbfb1b1d43b5f882c2",
       "prerequisites/check_modular_lifts.py": "7de5012f4b2a7d48ab7e4de1c042009103a9034435d7c00819517a587c2f8277",
       "prerequisites/check_sparse.py": "8aa49a6abdeda10a512c88351456df4a724c12f55fc7e95f9d971f6fdfbaac69",
       "run_checks.py": "ebbc498edda25dfacb76259a8f194878b73ae81f137f445c01b193f2d79555ce",
-      "selector-product.md": "4138202536a9ebf1df7ff76c432e4ca1108bdea1a20dc7ef9caf4d6e7edc75b6",
-      "triangle-ratio.md": "33041b3b638f6df86c2ea99de79bdb83cdeefb7b5127afb6428f7c8187ae8991",
+      "selector-product.md": "058bc812789f4a68bd4c103480a3b90c0a8132d32b189493ecbbe2ee54f797ae",
+      "triangle-ratio.md": "e679b06aa80c7cfd552ea42e7fa04a96d238aa8079ce623e99e83ddc02c3d3d3",
       "two-sided-feedback.md": "dd161ebbb2ba76ea77a96f78b27cfd612cf289a8196c5d7cc700031e98fd3314",
       "verification.md": "e6f1b9caf855a1baaecdb38af1f62e261f8b3ab3d06405b1f85f8f20924e75db"
     },
@@ -583,6 +823,30 @@
       "SHA256SUMS.txt": {
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "75fdab3cf2131bf261f5209d54492abeaa851a7b2d6adc3e4c875f5cc883f737"
+      },
+      "cubic-affine-gates.md": {
+        "source_path": "cubic-affine-gates.md",
+        "source_sha256": "10041220f9255ed6955965097a01f664e7a7bf15a92444a8ac4a3b2fb6ae0d7d"
+      },
+      "cubic-triangles.md": {
+        "source_path": "cubic-triangles.md",
+        "source_sha256": "f5e8da1a850568a5bd50fa923a832c2c3d535425a2e16766b69ab32f4fd5f137"
+      },
+      "multiple-relations.md": {
+        "source_path": "multiple-relations.md",
+        "source_sha256": "4d77898016a6adcf5d7c763f919a15f77f63af194b077f450dd26a61b6920f43"
+      },
+      "prerequisites/bounded-norms.md": {
+        "source_path": "prerequisites/bounded-norms.md",
+        "source_sha256": "0a479034a9c90c174165942f3205838e6894a5ecf71e21715794bcc5547cb04b"
+      },
+      "selector-product.md": {
+        "source_path": "selector-product.md",
+        "source_sha256": "4138202536a9ebf1df7ff76c432e4ca1108bdea1a20dc7ef9caf4d6e7edc75b6"
+      },
+      "triangle-ratio.md": {
+        "source_path": "triangle-ratio.md",
+        "source_sha256": "33041b3b638f6df86c2ea99de79bdb83cdeefb7b5127afb6428f7c8187ae8991"
       },
       "verification.md": {
         "source_path": "verification.txt",
@@ -596,11 +860,11 @@
     "runner": "run_checks.py",
     "files": {
       "README.md": "48a94f113a1e1b80c725f36a71c018728515ebf226a5c6938928db72cb02e675",
-      "SHA256SUMS.txt": "da77b9233a813e024e0828b724738874a410f6a20dda22e8652553cf4cb467c0",
+      "SHA256SUMS.txt": "b9ff74d798bd78418b616973206d25d4940cae2cb89d420e7d32f48e2822918e",
       "Search16.cs": "2b5564b9ddc78bfb6b21abce73cee7feddfb463bbb9ce3c4ac388723e174f8f9",
       "SearchShifts.cs": "0d74090d5808b07087a8f28b622edcf10fc4d8fba66ff6fa0f29161e1057e852",
       "all-shifts.csv": "c222bc38105e20b5fe7a354ca9d68da55a3bc6559b17fd322f8f3cf26d341b54",
-      "alternating-recovery.md": "ee2579d8e039d7a578c071a167bd053085cbb2d29aea5e0fbe437a6d14bac1f9",
+      "alternating-recovery.md": "2cfc39e336c65b1ab623dca131f2fa75845605f212a385f8aff141f7c779c7cc",
       "alternating_recovery.py": "7ffc595cae9e83f110bddcc2dcf1494c5d3da71190e80813574e31f2712f2904",
       "check16.py": "fc85f6721558b8b89f016f859790d80039649096fd5562a2b9c080f2212bb82c",
       "check_asymmetric_layers.py": "8d990080ba69b4f330fc0d061e3158602fb5258006753da31925c829a4cee09c",
@@ -615,12 +879,12 @@
       "first-order-signed-rigidity.md": "edfca4f0f3ee5f701fc06a160373909f9f3eb25c8fb129c73dcef3bb0df34639",
       "grammar-overlap.md": "a003a5c05270a90b3fd4cafd534b71f7ad19e3a0376f2ff2d8a6c8ecff267f9f",
       "hard-no-generators.md": "72fad24414fabcb9df851176504523127db71218696adf54a148ecd7dfb81fed",
-      "independent-proof.md": "ef76a0ac4a49657cc0dc82163cfaeb05b0af588c937f2cbcf5be8558abfe26ad",
+      "independent-proof.md": "82c07c75c97a115f1323039ba3895ee822fa53ec69f49bb82f8be5fc4fa6f119",
       "pascal-rigidity.md": "9e9bf5a59ec04df094a218106059139f5eb0a95404daca241770e5a914bfeae5",
       "replay_first_order.py": "f7aee440e98abefa6165310032c15e5f27bf436c9084722649c64096d8e47266",
       "restriction-frontier.md": "801faadff4f6355ffabc323610f92dc39ea018daa680c69e5488fe98244228b8",
       "run_checks.py": "9ae85ffb378b578de910a9488edab0acd7b2d1a332c07611b0d288168ab5867b",
-      "symmetric-recovery.md": "420e6f4148a5bb689cf7a6172acc30b3adebe172b49d8f05ca4eed881a48ef63",
+      "symmetric-recovery.md": "e2f1bbded6774d976cd19e05a932dc6dd2bf66c38f585f5f7e81d8a376a5c4c4",
       "symmetric_recovery.py": "dfcf0fcb7611af8ee99a6b99d268044a74045aa7b6e210e3cda3f1ab51e8670d",
       "universal-sequence.md": "9d63b81862bc047445bc8ae216ba6147ce97eeda8a0d25e71525c139e8b72e7f",
       "verification.md": "9ccecd0d373637682242b2270d9be7ab265b5c4e472c10e265401babe0e4684e"
@@ -634,9 +898,21 @@
         "source_path": "SHA256SUMS.txt",
         "source_sha256": "2370ca81c72ddae299d596cf60611e36f45eb940c98745e3d2de7ccb26ebc6cd"
       },
+      "alternating-recovery.md": {
+        "source_path": "alternating-recovery.md",
+        "source_sha256": "ee2579d8e039d7a578c071a167bd053085cbb2d29aea5e0fbe437a6d14bac1f9"
+      },
+      "independent-proof.md": {
+        "source_path": "independent-proof.md",
+        "source_sha256": "ef76a0ac4a49657cc0dc82163cfaeb05b0af588c937f2cbcf5be8558abfe26ad"
+      },
       "pascal-rigidity.md": {
         "source_path": "pascal-rigidity.md",
         "source_sha256": "5a22a68453c0602173a6602491daee1959d89a405a7b7a60667c0c018843a99c"
+      },
+      "symmetric-recovery.md": {
+        "source_path": "symmetric-recovery.md",
+        "source_sha256": "420e6f4148a5bb689cf7a6172acc30b3adebe172b49d8f05ca4eed881a48ef63"
       },
       "verification.md": {
         "source_path": "verification.txt",
@@ -648,7 +924,7 @@
     "runner": "check_connected.py",
     "files": {
       "check_connected.py": "096333dc8dc1efb8ee3a83f841079434e4eb40e1b021025fafba5a7b7cd8902a",
-      "connected-cubic.md": "cc22c950d811324e5e1f908bca405930c7e294b3d3c67525061d1ad931c06dbf",
+      "connected-cubic.md": "f6ec0c087faa383c6592596988e656456be1ebe0f4e7cfec65829b24d7ada8e5",
       "verification.md": "94a6cae73ac510a3e8aea254516fd1af0a150b11fd89715cb525e96625ae9fd8"
     },
     "edition_changes": {
@@ -667,7 +943,7 @@
   "mobius-ladder": {
     "runner": "verify.py",
     "files": {
-      "verify.py": "674c51ebccb19e526d618b021b08d6af8883d03826acaac17dfbca4af94b492d"
+      "verify.py": "e20ed079a2888f97e72b35e3e717dd779b35026402112bcfce2e8a94e08caca8"
     }
   },
   "signed-isolation": {

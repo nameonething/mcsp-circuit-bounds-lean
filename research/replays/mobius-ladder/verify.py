@@ -59,7 +59,11 @@ def verify(low_width):
            "andNot": lambda a, b: a & ~b, "orNot": lambda a, b: a | ~b,
            "nand": lambda a, b: ~(a & b), "nor": lambda a, b: ~(a | b)}
     for op, a, b in gates:
+        if op not in ops or not (0 <= a < len(wires) and 0 <= b < len(wires)):
+            raise ValueError(f"Invalid gate at wire {len(wires)}: {(op, a, b)}")
         wires.append(ops[op](wires[a], wires[b]) & mask)
+    if not 0 <= output < len(wires):
+        raise ValueError(f"Invalid output wire {output}")
     edges = [{i, (i + 1) % (2 * half)} for i in range(2 * half)]
     edges.extend({i, i + half} for i in range(half))
     expected = bytearray((rows + 7) // 8)
@@ -73,14 +77,17 @@ def verify(low_width):
         if value:
             expected[index // 8] |= 1 << (index % 8)
     actual = wires[output]
-    assert actual == int.from_bytes(expected, "little")
+    if actual != int.from_bytes(expected, "little"):
+        raise ValueError("Circuit output differs from the padded edge-incidence table")
     for bit in range(n):
         step = 1 << bit
-        assert (actual ^ (actual >> step)) & (~wires[bit] & mask)
+        if not (actual ^ (actual >> step)) & (~wires[bit] & mask):
+            raise ValueError(f"Coordinate {bit} is inessential")
     print(f"{2*half} vertices, {len(edges)} edges, {len(gates)} gates, {n} essential bits, {rows} exact row checks")
     return len(gates)
 
 
 if __name__ == "__main__":
-    assert verify(4) == 52
-    assert verify(5) == 60
+    for width, expected in ((4, 52), (5, 60)):
+        if verify(width) != expected:
+            raise ValueError(f"Unexpected gate count at low width {width}")
