@@ -2,11 +2,11 @@
 
 # Levin’s question and the Minimum Circuit Size Problem
 
-**A master monograph on ordinary circuit minimization, SAT reductions and explicit quadratic dispersers.**
+**Is the Minimum Circuit Size Problem NP-complete?** This monograph studies that question. It gives a conditional reduction from SAT to a single MCSP instance, proves limits on several concrete approaches, and records what is proved, what a computer has checked and what is still open.
 
-This is the reading edition. Every page is sized so that GitHub renders its equations, and each page links to the previous and the next one.
+Every page renders on GitHub and links to the previous and the next one.
 
-| Start here | |
+| New here? Read these first | |
 |---|---|
 | [The question and the circuit model](chapters/00-question-and-circuit-model.md) | Levin’s question, the full binary basis and where the main proofs lead. |
 | [What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | The graph-cutoff theorem, its hypotheses and the matching example. |
@@ -242,7 +242,7 @@ This is the reading edition. Every page is sized so that GitHub renders its equa
 
 ## Embedded sources and certificates
 
-The 76 original files are grouped by source directory. Each entry retains its SHA-256 digest.
+The programs, data and proof files that the monograph cites. There are 76 files, grouped by directory, each with its SHA-256 digest.
 
 | Source directory | Files |
 |---|---:|
@@ -265,4 +265,4 @@ The 76 original files are grouped by source directory. Each entry retains its SH
 
 ## Single-file edition
 
-The whole monograph, including the full text of Part 10 and the 76 embedded sources, is also kept as one Markdown file from which these pages are generated. It is too large for GitHub to preview. [About the single-file edition](single-file/README.md)
+The whole monograph is also kept as one Markdown file, from which these pages are generated. It is too large for GitHub to preview. [About the single-file edition](single-file/README.md)
