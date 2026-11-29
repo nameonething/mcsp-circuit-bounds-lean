@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using the metadata below."
+type: software
+title: "MCSP Circuit Bounds: Lean 4 circuit lower bounds and a monograph on Levin's question"
+abstract: >-
+  A zero-dependency Lean 4 formalization of lower bounds for unrestricted
+  Boolean circuits over the full binary basis, with limits on reductions to the
+  Minimum Circuit Size Problem, together with a research monograph on Levin's
+  question and the programs that reproduce its finite checks.
+authors:
+  - name: "nameonething"
+repository-code: "https://github.com/nameonething/mcsp-circuit-bounds-lean"
+url: "https://github.com/nameonething/mcsp-circuit-bounds-lean"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - circuit complexity
+  - Boolean circuits
+  - gate elimination
+  - minimum circuit size problem
+  - MCSP

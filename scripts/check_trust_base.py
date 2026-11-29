@@ -4,7 +4,9 @@ Static trust-base and axiom auditor for McspLean and Monograph.
 
 Checks:
 1. Check both root import closures, the archived source and declaration
-   inventory, and forbidden code tokens in the two libraries.
+   inventory, and forbidden code tokens in the two libraries. Compare the
+   module, theorem and audit counts published in the README and the
+   verification ledger with the checkout.
 2. Optional (--check-axioms): execute the three named axiom audits and
    reject repeated declarations or dependencies outside
    {propext, Classical.choice, Quot.sound}.
@@ -33,6 +35,9 @@ AUDIT_COMMAND = re.compile(r"^#print\s+axioms\s+(\S+)\s*$", re.M)
 LEAN_LITERAL = re.compile(r'''"(?:\\[\s\S]|[^"\\])*"|'(?:\\[^\n]|[^'\\\n])' ''', re.X)
 RAW_OPEN = re.compile(r'r(#+)?"')
 IMPORT_LINE = re.compile(r"(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([\w. ]+)")
+# A theorem may carry attributes such as `@[simp]` and modifiers on its own line.
+THEOREM = re.compile(r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*(?:(?:private|protected|nonrec)[ \t]+)*(?:theorem|lemma)\s+", re.M)
+AUDITS = ("AuditAxioms.lean", "AuditMonographLegacy.lean", "AuditMonograph.lean")
 
 
 def strip_lean_comments(src: str) -> str:
@@ -103,7 +108,7 @@ def audit_static_tokens(repo_root: pathlib.Path) -> tuple[int, int, int, list[tu
         cleaned = strip_lean_comments(raw)
         if f in modules:
             total_lines += len(raw.splitlines())
-            total_theorems += len(re.findall(r"^(?:private\s+)?theorem\s+", cleaned, re.M))
+            total_theorems += len(THEOREM.findall(cleaned))
         name = ".".join(f.relative_to(repo_root).with_suffix("").parts)
         imports[name] = local_imports(cleaned)
         for line_no, line in enumerate(cleaned.splitlines(), 1):
@@ -143,6 +148,35 @@ def audit_legacy_inventory(repo_root: pathlib.Path) -> None:
     if len(set(names)) != 290 or sorted(names) != sorted(expected) or len(names) != 290:
         raise ValueError("Archived theorem inventory differs from the 290 named axiom checks")
     print("Verified 37 archived Lean source digests and 290 public audit entries.")
+
+
+def audit_published_counts(repo_root: pathlib.Path, modules: int, theorems: int) -> None:
+    """Keep the counts stated in the README and the verification ledger equal to the checkout."""
+    listed = [len(AUDIT_COMMAND.findall(strip_lean_comments(
+        (repo_root / "scripts" / audit).read_text(encoding="utf-8")))) for audit in AUDITS]
+    manifest = (repo_root / "lake-manifest.json").read_text(encoding="utf-8")
+    packages = re.search(r'"packages"\s*:\s*\[(.*?)\]', manifest, re.S)
+    dependencies = len(re.findall(r'"name"\s*:', packages[1])) if packages else -1
+    actual = (modules, theorems, sum(listed), dependencies)
+
+    readme = (repo_root / "README.md").read_text(encoding="utf-8")
+    row = re.search(r"^\|([^\n]+)\|\n\|[ :|-]+\|\n"
+                    r"\| Lean modules \| theorems \| axiom-audited declarations \| external dependencies \|$",
+                    readme, re.M)
+    stated = tuple(int(cell.replace(",", "")) for cell in row[1].split("|")) if row else None
+    if stated != actual:
+        raise ValueError(f"README.md states the counts {stated}; this checkout has {actual} "
+                         "(modules, theorems, audited declarations, dependencies)")
+
+    ledger = (repo_root / "docs" / "monograph" / "verification.md").read_text(encoding="utf-8")
+    sentence = re.search(r"scanned ([\d,]+) Lean modules for proof escapes and checked the axiom dependencies of "
+                         r"([\d,]+) distinct named declarations\. The core list contributed ([\d,]+), the archival "
+                         r"list ([\d,]+), and the continuation list ([\d,]+)\.", ledger)
+    stated = tuple(int(n.replace(",", "")) for n in sentence.groups()) if sentence else None
+    if stated != (modules, sum(listed), *listed):
+        raise ValueError(f"The verification ledger states {stated}; this checkout has "
+                         f"{(modules, sum(listed), *listed)} (modules, audited declarations, then each audit list)")
+    print("The counts published in README.md and the verification ledger match this checkout.")
 
 
 def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str, seen: set[str]) -> list[str]:
@@ -208,11 +242,12 @@ def main() -> int:
             print(f"  FORBIDDEN: {path}:{ln}: {text}", file=sys.stderr)
         return 1
     audit_legacy_inventory(repo_root)
+    audit_published_counts(repo_root, n_mods, total_thms)
 
     if args.check_axioms:
         bad = []
         seen: set[str] = set()
-        for audit in ("AuditAxioms.lean", "AuditMonographLegacy.lean", "AuditMonograph.lean"):
+        for audit in AUDITS:
             bad.extend(audit_axioms(repo_root, args.lake, audit, seen))
         if bad:
             for item in bad:

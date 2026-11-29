@@ -16,7 +16,7 @@ Machine-checked circuit lower bounds in Lean 4, and a research monograph on Levi
 **[🧮 Lean library](docs/lean-library.md)** &nbsp;·&nbsp;
 **[🔁 Reproduce](research/README.md)**
 
-| 73 | 1,834 | 456 | 0 |
+| 73 | 1,854 | 456 | 0 |
 |:---:|:---:|:---:|:---:|
 | Lean modules | theorems | axiom-audited declarations | external dependencies |
 
@@ -115,7 +115,7 @@ Fourteen replay suites and ten LRAT certificates reproduce the finite checks tha
 
 ## Build and verify
 
-You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy 2.0 or later.
+You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy (`pip install -r requirements.txt`).
 
 ```bash
 lake build                                          # both Lean libraries
@@ -124,7 +124,11 @@ python3 scripts/check_monograph.py                  # monograph pages, links, eq
 python3 -B research/lrat/replay.py                  # ten LRAT certificates
 ```
 
-The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the fourteen replay suites.
+The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the fourteen replay suites. [What each script checks](scripts/README.md)
+
+## Contributing and citing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) lists the rules the checks enforce. To cite the project, use GitHub’s **Cite this repository** button, which reads [CITATION.cff](CITATION.cff).
 
 ## Repository layout
 

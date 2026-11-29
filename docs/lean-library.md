@@ -20,19 +20,109 @@ This page is the reference for the original circuit-bounds library: what it form
 
 ## Scope of each result
 
-To keep the exact mathematical boundary completely transparent:
+Each headline result is listed with its status, the Lean declarations that state it, and the exact scope of what is proved.
 
-| Result | Formalized Status | Scope / Caveat |
-|---|---|---|
-| **$`3.05n`$ (`61/20 n`) lower bound for quadratic dispersers & fixed-potential ceiling** (`theorem_quad_disperser_305n_sizeGe`, `Kraft.fixed_drops_cannot_reach_103`) | **Unconditionally proved** | Applies to any `QuadDisperser K s f` with $102n + 50 \le 50K$ and $4s \le 2^t$, giving $`C_{B_2}(f) \ge \lceil (61n - 102t)/20 \rceil`$ (Golovnev–Kulikov ITCS 2016 paradigm); `KraftLimit.lean` proves the symmetric `(102, 102)` drop caps retuned branch splits at $C \lt 103$. Constructing an **explicit** polynomial-time family of quadratic dispersers at these parameters remains open. |
-| **Existential $3.05n - O(\log n)$ hardness & Hamming-ball robustness** (`quad_disperser_exists`, `exists_305n_hard_via_quad_disperser`, `quad_extractor_hamming_ball_305n`, `quad_extractor_exists`, `exists_305n_hard_hamming_ball`) | **Unconditionally proved** *(existence by counting; non-explicit)* | Exact finite counting proves existence of quadratic dispersers for $K(n^2+n+1)+1 \lt s \le 2^n$; every function within Hamming distance $\lt b$ of a balanced `QuadExtractor K s b h` inherits the $3.05n$ bound. Extractors exist at every radius: a $`(K+j, s)`$-disperser is a balanced $`(K, s_j, j+1)`$-extractor with $`s_j \le (n+2)^j s`$ (`quadExtractor_succ`, `extractorThreshold_le`), so some $h$ has **every** function within Hamming distance $\le j$ requiring $3.05n - O(\log n)$ gates for constant $j$. These existence results show that the $3.05n$ hypotheses are satisfiable; as bare existence statements they are weaker than Shannon's bound (`shannon_exponential_lb`). |
-| **$`3n - 4d + 1`$ & $3n - 2d - 1$ lower bounds for affine / period-free dispersers** (`theorem_affine_disperser_3n_sizeGe`, `theorem_periodFree_disperser_3n_minus_2d_sizeGe`) | **Unconditionally proved** | Includes existential $3n - O(\log n)$ hardness (`affine_disperser_exists`) and a constructive symplectic sharpness proof that inner product $`I_m`$ satisfies `AffineDisperser (m + 1)` with size $\le 2m - 1$ (`innerProduct_affineDisperser`, `innerProduct_sizeLe`). The period-free bound is shown non-vacuous and tight only at full dimension $d = n$: $`I_m`$ is a `PeriodFreeDisperser (2m)` and $`C_{B_2}(I_m) = 2m - 1`$ exactly (`innerProduct_periodFreeDisperser`, `innerProduct_sizeGe`), which coincides with the elementary $n - 1$ bound. No period-free disperser with $d \lt n$ is exhibited. |
-| **Reed–Muller rank certificates for $`R_t`$ and affine dispersion** (`groupedRMRank_implies_Rt`, `groupedRMRank_implies_sizeGe`, `fullRMRank_implies_sizeGe`) | **Certificate soundness** | If $t+k+2\le n$, a `GroupedRMRankCert k t f` implies $`R_t(f)`$ and $`C_{B_2}(f)\ge 2n+t-2`$. If $D\le n$, `FullRMRank n D` for both $f$ and its complement implies $`C_{B_2}(f)\ge 4D+1-n`$. The cited theorems take the certificates as hypotheses. |
-| **18-bit inverse trace over the full binary basis** (`InverseTraceCertificate.invTrace_18_sizeGe_38`, `InverseTraceFlat.invTrace_18_fails_R7`) | **Unconditionally proved** | Its ordinary Walsh coefficients range from $-1020$ to $1024$, with both extrema attained. The single-spectrum theorem gives $`R_4`$ and a lower bound of 38 gates. On an explicit 11-dimensional flat, all 512 squares in two chosen directions miss XOR and XNOR, so $`R_7`$ fails. The exact pair-test threshold is one of $4,5,6$. |
-| **Inverse-trace family bound $`2n + \lfloor n/2 \rfloor - 7`$** (`Reciprocal.theorem_v26_invTrace_kloosterman_bound`) | **Conditional on the ordinary Kloosterman bound** | For general $n \ge 10$, `ReciprocalShifts.lean` reduces the family result to a genus-one bound of $2\sqrt{2^n}+1$. Its parameterized single-spectrum theorem gives $`R_j`$ and $`C_{B_2} \ge 2n+j-2`$ whenever $16\cdot 2^j(B+2)\lt 2^n+7B$ and its ordinary Walsh hypothesis holds. |
-| **Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary** (`theorem_I_v8A`, `no_R0_le_five`, `witness7_sizeGe_12`, `FiniteWitness.witness_parity_deficit`, `FiniteWitness.seven_remaining_of_no_six`) | **Lean theorems, with the six-input exclusion open** | Full affine $`R_0`$ is impossible for $2\le n\le5$ and is witnessed at $n=7$. For $n\ge2$, $`R_t`$ requires $t+6\le n$, capping the $2n+t-2$ lower bound at $3n-8$. For $t\ge2$ and $t+2\le n$, Griesmer blocking gives $n-t\ge8$. The weight-27 six-input witness has parity deficit 12 and odd deficit zero. If every six-input function fails $`R_0`$, `seven_remaining_of_no_six` gives $t+7\le n$ for $n\ge2$. |
-| **NIST SP 800-232 Ascon 5-bit S-box multiplicative complexity = 5** (`Ascon.lower_bound`, `Ascon.five_gates`, `Ascon.upper_correct`) | **Unconditionally proved** | Exact nonlinear gate count (`5`) over unrestricted $`B_2`$ circuits with arbitrary XOR/affine gates free (attained by an explicit 16-gate circuit with 5 nonlinear gates, kernel-checked on all 32 inputs). |
-| **Partial multi-output $`B_2`$-MCSP & structural barriers for reductions to Explicit Total $`B_2`$-MCSP** (`Partial.feasible_iff_completion`, `local_reduction_3sat_impossible`, `uniform_karp_exact_dichotomy`, `decidable_3sat_implies_mcsp_karp_complete`, `uniformParamKarpReduction_exists`, `theorem_4_fixed_count_degree_rank`, `theorem_v22_5_formula_dependent_bound`) | **Proved as stated; no complexity classes formalized** | Levin's Question (unrestricted poly-time $`\mathsf{NP}`$-completeness of Explicit Total $`B_2`$-MCSP) remains open. These theorems are exact parameter inequalities for *all* reductions of a given structural shape (local, low-degree, affine when paired with a sub-cubic budget bound, low-rank / low-interaction), plus the shared-DAG partial multi-output feasibility model. Scope limits: **(i)** the library has no notion of polynomial time, and `UniformParamKarpReduction` has no efficiency field; it is classically inhabited by a trivial constant-parameter reduction (`uniformParamKarpReduction_exists`), so `decidable_3sat_implies_mcsp_karp_complete` has no complexity content and the "$`\mathsf{P}=\mathsf{NP}`$ converse" is only an informal reading of it. **(ii)** Case A of `uniform_karp_exact_dichotomy` is a direct unfolding of soundness on one UNSAT formula; the substantive part is Case B's counting and hashing bound, whose Dell–van Melkebeek interpretation is not formalized. **(iii)** `local_reduction_3sat_impossible` assumes a bound $U$ on the circuit size of the image of one fixed UNSAT formula and fixed clause supports for each output and the budget. Under $d\ge1$ and $q+U\le2^q$, it excludes $L+d+d(2q+4)U\lt n$. Murray and Williams prove a separate adaptive-time lower bound. |
+| Result | Status |
+|---|---|
+| [$`3.05n`$ (`61/20 n`) lower bound for quadratic dispersers & fixed-potential ceiling](#quadratic-dispersers) | Unconditionally proved |
+| [Existential $3.05n - O(\log n)$ hardness & Hamming-ball robustness](#existential-hardness) | Unconditionally proved *(existence by counting; non-explicit)* |
+| [$`3n - 4d + 1`$ & $3n - 2d - 1$ lower bounds for affine / period-free dispersers](#affine-dispersers) | Unconditionally proved |
+| [Reed–Muller rank certificates for $`R_t`$ and affine dispersion](#reed-muller-certificates) | Certificate soundness |
+| [18-bit inverse trace over the full binary basis](#inverse-trace-18) | Unconditionally proved |
+| [Inverse-trace family bound $`2n + \lfloor n/2 \rfloor - 7`$](#inverse-trace-family) | Conditional on the ordinary Kloosterman bound |
+| [Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary](#affine-pair-test) | Lean theorems, with the six-input exclusion open |
+| [NIST SP 800-232 Ascon 5-bit S-box multiplicative complexity = 5](#ascon) | Unconditionally proved |
+| [Partial multi-output $`B_2`$-MCSP & structural barriers for reductions to Explicit Total $`B_2`$-MCSP](#mcsp-barriers) | Proved as stated; no complexity classes formalized |
+
+<a id="quadratic-dispersers"></a>
+
+### $`3.05n`$ (`61/20 n`) lower bound for quadratic dispersers & fixed-potential ceiling
+
+**Status.** Unconditionally proved
+
+**Lean declarations.** `theorem_quad_disperser_305n_sizeGe`, `Kraft.fixed_drops_cannot_reach_103`
+
+Applies to any `QuadDisperser K s f` with $102n + 50 \le 50K$ and $4s \le 2^t$, giving $`C_{B_2}(f) \ge \lceil (61n - 102t)/20 \rceil`$ (Golovnev–Kulikov ITCS 2016 paradigm); `KraftLimit.lean` proves the symmetric `(102, 102)` drop caps retuned branch splits at $C \lt 103$. Constructing an **explicit** polynomial-time family of quadratic dispersers at these parameters remains open.
+
+<a id="existential-hardness"></a>
+
+### Existential $3.05n - O(\log n)$ hardness & Hamming-ball robustness
+
+**Status.** Unconditionally proved *(existence by counting; non-explicit)*
+
+**Lean declarations.** `quad_disperser_exists`, `exists_305n_hard_via_quad_disperser`, `quad_extractor_hamming_ball_305n`, `quad_extractor_exists`, `exists_305n_hard_hamming_ball`
+
+Exact finite counting proves existence of quadratic dispersers for $K(n^2+n+1)+1 \lt s \le 2^n$; every function within Hamming distance $\lt b$ of a balanced `QuadExtractor K s b h` inherits the $3.05n$ bound. Extractors exist at every radius: a $`(K+j, s)`$-disperser is a balanced $`(K, s_j, j+1)`$-extractor with $`s_j \le (n+2)^j s`$ (`quadExtractor_succ`, `extractorThreshold_le`), so some $h$ has **every** function within Hamming distance $\le j$ requiring $3.05n - O(\log n)$ gates for constant $j$. These existence results show that the $3.05n$ hypotheses are satisfiable; as bare existence statements they are weaker than Shannon's bound (`shannon_exponential_lb`).
+
+<a id="affine-dispersers"></a>
+
+### $`3n - 4d + 1`$ & $3n - 2d - 1$ lower bounds for affine / period-free dispersers
+
+**Status.** Unconditionally proved
+
+**Lean declarations.** `theorem_affine_disperser_3n_sizeGe`, `theorem_periodFree_disperser_3n_minus_2d_sizeGe`
+
+Includes existential $3n - O(\log n)$ hardness (`affine_disperser_exists`) and a constructive symplectic sharpness proof that inner product $`I_m`$ satisfies `AffineDisperser (m + 1)` with size $\le 2m - 1$ (`innerProduct_affineDisperser`, `innerProduct_sizeLe`). The period-free bound is shown non-vacuous and tight only at full dimension $d = n$: $`I_m`$ is a `PeriodFreeDisperser (2m)` and $`C_{B_2}(I_m) = 2m - 1`$ exactly (`innerProduct_periodFreeDisperser`, `innerProduct_sizeGe`), which coincides with the elementary $n - 1$ bound. No period-free disperser with $d \lt n$ is exhibited.
+
+<a id="reed-muller-certificates"></a>
+
+### Reed–Muller rank certificates for $`R_t`$ and affine dispersion
+
+**Status.** Certificate soundness
+
+**Lean declarations.** `groupedRMRank_implies_Rt`, `groupedRMRank_implies_sizeGe`, `fullRMRank_implies_sizeGe`
+
+If $t+k+2\le n$, a `GroupedRMRankCert k t f` implies $`R_t(f)`$ and $`C_{B_2}(f)\ge 2n+t-2`$. If $D\le n$, `FullRMRank n D` for both $f$ and its complement implies $`C_{B_2}(f)\ge 4D+1-n`$. The cited theorems take the certificates as hypotheses.
+
+<a id="inverse-trace-18"></a>
+
+### 18-bit inverse trace over the full binary basis
+
+**Status.** Unconditionally proved
+
+**Lean declarations.** `InverseTraceCertificate.invTrace_18_sizeGe_38`, `InverseTraceFlat.invTrace_18_fails_R7`
+
+Its ordinary Walsh coefficients range from $-1020$ to $1024$, with both extrema attained. The single-spectrum theorem gives $`R_4`$ and a lower bound of 38 gates. On an explicit 11-dimensional flat, all 512 squares in two chosen directions miss XOR and XNOR, so $`R_7`$ fails. The exact pair-test threshold is one of $4,5,6$.
+
+<a id="inverse-trace-family"></a>
+
+### Inverse-trace family bound $`2n + \lfloor n/2 \rfloor - 7`$
+
+**Status.** Conditional on the ordinary Kloosterman bound
+
+**Lean declarations.** `Reciprocal.theorem_v26_invTrace_kloosterman_bound`
+
+For general $n \ge 10$, `ReciprocalShifts.lean` reduces the family result to a genus-one bound of $2\sqrt{2^n}+1$. Its parameterized single-spectrum theorem gives $`R_j`$ and $`C_{B_2} \ge 2n+j-2`$ whenever $16\cdot 2^j(B+2)\lt 2^n+7B$ and its ordinary Walsh hypothesis holds.
+
+<a id="affine-pair-test"></a>
+
+### Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary
+
+**Status.** Lean theorems, with the six-input exclusion open
+
+**Lean declarations.** `theorem_I_v8A`, `no_R0_le_five`, `witness7_sizeGe_12`, `FiniteWitness.witness_parity_deficit`, `FiniteWitness.seven_remaining_of_no_six`
+
+Full affine $`R_0`$ is impossible for $2\le n\le5$ and is witnessed at $n=7$. For $n\ge2$, $`R_t`$ requires $t+6\le n$, capping the $2n+t-2$ lower bound at $3n-8$. For $t\ge2$ and $t+2\le n$, Griesmer blocking gives $n-t\ge8$. The weight-27 six-input witness has parity deficit 12 and odd deficit zero. If every six-input function fails $`R_0`$, `seven_remaining_of_no_six` gives $t+7\le n$ for $n\ge2$.
+
+<a id="ascon"></a>
+
+### NIST SP 800-232 Ascon 5-bit S-box multiplicative complexity = 5
+
+**Status.** Unconditionally proved
+
+**Lean declarations.** `Ascon.lower_bound`, `Ascon.five_gates`, `Ascon.upper_correct`
+
+Exact nonlinear gate count (`5`) over unrestricted $`B_2`$ circuits with arbitrary XOR/affine gates free (attained by an explicit 16-gate circuit with 5 nonlinear gates, kernel-checked on all 32 inputs).
+
+<a id="mcsp-barriers"></a>
+
+### Partial multi-output $`B_2`$-MCSP & structural barriers for reductions to Explicit Total $`B_2`$-MCSP
+
+**Status.** Proved as stated; no complexity classes formalized
+
+**Lean declarations.** `Partial.feasible_iff_completion`, `local_reduction_3sat_impossible`, `uniform_karp_exact_dichotomy`, `decidable_3sat_implies_mcsp_karp_complete`, `uniformParamKarpReduction_exists`, `theorem_4_fixed_count_degree_rank`, `theorem_v22_5_formula_dependent_bound`
+
+Levin's Question (unrestricted poly-time $`\mathsf{NP}`$-completeness of Explicit Total $`B_2`$-MCSP) remains open. These theorems are exact parameter inequalities for *all* reductions of a given structural shape (local, low-degree, affine when paired with a sub-cubic budget bound, low-rank / low-interaction), plus the shared-DAG partial multi-output feasibility model. Scope limits: **(i)** the library has no notion of polynomial time, and `UniformParamKarpReduction` has no efficiency field; it is classically inhabited by a trivial constant-parameter reduction (`uniformParamKarpReduction_exists`), so `decidable_3sat_implies_mcsp_karp_complete` has no complexity content and the "$`\mathsf{P}=\mathsf{NP}`$ converse" is only an informal reading of it. **(ii)** Case A of `uniform_karp_exact_dichotomy` is a direct unfolding of soundness on one UNSAT formula; the substantive part is Case B's counting and hashing bound, whose Dell–van Melkebeek interpretation is not formalized. **(iii)** `local_reduction_3sat_impossible` assumes a bound $U$ on the circuit size of the image of one fixed UNSAT formula and fixed clause supports for each output and the budget. Under $d\ge1$ and $q+U\le2^q$, it excludes $L+d+d(2q+4)U\lt n$. Murray and Williams prove a separate adaptive-time lower bound.
 
 ---
 
