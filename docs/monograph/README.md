@@ -15,21 +15,21 @@ Every page renders on GitHub and links to the previous and the next one.
 
 ## Contents
 
-| Part | Pages |
-|---|---:|
-| [The question, the circuit model and the main implications](chapters/00-question-and-circuit-model.md) | 1 |
-| [Part 1 · The starting monograph and the formal circuit model](chapters/01.1-starting-monograph-and-circuit-model.md) | 5 |
-| [Part 2 · A conditional reduction to one ordinary MCSP instance](chapters/02.1-conditional-reduction-to-one-instance.md) | 4 |
-| [Part 3 · Partial tables, total writers and unrestricted sharing](chapters/03.1-partial-tables-and-total-writers.md) | 7 |
-| [Part 4 · Graph encodings, equality of minima and SAT self-reduction](chapters/04.1-graph-encodings-and-sat-self-reduction.md) | 3 |
-| [Part 5 · Alternative questions about hardness and exact synthesis](chapters/05.1-alternative-hardness-questions.md) | 3 |
-| [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](chapters/06.1-quadratic-varieties-and-extraction.md) | 5 |
-| [Part 7 · The affine record attempt](chapters/07-affine-record-attempt.md) | 1 |
-| [Part 8 · What joshlf/pnp contributes](chapters/08.1-joshlf-pnp-contributions.md) | 2 |
-| [Part 9 · What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | 1 |
-| [Part 10 · Complete research supplements](chapters/10-research-supplements.md) | 1 |
-| [Open proof obligations](chapters/11-open-proof-obligations.md) | 1 |
-| [Verification, sources and executable replay](chapters/12-verification-sources-and-replay.md) | 1 |
+| Part | What it covers | Pages |
+|---|---|---:|
+| [The question, the circuit model and the main implications](chapters/00-question-and-circuit-model.md) | Levin’s question, the circuit model, and a map of where the main proofs lead. | 1 |
+| [Part 1 · The starting monograph and the formal circuit model](chapters/01.1-starting-monograph-and-circuit-model.md) | The earlier monograph, Revision 5, in full, with the public Lean library and the first results on completion and separated gates. | 5 |
+| [Part 2 · A conditional reduction to one ordinary MCSP instance](chapters/02.1-conditional-reduction-to-one-instance.md) | A deterministic polynomial-time reduction from SAT to one ordinary MCSP instance under stated assumptions, and the limits of that construction. | 4 |
+| [Part 3 · Partial tables, total writers and unrestricted sharing](chapters/03.1-partial-tables-and-total-writers.md) | Completing partial truth tables, what a writer of a total table can hide, and the cost of unrestricted gate sharing. | 7 |
+| [Part 4 · Graph encodings, equality of minima and SAT self-reduction](chapters/04.1-graph-encodings-and-sat-self-reduction.md) | Graph encodings of SAT, constructions whose circuit minima coincide, and self-reduction. | 3 |
+| [Part 5 · Alternative questions about hardness and exact synthesis](chapters/05.1-alternative-hardness-questions.md) | Other forms of the question: which evidence of hardness can be checked, and exact synthesis in restricted settings. | 3 |
+| [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](chapters/06.1-quadratic-varieties-and-extraction.md) | The quadratic varieties behind the weighted gate-elimination bound: obstructions, extractors and exact small cases. | 5 |
+| [Part 7 · The affine record attempt](chapters/07-affine-record-attempt.md) | An attempt to improve the affine gate-elimination coefficient, and why the potential studied stops at four. | 1 |
+| [Part 8 · What joshlf/pnp contributes](chapters/08.1-joshlf-pnp-contributions.md) | A review of the joshlf/pnp Lean project and what it adds. | 2 |
+| [Part 9 · What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar and hard-output results. | 1 |
+| [Part 10 · Complete research supplements](chapters/10-research-supplements.md) | Sixteen research reports, each a standalone study with its own finite checks. | 1 |
+| [Open proof obligations](chapters/11-open-proof-obligations.md) | What the proofs supply for each outstanding problem, and what would resolve it. | 1 |
+| [Verification, sources and executable replay](chapters/12-verification-sources-and-replay.md) | How the finite checks were run, and the driver that replays them. | 1 |
 
 ## Sections
 

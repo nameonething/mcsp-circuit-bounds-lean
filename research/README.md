@@ -1,10 +1,21 @@
-# Research reports and executable evidence
+# Research reports and replays
 
-The master cites the proofs and programs by result. All commands below run from a repository checkout. Use Python 3.10 or later with assertions enabled. Running all portable groups also requires NumPy 2.0 or later for the exact-multiplexer three-gate equation scan. [Monograph](../docs/monograph/README.md) · [Verification ledger](../docs/monograph/verification.md)
+[Repository overview](../README.md) · [Monograph](../docs/monograph/README.md) · [Verification ledger](../docs/monograph/verification.md)
+
+This folder holds the studies behind the monograph and the programs that reproduce their finite checks.
+
+| Folder | Contents |
+|---|---|
+| [`reports/`](#reports-and-replays) | Sixteen standalone reports with 231 numbered sections. Together they form [Part 10 of the monograph](../docs/monograph/chapters/10-research-supplements.md#supplements). |
+| [`replays/`](#reproduction) | Fourteen groups of programs, inputs and logs. Every file is pinned by SHA-256. |
+| [`lrat/`](lrat/README.md) | Ten LRAT certificates and the generators that rebuild their formulas. |
+| [`proofs/`](proofs/signed-isolation.md) | The written proof on isolated signed labelings. |
+
+**Requirements.** Python 3.10 or later with assertions enabled. Running all the portable groups also needs NumPy, for the exact-multiplexer three-gate equation scan: `pip install -r requirements.txt`. All commands below run from a repository checkout.
 
 ## Reports and replays
 
-The sixteen Markdown editions contain 231 numbered source sections. Their statements, tables, diagrams and citations come from the original authoring text and layout data. The 6,561-case report includes its eight-section appendix on the one-fixed-datum proof. Part 10 of the master includes the full text of every report. [Complete supplements](../docs/monograph/chapters/10-research-supplements.md#supplements) · [Edition inventory and source hashes](reports/index.json)
+Each row pairs the reports on one question with the program that replays its finite checks. The 6,561-case report includes its eight-section appendix on the one-fixed-datum proof.
 
 | Research question | Written reports | Replay entry point |
 |---|---|---|
@@ -19,6 +30,10 @@ The sixteen Markdown editions contain 231 numbered source sections. Their statem
 | Fixed square-root budget on the polynomial–Hadamard writer | [Graph access](reports/Graph-access-lower-bounds-for-one-MCSP-table.md) · [Global queries and polynomial masks](reports/Global-graph-queries-and-polynomial-mask-bounds.md) | [Local queries](replays/graph-cutoffs/run_checks.py) · [Global queries](replays/global-queries/run_checks.py) |
 | Original hard NO outputs, substring equality, graph rigidity, and the tagged table | [Hard restrictions for ordinary MCSP](reports/Hard-restrictions-for-ordinary-MCSP.md) · [Isolated signed labelings](proofs/signed-isolation.md) | [Hard restrictions](replays/hard-restrictions/run_checks.py) · [Möbius gate lists](replays/mobius-ladder/verify.py) |
 | Connected triangle-free cubic graphs at all budgets | [Exact cover prices, numbering, and pruning proof](replays/connected-edge-grids/connected-cubic.md) | [Build grids, compute covers, and evaluate the gates](replays/connected-edge-grids/check_connected.py) |
+
+## Hashes and provenance
+
+The statements, tables, diagrams and citations of the sixteen reports come from the original authoring text and layout data. [Edition inventory and source hashes](reports/index.json)
 
 The replay catalog records each filename and SHA-256 digest. For archive-derived groups it also records the original ZIP's hash and the original paths and digests of guides and manifests changed for this Markdown edition. The program inputs and finite witness data retain their native formats. The report manifest covers all sixteen Markdown research reports. The embedded-source manifest covers the 76 files in the first eight parts of the master. [Replay catalog](replays/index.json) · [Report hashes](reports/SHA256SUMS) · [Embedded-source hashes](embedded-sources.sha256)
 

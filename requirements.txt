@@ -1,0 +1,4 @@
+# Needed only for `python scripts/check_monograph.py --run-replays`, where the
+# exact-multiplexer suite scans three-gate equations with NumPy. The audits,
+# the documentation checks and the LRAT replay use the standard library alone.
+numpy==2.2.6

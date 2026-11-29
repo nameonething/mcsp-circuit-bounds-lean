@@ -38,6 +38,29 @@ PARTS = (
     ("open", "11", "open-proof-obligations"),
     ("verification", "12", "verification-sources-and-replay"),
 )
+# One line per part for the contents page.
+PART_SUMMARIES = {
+    "model": "Levin’s question, the circuit model, and a map of where the main proofs lead.",
+    "foundations": "The earlier monograph, Revision 5, in full, with the public Lean library and the first results "
+                   "on completion and separated gates.",
+    "records": "A deterministic polynomial-time reduction from SAT to one ordinary MCSP instance under stated "
+               "assumptions, and the limits of that construction.",
+    "writers": "Completing partial truth tables, what a writer of a total table can hide, and the cost of "
+               "unrestricted gate sharing.",
+    "selection": "Graph encodings of SAT, constructions whose circuit minima coincide, and self-reduction.",
+    "questions": "Other forms of the question: which evidence of hardness can be checked, and exact synthesis "
+                 "in restricted settings.",
+    "quad": "The quadratic varieties behind the weighted gate-elimination bound: obstructions, extractors and "
+            "exact small cases.",
+    "record": "An attempt to improve the affine gate-elimination coefficient, and why the potential studied "
+              "stops at four.",
+    "pnp": "A review of the joshlf/pnp Lean project and what it adds.",
+    "current-results": "The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer "
+                       "minima, and the later graph, grammar and hard-output results.",
+    "supplements": "Sixteen research reports, each a standalone study with its own finite checks.",
+    "open": "What the proofs supply for each outstanding problem, and what would resolve it.",
+    "verification": "How the finite checks were run, and the driver that replays them.",
+}
 SOURCE_MANIFEST = ROOT / "research" / "embedded-sources.sha256"
 REPORT_INDEX = ROOT / "research" / "reports" / "index.json"
 REPORTS_BEGIN = "<!-- research-reports-start -->"
@@ -417,13 +440,13 @@ def chapter_files(book):
         "What would resolve each outstanding question. |",
         "## Contents",
     ]
-    overview = ["| Part | Pages |", "|---|---:|"]
+    overview = ["| Part | What it covers | Pages |", "|---|---|---:|"]
     detail = []
     for chunk in chunks:
         href = f"chapters/{chunk['name']}"
         if chunk["page"] == 1:
             title = re.sub(r"^(Part \d+)\.", r"\1 ·", chunk["title"])
-            overview.append(f"| [{title}]({href}) | {chunk['pages']} |")
+            overview.append(f"| [{title}]({href}) | {PART_SUMMARIES[chunk['part']]} | {chunk['pages']} |")
             detail.append(f"### [{title}]({href})")
             entries = []
         sections = [f"[{plain(m[2])}]({href}#{m[1]})" for m in SECTION.finditer(chunk["content"])
