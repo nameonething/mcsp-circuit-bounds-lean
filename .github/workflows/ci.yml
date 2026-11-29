@@ -53,8 +53,8 @@ jobs:
       - name: Run static trust-base & kernel axiom audit
         run: python3 scripts/check_trust_base.py --check-axioms
 
-      - name: Check the monograph edition and research manifests
-        run: python3 scripts/check_monograph.py
+      - name: Check the monograph edition, offline export and research manifests
+        run: python3 scripts/check_monograph.py --write-single-file Levin-MCSP-Master-Monograph.md
 
       - name: Replay ten finite LRAT certificates
         run: python3 -B research/lrat/replay.py

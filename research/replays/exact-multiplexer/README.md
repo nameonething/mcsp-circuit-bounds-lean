@@ -16,7 +16,7 @@ python -B multiplexer/verify_exact.py
 
 This longer calculation needs Microsoft's .NET Framework csc on Windows or mcs and mono on Unix. Each stage uses a temporary directory and compares its counts with the expected census. The final stage compares the regenerated 27-byte records byte for byte with multiplexer/cofactors.bin. The separate Windows and Mono compiler paths are included. The delivered build was run with .NET Framework on Windows.
 
-The optional command below excludes zero and one paired-reader cases for a hypothetical 18-gate seven-free cofactor. The exact seven-free endpoint remains 18 or 19. This branch is separate from the finished 21-gate result.
+The optional command below excludes zero and one paired-reader cases for a hypothetical 18-gate seven-free cofactor. This stage left 18 or 19 gates possible. The later proof gives exactly 19 gates for each of the sixteen ways to fix one datum. [One-fixed-datum proof](../../reports/Exact-size-with-one-multiplexer-datum-fixed.md#section-1)
 
 ```sh
 python -B multiplexer/verify_seven_partial.py

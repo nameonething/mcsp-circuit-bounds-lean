@@ -157,7 +157,7 @@
     "archive_sha256": "0558862a184ec89fda036824ad6b84d06c8e4543bd04ac01792766a6a1f6ad0e",
     "runner": "verify.py",
     "files": {
-      "README.md": "db08e434b33843631e2ef3397f71a7bd8cfab6623fc645ff15890d43cb5c974d",
+      "README.md": "1aa70f055e4690c211cb80d5afa09cd229fa098aacac8a727c31e8322ddb5a54",
       "encoders/check_wide.py": "97de338461814684de6efda63e86716e77c3ce763420460c029d724b417dc075",
       "encoders/wide-nonlinear.md": "4e8e6944b9e0621663f1468eaa9e241db694fd3de70196934c41bd8d3936f406",
       "encoders/wide-structured.md": "07a14f50866467ca2a70125c14a0a1b7d7d758f15f47eebf8149237659717786",

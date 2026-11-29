@@ -282,7 +282,7 @@ The programs, data and proof files that the monograph cites: 76 files, each with
 
 ## One-file copy
 
-These pages are the monograph. To read it offline, or to run the replay driver of the last part, build a single Markdown file that holds every page and all 76 source files:
+These pages are the monograph. To read it offline, or to run the replay driver of the last part, build a single Markdown file that holds the chapter pages and all 76 embedded source files. The sixteen reports indexed in Part 10 can be read offline from `research/reports/` in a repository checkout.
 
 ~~~sh
 python scripts/check_monograph.py --write-single-file Levin-MCSP-Master-Monograph.md

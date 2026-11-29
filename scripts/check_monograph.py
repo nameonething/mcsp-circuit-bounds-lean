@@ -405,7 +405,8 @@ def monograph_files(chunks, payloads):
                     for stem, title, groups in SOURCE_PAGES),
         "## One-file copy",
         "These pages are the monograph. To read it offline, or to run the replay driver of the last part, build "
-        "a single Markdown file that holds every page and all 76 source files:",
+        "a single Markdown file that holds the chapter pages and all 76 embedded source files. The sixteen "
+        "reports indexed in Part 10 can be read offline from `research/reports/` in a repository checkout.",
         "~~~sh\npython scripts/check_monograph.py --write-single-file Levin-MCSP-Master-Monograph.md\n~~~",
     ])
     result[READER / "README.md"] = "\n\n".join(index) + "\n"
@@ -444,7 +445,7 @@ def single_file(chunks, source_text):
         text = (SOURCES_DIR / f"{stem}.md").read_text(encoding="utf-8")
         blocks.append(text[ANCHOR.search(text).start():].strip())
     count = len(PAYLOAD.findall(source_text))
-    return ("\n\n".join(parts) + '\n\n<a id="embedded-sources"></a>\n\n## Embedded sources\n\n'
+    return ("\n\n".join(parts) + '\n\n<a id="embedded-sources"></a>\n\n## Embedded sources and certificates\n\n'
             f"<!-- master-source-count {count} -->\n\n" + "\n\n".join(blocks) + "\n")
 
 

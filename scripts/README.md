@@ -18,7 +18,7 @@ Run every command from the repository root. The Python scripts need Python 3.10 
 | Option | Effect |
 |---|---|
 | `--write-reader` | Rewrite the navigation blocks of every monograph page, the Part 10 report table and the contents page. The text of the pages is never changed. |
-| `--write-single-file PATH` | Also build the whole monograph, with its 76 embedded sources, as one Markdown file for offline reading or for the replay driver. |
+| `--write-single-file PATH` | Build one Markdown file with all chapter pages and 76 embedded sources for offline reading or the replay driver. The sixteen reports indexed in Part 10 are available in [the reports folder](../research/reports). |
 | `--run-replays` | Also run the fourteen portable replay suites, each on a verified temporary copy. Needs NumPy: `pip install -r requirements.txt`. |
 | `--extract-to PATH` | Also write the 76 embedded source files to a new directory. |
 
