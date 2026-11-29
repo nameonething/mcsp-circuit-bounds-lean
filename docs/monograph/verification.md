@@ -1,6 +1,6 @@
 # Verification ledger
 
-The repository builds two zero-external-dependency libraries with Lean 4.36.0. The table specifies the part of each result that a reader can check. The claims about polynomial-time reductions quantify over algorithms and their running times. Their proofs appear in the manuscript and research notes. [Current chapter](chapters/09-what-the-later-proofs-settle.md) · [Reproducible research](../../research/README.md)
+The repository builds two zero-external-dependency libraries with Lean 4.36.0. The table specifies the part of each result that a reader can check. The claims about polynomial-time reductions quantify over algorithms and their running times. Their proofs appear in the manuscript and research notes. [Current chapter](parts/09-current-results.md) · [Reproducible research](../../research/README.md)
 
 ## Status at a glance
 
@@ -73,7 +73,7 @@ Sources: [Proof](../../research/replays/connected-edge-grids/connected-cubic.md)
 - **Earlier written theorem.** Revision 5, Chapter 5 proves the all-budgets equivalence for this different writer. For the single square-root budget, query lower bounds, translation distance, and signed-equivalence tests limit particular strategies.
 - **Open** for a general polynomial-time label-dependent cutoff at that single budget.
 
-Sources: [Original theorem](chapters/01.2-affine-masks-and-batched-factorization.md#rev5--one-table-and-two-different-cutoff-questions) · [Later graph proofs](../../research/replays/global-queries/README.md)
+Sources: [Original theorem](parts/01-foundations/page-2.md#rev5--one-table-and-two-different-cutoff-questions) · [Later graph proofs](../../research/replays/global-queries/README.md)
 
 <a id="pascal-support"></a>
 
@@ -131,11 +131,11 @@ Sources: [Formal inventory](../../Monograph/LegacySources.md) · [LRAT evidence]
 
 **Open unconditionally.** Part 2’s conditional construction retains the quantitative record and proof-system premises. Results for restricted representations, implicit tables, and specific writers have their own hypotheses.
 
-Sources: [Construction](chapters/02.1-conditional-reduction-to-one-instance.md#records) · [Open obligations](chapters/11-open-proof-obligations.md#open)
+Sources: [Construction](parts/02-conditional-reduction/page-1.md#records) · [Open obligations](parts/11-open-problems.md#open)
 
 ## Running the checks
 
-For this edition, all 14 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](chapters/12-verification-sources-and-replay.md#verification) · [LRAT instances](../../research/lrat/README.md)
+For this edition, all 14 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](parts/12-replay-and-sources.md#verification) · [LRAT instances](../../research/lrat/README.md)
 
 ~~~sh
 lake build
@@ -150,4 +150,4 @@ The publication check scans every Markdown page for broken local links, missing 
 
 The trust audit scanned 73 Lean modules for proof escapes and checked the axiom dependencies of 456 distinct named declarations. The core list contributed 100, the archival list 290, and the continuation list 66. Every dependency was among Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`. To replay the compiled declarations independently, run `lake env leanchecker --fresh Monograph` and `lake env leanchecker --fresh McspLean` after building. [Core audit](../../scripts/AuditAxioms.lean) · [Archival audit](../../scripts/AuditMonographLegacy.lean) · [Continuation audit](../../scripts/AuditMonograph.lean)
 
-The complete master carries the 76 source payloads from the supplied eight-part edition. Part 10 incorporates all sixteen Markdown reports. Edit the standalone report for a change to Part 10, or the master for a change to another part. Run `python scripts/check_monograph.py --write-reader` to synchronize the full master and its chapter edition. Use `--extract-to PATH` on a fresh directory to materialize the historical source tree with verified file hashes. [Complete master](single-file/README.md) · [Source manifest](../../research/embedded-sources.sha256)
+The complete master carries the 76 source payloads from the supplied eight-part edition. Part 10 incorporates all sixteen Markdown reports. Edit the standalone report for a change to Part 10, or the master for a change to another part. Run `python scripts/check_monograph.py --write-reader` to synchronize the full master and its chapter edition. Use `--extract-to PATH` on a fresh directory to materialize the historical source tree with verified file hashes. [Complete master](master/README.md) · [Source manifest](../../research/embedded-sources.sha256)

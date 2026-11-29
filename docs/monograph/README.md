@@ -8,261 +8,258 @@ Every page renders on GitHub and links to the previous and the next one.
 
 | New here? Read these first | |
 |---|---|
-| [The question and the circuit model](chapters/00-question-and-circuit-model.md) | Levin’s question, the full binary basis and where the main proofs lead. |
-| [What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | The graph-cutoff theorem, its hypotheses and the matching example. |
+| [The question and the circuit model](parts/00-introduction.md) | Levin’s question in plain terms, why it is hard and what this monograph does. |
+| [What the later proofs settle](parts/09-current-results.md) | The graph-cutoff theorem, its hypotheses and the matching example. |
 | [Verification ledger](verification.md) | Which claims have a Lean proof, a written proof, a finite check, or remain open. |
-| [Open proof obligations](chapters/11-open-proof-obligations.md) | What would resolve each outstanding question. |
+| [Open proof obligations](parts/11-open-problems.md) | What would resolve each outstanding question. |
 
 ## Contents
 
 | Part | What it covers | Pages |
 |---|---|---:|
-| [The question, the circuit model and the main implications](chapters/00-question-and-circuit-model.md) | Levin’s question, the circuit model, and a map of where the main proofs lead. | 1 |
-| [Part 1 · The starting monograph and the formal circuit model](chapters/01.1-starting-monograph-and-circuit-model.md) | The earlier monograph, Revision 5, in full, with the public Lean library and the first results on completion and separated gates. | 5 |
-| [Part 2 · A conditional reduction to one ordinary MCSP instance](chapters/02.1-conditional-reduction-to-one-instance.md) | A deterministic polynomial-time reduction from SAT to one ordinary MCSP instance under stated assumptions, and the limits of that construction. | 4 |
-| [Part 3 · Partial tables, total writers and unrestricted sharing](chapters/03.1-partial-tables-and-total-writers.md) | Completing partial truth tables, what a writer of a total table can hide, and the cost of unrestricted gate sharing. | 7 |
-| [Part 4 · Graph encodings, equality of minima and SAT self-reduction](chapters/04.1-graph-encodings-and-sat-self-reduction.md) | Graph encodings of SAT, constructions whose circuit minima coincide, and self-reduction. | 3 |
-| [Part 5 · Alternative questions about hardness and exact synthesis](chapters/05.1-alternative-hardness-questions.md) | Other forms of the question: which evidence of hardness can be checked, and exact synthesis in restricted settings. | 3 |
-| [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](chapters/06.1-quadratic-varieties-and-extraction.md) | The quadratic varieties behind the weighted gate-elimination bound: obstructions, extractors and exact small cases. | 5 |
-| [Part 7 · The affine record attempt](chapters/07-affine-record-attempt.md) | An attempt to improve the affine gate-elimination coefficient, and why the potential studied stops at four. | 1 |
-| [Part 8 · What joshlf/pnp contributes](chapters/08.1-joshlf-pnp-contributions.md) | A review of the joshlf/pnp Lean project and what it adds. | 2 |
-| [Part 9 · What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar and hard-output results. | 1 |
-| [Part 10 · Complete research supplements](chapters/10-research-supplements.md) | Sixteen research reports, each a standalone study with its own finite checks. | 1 |
-| [Open proof obligations](chapters/11-open-proof-obligations.md) | What the proofs supply for each outstanding problem, and what would resolve it. | 1 |
-| [Verification, sources and executable replay](chapters/12-verification-sources-and-replay.md) | How the finite checks were run, and the driver that replays them. | 1 |
+| [The question, the circuit model and the main implications](parts/00-introduction.md) | Levin’s question, the circuit model, and a map of where the main proofs lead. | 1 |
+| [Part 1 · The starting monograph and the formal circuit model](parts/01-foundations/page-1.md) | The earlier monograph, Revision 5, in full, with the public Lean library and the first results on completion and separated gates. | 5 |
+| [Part 2 · A conditional reduction to one ordinary MCSP instance](parts/02-conditional-reduction/page-1.md) | A deterministic polynomial-time reduction from SAT to one ordinary MCSP instance under stated assumptions, and the limits of that construction. | 4 |
+| [Part 3 · Partial tables, total writers and unrestricted sharing](parts/03-partial-tables-and-writers/page-1.md) | Completing partial truth tables, what a writer of a total table can hide, and the cost of unrestricted gate sharing. | 7 |
+| [Part 4 · Graph encodings, equality of minima and SAT self-reduction](parts/04-graph-encodings/page-1.md) | Graph encodings of SAT, constructions whose circuit minima coincide, and self-reduction. | 3 |
+| [Part 5 · Alternative questions about hardness and exact synthesis](parts/05-alternative-questions/page-1.md) | Other forms of the question: which evidence of hardness can be checked, and exact synthesis in restricted settings. | 3 |
+| [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](parts/06-quadratic-varieties/page-1.md) | The quadratic varieties behind the weighted gate-elimination bound: obstructions, extractors and exact small cases. | 5 |
+| [Part 7 · The affine record attempt](parts/07-affine-record.md) | An attempt to improve the affine gate-elimination coefficient, and why the potential studied stops at four. | 1 |
+| [Part 8 · What joshlf/pnp contributes](parts/08-joshlf-pnp/page-1.md) | A review of the joshlf/pnp Lean project and what it adds. | 2 |
+| [Part 9 · What the later proofs settle](parts/09-current-results.md) | The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar and hard-output results. | 1 |
+| [Part 10 · Complete research supplements](parts/10-research-reports.md) | Sixteen research reports, each a standalone study with its own finite checks. | 1 |
+| [Open proof obligations](parts/11-open-problems.md) | What the proofs supply for each outstanding problem, and what would resolve it. | 1 |
+| [Verification, sources and executable replay](parts/12-replay-and-sources.md) | How the finite checks were run, and the driver that replays them. | 1 |
 
 ## Sections
 
-### [The question, the circuit model and the main implications](chapters/00-question-and-circuit-model.md)
+### [The question, the circuit model and the main implications](parts/00-introduction.md)
 
-### [Part 1 · The starting monograph and the formal circuit model](chapters/01.1-starting-monograph-and-circuit-model.md)
+- [The question in plain terms](parts/00-introduction.md#model-question)
+- [Why the question is hard](parts/00-introduction.md#model-difficulty)
+- [What this monograph does](parts/00-introduction.md#model-contributions)
+- [How to read it](parts/00-introduction.md#model-reading-guide)
+- [The circuit model](parts/00-introduction.md#model-circuit-model)
+- [Where the main proofs lead](parts/00-introduction.md#model-main-proofs)
+- [Seed selection and entropy](parts/00-introduction.md#model-seed-selection)
+- [Selected finite benchmarks](parts/00-introduction.md#model-finite-benchmarks)
 
-- **[Page 1](chapters/01.1-starting-monograph-and-circuit-model.md)**
-  - [1.1 Revision 5 of the supplied research monograph](chapters/01.1-starting-monograph-and-circuit-model.md#rev5)
-- **[Page 2](chapters/01.2-affine-masks-and-batched-factorization.md)** · from *4.5 Affine masks and batched factorization*
-- **[Page 3](chapters/01.3-the-14-input-benchmark.md)** · from *7. The 14-input benchmark*
-- **[Page 4](chapters/01.4-public-compression-test.md)** · from *Theorem 9.10. Public compression gives a deterministic test for the source promise*
-- **[Page 5](chapters/01.5-nonlinear-first-gate-exclusions.md)** · from *Reproducing the nonlinear first-gate exclusions*
-  - [1.2 The public Lean library and the project extensions](chapters/01.5-nonlinear-first-gate-exclusions.md#foundations-repository-model)
-  - [1.3 Early results on completion, separated gates and polynomial denominators](chapters/01.5-nonlinear-first-gate-exclusions.md#foundations-initial-research)
+### [Part 1 · The starting monograph and the formal circuit model](parts/01-foundations/page-1.md)
 
-### [Part 2 · A conditional reduction to one ordinary MCSP instance](chapters/02.1-conditional-reduction-to-one-instance.md)
+- **[Page 1](parts/01-foundations/page-1.md)**
+  - [1.1 Revision 5 of the supplied research monograph](parts/01-foundations/page-1.md#rev5)
+- **[Page 2](parts/01-foundations/page-2.md)** · from *4.5 Affine masks and batched factorization*
+- **[Page 3](parts/01-foundations/page-3.md)** · from *7. The 14-input benchmark*
+- **[Page 4](parts/01-foundations/page-4.md)** · from *Theorem 9.10. Public compression gives a deterministic test for the source promise*
+- **[Page 5](parts/01-foundations/page-5.md)** · from *Reproducing the nonlinear first-gate exclusions*
+  - [1.2 The public Lean library and the project extensions](parts/01-foundations/page-5.md#foundations-repository-model)
+  - [1.3 Early results on completion, separated gates and polynomial denominators](parts/01-foundations/page-5.md#foundations-initial-research)
 
-- **[Page 1](chapters/02.1-conditional-reduction-to-one-instance.md)**
-  - [2.1 A conditional deterministic polynomial-time reduction to one ordinary MCSP instance](chapters/02.1-conditional-reduction-to-one-instance.md#records-conditional-reduction)
-  - [2.2 One-sided certificates suffice for the ordinary one-query record reduction](chapters/02.1-conditional-reduction-to-one-instance.md#records-one-sided-keys)
-  - [2.3 A two-sided randomized evaluator suffices for the record key](chapters/02.1-conditional-reduction-to-one-instance.md#records-randomizedcertifiedkeys)
-  - [2.4 A single accepting computation for the hitting-word contradiction](chapters/02.1-conditional-reduction-to-one-instance.md#records-uniquehittingwitness)
-- **[Page 2](chapters/02.2-auxiliary-addresses-and-record-tables.md)**
-  - [2.5 What a full auxiliary address reveals on the record tables](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-imagecompletions)
-  - [2.6 Recovering a vertex cover from a seed-dependent accessible record slice](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-seeddependentslices)
-  - [2.7 One short seed for every source input of a length](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-globalseed)
-  - [2.8 A size–error limit for nondeterministic demi-bits](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-demi-bit-limit)
-  - [2.9 One explicit MCSP query with polynomial advice](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-onequery)
-  - [2.10 Sampling one Hirahara–Ilango query from a demi-bit](chapters/02.2-auxiliary-addresses-and-record-tables.md#records-rangesampler)
-- **[Page 3](chapters/02.3-two-samplers.md)** · from *Two samplers*
-  - [2.11 Uniformly sampling circuit-restriction keys](chapters/02.3-two-samplers.md#records-uniformkeys)
-  - [2.12 Formula length and the number of advice words](chapters/02.3-two-samplers.md#records-advicetradeoff)
-  - [2.13 A second conditional route using a low-density coNP language](chapters/02.3-two-samplers.md#records-fewauxiliarystatements)
-  - [2.14 Sparse coNP languages, census advice, and an oracle separation](chapters/02.3-two-samplers.md#records-sparseauxiliaryoracle)
-  - [2.15 Uniform key advice and exact recovery from record consistency](chapters/02.3-two-samplers.md#records-keyadviceandanchor)
-  - [2.16 Removing perfect soundness and completeness from short records](chapters/02.3-two-samplers.md#records-shortsetuparguments)
-- **[Page 4](chapters/02.4-smaller-soundness-error.md)** · from *More setups with a smaller soundness error*
-  - [2.17 Graph-specific choices in the ordinary scalar record construction](chapters/02.4-smaller-soundness-error.md#records-finitelists)
-  - [2.18 Matched degree sequences across the hypergraph cover gap](chapters/02.4-smaller-soundness-error.md#records-matcheddensity)
-  - [2.19 The actual record tables resist graph-specific template selection](chapters/02.4-smaller-soundness-error.md#records-templateseparation)
-  - [2.20 Exact rates for local record recovery and cover recovery](chapters/02.4-smaller-soundness-error.md#records-correlatedrecordcapacity)
-  - [2.21 Rounding public weighted term lists in the encrypted-record argument](chapters/02.4-smaller-soundness-error.md#records-publiclistrounding)
+### [Part 2 · A conditional reduction to one ordinary MCSP instance](parts/02-conditional-reduction/page-1.md)
 
-### [Part 3 · Partial tables, total writers and unrestricted sharing](chapters/03.1-partial-tables-and-total-writers.md)
+- **[Page 1](parts/02-conditional-reduction/page-1.md)**
+  - [2.1 A conditional deterministic polynomial-time reduction to one ordinary MCSP instance](parts/02-conditional-reduction/page-1.md#records-conditional-reduction)
+  - [2.2 One-sided certificates suffice for the ordinary one-query record reduction](parts/02-conditional-reduction/page-1.md#records-one-sided-keys)
+  - [2.3 A two-sided randomized evaluator suffices for the record key](parts/02-conditional-reduction/page-1.md#records-randomizedcertifiedkeys)
+  - [2.4 A single accepting computation for the hitting-word contradiction](parts/02-conditional-reduction/page-1.md#records-uniquehittingwitness)
+- **[Page 2](parts/02-conditional-reduction/page-2.md)**
+  - [2.5 What a full auxiliary address reveals on the record tables](parts/02-conditional-reduction/page-2.md#records-imagecompletions)
+  - [2.6 Recovering a vertex cover from a seed-dependent accessible record slice](parts/02-conditional-reduction/page-2.md#records-seeddependentslices)
+  - [2.7 One short seed for every source input of a length](parts/02-conditional-reduction/page-2.md#records-globalseed)
+  - [2.8 A size–error limit for nondeterministic demi-bits](parts/02-conditional-reduction/page-2.md#records-demi-bit-limit)
+  - [2.9 One explicit MCSP query with polynomial advice](parts/02-conditional-reduction/page-2.md#records-onequery)
+  - [2.10 Sampling one Hirahara–Ilango query from a demi-bit](parts/02-conditional-reduction/page-2.md#records-rangesampler)
+- **[Page 3](parts/02-conditional-reduction/page-3.md)** · from *Two samplers*
+  - [2.11 Uniformly sampling circuit-restriction keys](parts/02-conditional-reduction/page-3.md#records-uniformkeys)
+  - [2.12 Formula length and the number of advice words](parts/02-conditional-reduction/page-3.md#records-advicetradeoff)
+  - [2.13 A second conditional route using a low-density coNP language](parts/02-conditional-reduction/page-3.md#records-fewauxiliarystatements)
+  - [2.14 Sparse coNP languages, census advice, and an oracle separation](parts/02-conditional-reduction/page-3.md#records-sparseauxiliaryoracle)
+  - [2.15 Uniform key advice and exact recovery from record consistency](parts/02-conditional-reduction/page-3.md#records-keyadviceandanchor)
+  - [2.16 Removing perfect soundness and completeness from short records](parts/02-conditional-reduction/page-3.md#records-shortsetuparguments)
+- **[Page 4](parts/02-conditional-reduction/page-4.md)** · from *More setups with a smaller soundness error*
+  - [2.17 Graph-specific choices in the ordinary scalar record construction](parts/02-conditional-reduction/page-4.md#records-finitelists)
+  - [2.18 Matched degree sequences across the hypergraph cover gap](parts/02-conditional-reduction/page-4.md#records-matcheddensity)
+  - [2.19 The actual record tables resist graph-specific template selection](parts/02-conditional-reduction/page-4.md#records-templateseparation)
+  - [2.20 Exact rates for local record recovery and cover recovery](parts/02-conditional-reduction/page-4.md#records-correlatedrecordcapacity)
+  - [2.21 Rounding public weighted term lists in the encrypted-record argument](parts/02-conditional-reduction/page-4.md#records-publiclistrounding)
 
-- **[Page 1](chapters/03.1-partial-tables-and-total-writers.md)**
-  - [3.1 The exact cost of one read from a total parity table](chapters/03.1-partial-tables-and-total-writers.md#writers-one-read-set-cover)
-  - [3.2 Four entries suffice to expose a cover](chapters/03.1-partial-tables-and-total-writers.md#writers-partial-vertex-cover-tables)
-  - [3.3 An obstruction to putting the one-read side table on a tag bit](chapters/03.1-partial-tables-and-total-writers.md#writers-tagged-incidence-tables)
-  - [3.4 The circuit cost of independent, locally decodable truth-table sections](chapters/03.1-partial-tables-and-total-writers.md#writers-layered-tables)
-- **[Page 2](chapters/03.2-synthesizing-the-memory.md)** · from *Synthesizing the memory with binary gates*
-  - [3.5 One ordinary MCSP query from locally certified partial labels](chapters/03.2-synthesizing-the-memory.md#writers-proofindexedtables)
-  - [3.6 The ordinary gate cost of certifying a fraction of a masked graph domain](chapters/03.2-synthesizing-the-memory.md#writers-graphcarerank)
-  - [3.7 Why honest-row certificates lose the secret-sharing hardness gap](chapters/03.2-synthesizing-the-memory.md#writers-maskedsharecertificates)
-  - [3.8 Recovering a small assignment from the values of a total table](chapters/03.2-synthesizing-the-memory.md#writers-hybridassignmentextraction)
-  - [3.9 The minimum full-basis gate count over all completions of a masked-share table](chapters/03.2-synthesizing-the-memory.md#writers-sharppartialoptimum)
-- **[Page 3](chapters/03.3-parameters-and-the-lower-bound.md)** · from *Parameters and the lower bound*
-  - [3.10 One ordinary MCSP query for a multiplicative entropy gap](chapters/03.3-parameters-and-the-lower-bound.md#writers-canonicalcolumns)
-  - [3.11 How much hidden wiring can a common table carry?](chapters/03.3-parameters-and-the-lower-bound.md#writers-witnesslocalsyntax)
-  - [3.12 Signed-projection repairs for partial MCSP](chapters/03.3-parameters-and-the-lower-bound.md#writers-partialrepair)
-  - [3.13 Independent key layers for total verifier tables](chapters/03.3-parameters-and-the-lower-bound.md#writers-commonheaderencodings)
-- **[Page 4](chapters/03.4-header-information-and-affine-writers.md)** · from *Header information and affine total writers*
-  - [3.14 Proof-free tables indexed by privately sampled records](chapters/03.4-header-information-and-affine-writers.md#writers-privateheaders)
-  - [3.15 Removing the oracle from the bounded-frequency Set Cover records](chapters/03.4-header-information-and-affine-writers.md#writers-ilangooracleremoval)
-- **[Page 5](chapters/03.5-indexing-hard-payloads.md)**
-  - [3.16 Indexing hard payloads with a single circuit](chapters/03.5-indexing-hard-payloads.md#writers-scalarpayloads)
-  - [3.17 Ordinary circuit lower bounds for legal row choices](chapters/03.5-indexing-hard-payloads.md#writers-rowchoice)
-  - [3.18 One dictionary for every incidence pattern](chapters/03.5-indexing-hard-payloads.md#writers-lengthadvice)
-  - [3.19 What a short observation can preserve in an implicit MCSP reduction](chapters/03.5-indexing-hard-payloads.md#writers-compressedobservation)
-  - [3.20 A statistical test for a proposed counting proof](chapters/03.5-indexing-hard-payloads.md#writers-plaindescriptions)
-  - [3.21 One ordinary MCSP query from sampled short ciphertexts](chapters/03.5-indexing-hard-payloads.md#writers-positiveciphertexts)
-  - [3.22 Turning a partial table into one ordinary table by signed group actions](chapters/03.5-indexing-hard-payloads.md#writers-signedorbitcompletion)
-- **[Page 6](chapters/03.6-signed-action.md)** · from *What the signed action actually recognizes*
-  - [3.23 What a scalar cutoff can recover from a filled partial table](chapters/03.6-signed-action.md#writers-fillercollision)
-  - [3.24 A selector swap preserves total circuit size and separates partial optima](chapters/03.6-signed-action.md#writers-selectorweights)
-  - [3.25 A gap 3-CNF with small circuits for context-dependent local witnesses](chapters/03.6-signed-action.md#writers-localcnf)
-  - [3.26 Expander-walk tests can require many witnesses that are cheap to select](chapters/03.6-signed-action.md#writers-localpolynomialwitnesses)
-  - [3.27 Recovering the hidden permutation from a completed Ilango table](chapters/03.6-signed-action.md#writers-ilangocompletion)
-  - [3.28 The exact cost of a shared-OR repair of the BPIS permutation circuit](chapters/03.6-signed-action.md#writers-ilangorepair)
-- **[Page 7](chapters/03.7-deterministic-list-decoding.md)**
-  - [3.29 Deterministic list decoding up to the density of Ilango's zero rows](chapters/03.7-deterministic-list-decoding.md#writers-ilangolistdecoding)
-  - [3.30 Exact AND-gated extensions of a total scalar truth table](chapters/03.7-deterministic-list-decoding.md#writers-simpleextensions)
-  - [3.31 All AND-gated simple extensions of independent equality triples](chapters/03.7-deterministic-list-decoding.md#writers-tripleclassification)
-  - [3.32 Which witness can a total linear-query table hide?](chapters/03.7-deterministic-list-decoding.md#writers-shared-linear-wires)
+### [Part 3 · Partial tables, total writers and unrestricted sharing](parts/03-partial-tables-and-writers/page-1.md)
 
-### [Part 4 · Graph encodings, equality of minima and SAT self-reduction](chapters/04.1-graph-encodings-and-sat-self-reduction.md)
+- **[Page 1](parts/03-partial-tables-and-writers/page-1.md)**
+  - [3.1 The exact cost of one read from a total parity table](parts/03-partial-tables-and-writers/page-1.md#writers-one-read-set-cover)
+  - [3.2 Four entries suffice to expose a cover](parts/03-partial-tables-and-writers/page-1.md#writers-partial-vertex-cover-tables)
+  - [3.3 An obstruction to putting the one-read side table on a tag bit](parts/03-partial-tables-and-writers/page-1.md#writers-tagged-incidence-tables)
+  - [3.4 The circuit cost of independent, locally decodable truth-table sections](parts/03-partial-tables-and-writers/page-1.md#writers-layered-tables)
+- **[Page 2](parts/03-partial-tables-and-writers/page-2.md)** · from *Synthesizing the memory with binary gates*
+  - [3.5 One ordinary MCSP query from locally certified partial labels](parts/03-partial-tables-and-writers/page-2.md#writers-proofindexedtables)
+  - [3.6 The ordinary gate cost of certifying a fraction of a masked graph domain](parts/03-partial-tables-and-writers/page-2.md#writers-graphcarerank)
+  - [3.7 Why honest-row certificates lose the secret-sharing hardness gap](parts/03-partial-tables-and-writers/page-2.md#writers-maskedsharecertificates)
+  - [3.8 Recovering a small assignment from the values of a total table](parts/03-partial-tables-and-writers/page-2.md#writers-hybridassignmentextraction)
+  - [3.9 The minimum full-basis gate count over all completions of a masked-share table](parts/03-partial-tables-and-writers/page-2.md#writers-sharppartialoptimum)
+- **[Page 3](parts/03-partial-tables-and-writers/page-3.md)** · from *Parameters and the lower bound*
+  - [3.10 One ordinary MCSP query for a multiplicative entropy gap](parts/03-partial-tables-and-writers/page-3.md#writers-canonicalcolumns)
+  - [3.11 How much hidden wiring can a common table carry?](parts/03-partial-tables-and-writers/page-3.md#writers-witnesslocalsyntax)
+  - [3.12 Signed-projection repairs for partial MCSP](parts/03-partial-tables-and-writers/page-3.md#writers-partialrepair)
+  - [3.13 Independent key layers for total verifier tables](parts/03-partial-tables-and-writers/page-3.md#writers-commonheaderencodings)
+- **[Page 4](parts/03-partial-tables-and-writers/page-4.md)** · from *Header information and affine total writers*
+  - [3.14 Proof-free tables indexed by privately sampled records](parts/03-partial-tables-and-writers/page-4.md#writers-privateheaders)
+  - [3.15 Removing the oracle from the bounded-frequency Set Cover records](parts/03-partial-tables-and-writers/page-4.md#writers-ilangooracleremoval)
+- **[Page 5](parts/03-partial-tables-and-writers/page-5.md)**
+  - [3.16 Indexing hard payloads with a single circuit](parts/03-partial-tables-and-writers/page-5.md#writers-scalarpayloads)
+  - [3.17 Ordinary circuit lower bounds for legal row choices](parts/03-partial-tables-and-writers/page-5.md#writers-rowchoice)
+  - [3.18 One dictionary for every incidence pattern](parts/03-partial-tables-and-writers/page-5.md#writers-lengthadvice)
+  - [3.19 What a short observation can preserve in an implicit MCSP reduction](parts/03-partial-tables-and-writers/page-5.md#writers-compressedobservation)
+  - [3.20 A statistical test for a proposed counting proof](parts/03-partial-tables-and-writers/page-5.md#writers-plaindescriptions)
+  - [3.21 One ordinary MCSP query from sampled short ciphertexts](parts/03-partial-tables-and-writers/page-5.md#writers-positiveciphertexts)
+  - [3.22 Turning a partial table into one ordinary table by signed group actions](parts/03-partial-tables-and-writers/page-5.md#writers-signedorbitcompletion)
+- **[Page 6](parts/03-partial-tables-and-writers/page-6.md)** · from *What the signed action actually recognizes*
+  - [3.23 What a scalar cutoff can recover from a filled partial table](parts/03-partial-tables-and-writers/page-6.md#writers-fillercollision)
+  - [3.24 A selector swap preserves total circuit size and separates partial optima](parts/03-partial-tables-and-writers/page-6.md#writers-selectorweights)
+  - [3.25 A gap 3-CNF with small circuits for context-dependent local witnesses](parts/03-partial-tables-and-writers/page-6.md#writers-localcnf)
+  - [3.26 Expander-walk tests can require many witnesses that are cheap to select](parts/03-partial-tables-and-writers/page-6.md#writers-localpolynomialwitnesses)
+  - [3.27 Recovering the hidden permutation from a completed Ilango table](parts/03-partial-tables-and-writers/page-6.md#writers-ilangocompletion)
+  - [3.28 The exact cost of a shared-OR repair of the BPIS permutation circuit](parts/03-partial-tables-and-writers/page-6.md#writers-ilangorepair)
+- **[Page 7](parts/03-partial-tables-and-writers/page-7.md)**
+  - [3.29 Deterministic list decoding up to the density of Ilango's zero rows](parts/03-partial-tables-and-writers/page-7.md#writers-ilangolistdecoding)
+  - [3.30 Exact AND-gated extensions of a total scalar truth table](parts/03-partial-tables-and-writers/page-7.md#writers-simpleextensions)
+  - [3.31 All AND-gated simple extensions of independent equality triples](parts/03-partial-tables-and-writers/page-7.md#writers-tripleclassification)
+  - [3.32 Which witness can a total linear-query table hide?](parts/03-partial-tables-and-writers/page-7.md#writers-shared-linear-wires)
 
-- **[Page 1](chapters/04.1-graph-encodings-and-sat-self-reduction.md)**
-  - [4.1 Weighted pair crossings in a two-biclique encoding of SAT](chapters/04.1-graph-encodings-and-sat-self-reduction.md#selection-weighted-pair-swap-rule)
-  - [4.2 Two independent SAT decisions with identical weighted pair-swap circuit minima](chapters/04.1-graph-encodings-and-sat-self-reduction.md#selection-independentswapcutoffs)
-  - [4.3 Affine restrictions of the polynomial–Hadamard graph writer](chapters/04.1-graph-encodings-and-sat-self-reduction.md#selection-writerrigidity)
-- **[Page 2](chapters/04.2-set-cover-cost-of-an-additional-output.md)**
-  - [4.4 The exact Set Cover cost of an additional output](chapters/04.2-set-cover-cost-of-an-additional-output.md#selection-maskedtrace)
-  - [4.5 A deterministic polynomial-length table with a cover decoder](chapters/04.2-set-cover-cost-of-an-additional-output.md#selection-curvewriter)
-  - [4.6 The improved elliptic cutoff fails on an exact SAT-to-cover image](chapters/04.2-set-cover-cost-of-an-additional-output.md#selection-exactimage)
-  - [4.7 What a graph-independent kernel must prove on a hard reduction image](chapters/04.2-set-cover-cost-of-an-additional-output.md#selection-maskedkernel)
-  - [4.8 SAT in a restricted range of the ordinary full-basis generator](chapters/04.2-set-cover-cost-of-an-additional-output.md#selection-nativerestrictions)
-- **[Page 3](chapters/04.3-sat-answers-in-one-target-orbit.md)**
-  - [4.9 Arbitrary SAT answers within one canonical target orbit](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-canonicalorbit)
-  - [4.10 When a formula-dependent cutoff would decide 3-SAT](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-orbitcutoffs)
-  - [4.11 Public headers and robust NO cases](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-headerandrobustness)
-  - [4.12 Algebraic identities for the paired cutoff constructions](chapters/04.3-sat-answers-in-one-target-orbit.md#paired-algebra)
-  - [4.13 Replaying the signed-orbit cutoff selector](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-dependencies)
-  - [4.14 Ordinary scalar minimization on sparse labelled graphs](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-sparsematchings)
-  - [4.15 The first two unrestricted circuit sizes of a connected bilinear graph table](chapters/04.3-sat-answers-in-one-target-orbit.md#selection-bilinear-graphs)
+### [Part 4 · Graph encodings, equality of minima and SAT self-reduction](parts/04-graph-encodings/page-1.md)
 
-### [Part 5 · Alternative questions about hardness and exact synthesis](chapters/05.1-alternative-hardness-questions.md)
+- **[Page 1](parts/04-graph-encodings/page-1.md)**
+  - [4.1 Weighted pair crossings in a two-biclique encoding of SAT](parts/04-graph-encodings/page-1.md#selection-weighted-pair-swap-rule)
+  - [4.2 Two independent SAT decisions with identical weighted pair-swap circuit minima](parts/04-graph-encodings/page-1.md#selection-independentswapcutoffs)
+  - [4.3 Affine restrictions of the polynomial–Hadamard graph writer](parts/04-graph-encodings/page-1.md#selection-writerrigidity)
+- **[Page 2](parts/04-graph-encodings/page-2.md)**
+  - [4.4 The exact Set Cover cost of an additional output](parts/04-graph-encodings/page-2.md#selection-maskedtrace)
+  - [4.5 A deterministic polynomial-length table with a cover decoder](parts/04-graph-encodings/page-2.md#selection-curvewriter)
+  - [4.6 The improved elliptic cutoff fails on an exact SAT-to-cover image](parts/04-graph-encodings/page-2.md#selection-exactimage)
+  - [4.7 What a graph-independent kernel must prove on a hard reduction image](parts/04-graph-encodings/page-2.md#selection-maskedkernel)
+  - [4.8 SAT in a restricted range of the ordinary full-basis generator](parts/04-graph-encodings/page-2.md#selection-nativerestrictions)
+- **[Page 3](parts/04-graph-encodings/page-3.md)**
+  - [4.9 Arbitrary SAT answers within one canonical target orbit](parts/04-graph-encodings/page-3.md#selection-canonicalorbit)
+  - [4.10 When a formula-dependent cutoff would decide 3-SAT](parts/04-graph-encodings/page-3.md#selection-orbitcutoffs)
+  - [4.11 Public headers and robust NO cases](parts/04-graph-encodings/page-3.md#selection-headerandrobustness)
+  - [4.12 Algebraic identities for the paired cutoff constructions](parts/04-graph-encodings/page-3.md#paired-algebra)
+  - [4.13 Replaying the signed-orbit cutoff selector](parts/04-graph-encodings/page-3.md#selection-dependencies)
+  - [4.14 Ordinary scalar minimization on sparse labelled graphs](parts/04-graph-encodings/page-3.md#selection-sparsematchings)
+  - [4.15 The first two unrestricted circuit sizes of a connected bilinear graph table](parts/04-graph-encodings/page-3.md#selection-bilinear-graphs)
 
-- **[Page 1](chapters/05.1-alternative-hardness-questions.md)**
-  - [5.1 Four questions about what circuit minimization can tell us](chapters/05.1-alternative-hardness-questions.md#questions-alternativequestions)
-  - [5.2 Exponentially many rows can be necessary at a quadratic gate cutoff](chapters/05.1-alternative-hardness-questions.md#questions-graphfingerprints)
-  - [5.3 A worst-case law for the number of rows at a quadratic gate budget](chapters/05.1-alternative-hardness-questions.md#questions-marginlaw)
-  - [5.4 How many rows can be necessary to prove a circuit lower bound?](chapters/05.1-alternative-hardness-questions.md#questions-exactrowevidence)
-  - [5.5 Exact circuit size after changing one parity value](chapters/05.1-alternative-hardness-questions.md#questions-parityevidence)
-  - [5.6 How much can an almost invisible change cost?](chapters/05.1-alternative-hardness-questions.md#questions-sparseedits)
-  - [5.7 What certifies a circuit lower bound?](chapters/05.1-alternative-hardness-questions.md#questions-hardnessevidence)
-- **[Page 2](chapters/05.2-checkable-hardness-evidence.md)** · from *What forms of evidence can one check?*
-  - [5.8 When can one generate large essential NO tables for the original reduction?](chapters/05.2-checkable-hardness-evidence.md#questions-originalreductiongenerators)
-  - [5.9 Hard lengths and uncertain advice in the one-query record reduction](chapters/05.2-checkable-hardness-evidence.md#questions-lengthwindows)
-  - [5.10 Total MCSP a bounded number of gates above the essential-input bound](chapters/05.2-checkable-hardness-evidence.md#questions-boundedexcess)
-  - [5.11 Exact synthesis with a bounded number of live signals](chapters/05.2-checkable-hardness-evidence.md#questions-liveregisters)
-- **[Page 3](chapters/05.3-trees-with-reusable-signals.md)** · from *Minimizing a tree when old signals can be used repeatedly*
-  - [5.12 Linear-size quadratic tables with large interfaces](chapters/05.3-trees-with-reusable-signals.md#questions-quadraticinterfaces)
-  - [5.13 Reconstructing a small sharing pattern from observed slices](chapters/05.3-trees-with-reusable-signals.md#questions-smallexcess)
-  - [5.14 Sharing in a scalar circuit whose support has no cube edges](chapters/05.3-trees-with-reusable-signals.md#questions-codesupportrigidity)
-  - [5.15 Charging shared wires by the minimum distance of a code](chapters/05.3-trees-with-reusable-signals.md#questions-socketdistance)
-  - [5.16 From quadratic truth tables to a graph deletion bound](chapters/05.3-trees-with-reusable-signals.md#questions-quadratic-circuit-lower-bounds)
+### [Part 5 · Alternative questions about hardness and exact synthesis](parts/05-alternative-questions/page-1.md)
 
-### [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](chapters/06.1-quadratic-varieties-and-extraction.md)
+- **[Page 1](parts/05-alternative-questions/page-1.md)**
+  - [5.1 Four questions about what circuit minimization can tell us](parts/05-alternative-questions/page-1.md#questions-alternativequestions)
+  - [5.2 Exponentially many rows can be necessary at a quadratic gate cutoff](parts/05-alternative-questions/page-1.md#questions-graphfingerprints)
+  - [5.3 A worst-case law for the number of rows at a quadratic gate budget](parts/05-alternative-questions/page-1.md#questions-marginlaw)
+  - [5.4 How many rows can be necessary to prove a circuit lower bound?](parts/05-alternative-questions/page-1.md#questions-exactrowevidence)
+  - [5.5 Exact circuit size after changing one parity value](parts/05-alternative-questions/page-1.md#questions-parityevidence)
+  - [5.6 How much can an almost invisible change cost?](parts/05-alternative-questions/page-1.md#questions-sparseedits)
+  - [5.7 What certifies a circuit lower bound?](parts/05-alternative-questions/page-1.md#questions-hardnessevidence)
+- **[Page 2](parts/05-alternative-questions/page-2.md)** · from *What forms of evidence can one check?*
+  - [5.8 When can one generate large essential NO tables for the original reduction?](parts/05-alternative-questions/page-2.md#questions-originalreductiongenerators)
+  - [5.9 Hard lengths and uncertain advice in the one-query record reduction](parts/05-alternative-questions/page-2.md#questions-lengthwindows)
+  - [5.10 Total MCSP a bounded number of gates above the essential-input bound](parts/05-alternative-questions/page-2.md#questions-boundedexcess)
+  - [5.11 Exact synthesis with a bounded number of live signals](parts/05-alternative-questions/page-2.md#questions-liveregisters)
+- **[Page 3](parts/05-alternative-questions/page-3.md)** · from *Minimizing a tree when old signals can be used repeatedly*
+  - [5.12 Linear-size quadratic tables with large interfaces](parts/05-alternative-questions/page-3.md#questions-quadraticinterfaces)
+  - [5.13 Reconstructing a small sharing pattern from observed slices](parts/05-alternative-questions/page-3.md#questions-smallexcess)
+  - [5.14 Sharing in a scalar circuit whose support has no cube edges](parts/05-alternative-questions/page-3.md#questions-codesupportrigidity)
+  - [5.15 Charging shared wires by the minimum distance of a code](parts/05-alternative-questions/page-3.md#questions-socketdistance)
+  - [5.16 From quadratic truth tables to a graph deletion bound](parts/05-alternative-questions/page-3.md#questions-quadratic-circuit-lower-bounds)
 
-- **[Page 1](chapters/06.1-quadratic-varieties-and-extraction.md)**
-  - [6.1 The quadratic restrictions used in weighted gate elimination](chapters/06.1-quadratic-varieties-and-extraction.md#quad-rank-two-gate-elimination)
-  - [6.2 Explicit extraction when few quadratic equations remain after solving linear directions](chapters/06.1-quadratic-varieties-and-extraction.md#quad-structured-extractors)
-  - [6.3 A large rank-two variety that every high-entropy quadratic source misses](chapters/06.1-quadratic-varieties-and-extraction.md#quad-varieties-versus-sources)
-  - [6.4 A minimal circuit with a large, high-rank-defect terminal region](chapters/06.1-quadratic-varieties-and-extraction.md#quad-reachable-leaves)
-  - [6.5 Explicit extraction on quadratic systems with small linear separators](chapters/06.1-quadratic-varieties-and-extraction.md#quad-linear-separators)
-- **[Page 2](chapters/06.2-sumset-extractor-obstruction.md)**
-  - [6.6 A sumset extractor can be constant on an exponentially large rank-two variety](chapters/06.2-sumset-extractor-obstruction.md#quad-sumset-obstruction)
-  - [6.7 How much of a weighted gate-elimination tree needs an extractor guarantee?](chapters/06.2-sumset-extractor-obstruction.md#quad-weighted-leaves)
-  - [6.8 Separator dimension of the remaining circuit on an actual gate-elimination state](chapters/06.2-sumset-extractor-obstruction.md#quad-residual-circuit-width)
-  - [6.9 A uniform extractor on every rank-two variety above entropy 0.584963n](chapters/06.2-sumset-extractor-obstruction.md#quad-ranktwoentropy)
-  - [6.10 A multiplicative-complexity obstruction to subexponential-support dispersal](chapters/06.2-sumset-extractor-obstruction.md#quad-andinterpolation)
-  - [6.11 One polynomial-size key for all rank-two varieties at quadratic support](chapters/06.2-sumset-extractor-obstruction.md#quad-implicitseed)
-  - [6.12 A uniform polynomial-support extractor under the record construction's H3](chapters/06.2-sumset-extractor-obstruction.md#quad-postselection)
-  - [6.13 The sharp entropy rate for finding affine flats in bounded-rank quadratic varieties](chapters/06.2-sumset-extractor-obstruction.md#quad-affinethreshold)
-- **[Page 3](chapters/06.3-affine-geometry-of-one-equation.md)** · from *Affine geometry of one equation*
-  - [6.14 A uniform bit on field curves inside binary rank-two varieties](chapters/06.3-affine-geometry-of-one-equation.md#quad-fieldcurvecriterion)
-  - [6.15 One bit for sumsets and lifted field curves](chapters/06.3-affine-geometry-of-one-equation.md#quad-sidonpatch)
-  - [6.16 A limit on combining bits computed on separate input blocks](chapters/06.3-affine-geometry-of-one-equation.md#quad-blockcombiner)
-  - [6.17 The optimal threshold order for quadratic-variety dispersal](chapters/06.3-affine-geometry-of-one-equation.md#quad-cubicthreshold)
-  - [6.18 Quadratic varieties at the gate-elimination threshold](chapters/06.3-affine-geometry-of-one-equation.md#quad-algebraicfrontier)
-- **[Page 4](chapters/06.4-boolean-algebraic-degree-bound.md)** · from *A necessary lower bound on Boolean algebraic degree*
-  - [6.19 Explicit candidates for quadratic-variety dispersal](chapters/06.4-boolean-algebraic-degree-bound.md#quad-candidateattack)
-  - [6.20 Artin–Schreier point-fiber labels on quadratic varieties](chapters/06.4-boolean-algebraic-degree-bound.md#quad-curvefibertests)
-  - [6.21 Quadratic varieties can avoid every high-entropy quadratic image](chapters/06.4-boolean-algebraic-degree-bound.md#quad-imagebridge)
-  - [6.22 A polynomial-length seed for the exact Lean extractor parameters](chapters/06.4-boolean-algebraic-degree-bound.md#quad-shortseed)
-  - [6.23 Monochromatic partitions for fixed-exponent trace polynomials](chapters/06.4-boolean-algebraic-degree-bound.md#quad-tracesubspace)
-- **[Page 5](chapters/06.5-finite-witnesses.md)** · from *Finite witnesses*
-  - [6.24 Exact finite testing of binary quadratic varieties](chapters/06.5-finite-witnesses.md#quad-exactfiniteaudit)
-  - [6.25 Exact five-input optimum for quadratic varieties](chapters/06.5-finite-witnesses.md#quad-fivebitsearch)
-  - [6.26 Independent five-input symmetry and optimum count](chapters/06.5-finite-witnesses.md#quad-fivebitsymmetry)
-  - [6.27 From quadratic dispersal to multiplicity, and the limits of fixed test suites](chapters/06.5-finite-witnesses.md#quad-quadraticfrontier)
-  - [6.28 Exact quadratic extractor thresholds for a six-bit cubic](chapters/06.5-finite-witnesses.md#quad-six-bit-example)
-  - [6.29 Independent certificates from affine cubes](chapters/06.5-finite-witnesses.md#quad-cubecertificates)
+### [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](parts/06-quadratic-varieties/page-1.md)
 
-### [Part 7 · The affine record attempt](chapters/07-affine-record-attempt.md)
+- **[Page 1](parts/06-quadratic-varieties/page-1.md)**
+  - [6.1 The quadratic restrictions used in weighted gate elimination](parts/06-quadratic-varieties/page-1.md#quad-rank-two-gate-elimination)
+  - [6.2 Explicit extraction when few quadratic equations remain after solving linear directions](parts/06-quadratic-varieties/page-1.md#quad-structured-extractors)
+  - [6.3 A large rank-two variety that every high-entropy quadratic source misses](parts/06-quadratic-varieties/page-1.md#quad-varieties-versus-sources)
+  - [6.4 A minimal circuit with a large, high-rank-defect terminal region](parts/06-quadratic-varieties/page-1.md#quad-reachable-leaves)
+  - [6.5 Explicit extraction on quadratic systems with small linear separators](parts/06-quadratic-varieties/page-1.md#quad-linear-separators)
+- **[Page 2](parts/06-quadratic-varieties/page-2.md)**
+  - [6.6 A sumset extractor can be constant on an exponentially large rank-two variety](parts/06-quadratic-varieties/page-2.md#quad-sumset-obstruction)
+  - [6.7 How much of a weighted gate-elimination tree needs an extractor guarantee?](parts/06-quadratic-varieties/page-2.md#quad-weighted-leaves)
+  - [6.8 Separator dimension of the remaining circuit on an actual gate-elimination state](parts/06-quadratic-varieties/page-2.md#quad-residual-circuit-width)
+  - [6.9 A uniform extractor on every rank-two variety above entropy 0.584963n](parts/06-quadratic-varieties/page-2.md#quad-ranktwoentropy)
+  - [6.10 A multiplicative-complexity obstruction to subexponential-support dispersal](parts/06-quadratic-varieties/page-2.md#quad-andinterpolation)
+  - [6.11 One polynomial-size key for all rank-two varieties at quadratic support](parts/06-quadratic-varieties/page-2.md#quad-implicitseed)
+  - [6.12 A uniform polynomial-support extractor under the record construction's H3](parts/06-quadratic-varieties/page-2.md#quad-postselection)
+  - [6.13 The sharp entropy rate for finding affine flats in bounded-rank quadratic varieties](parts/06-quadratic-varieties/page-2.md#quad-affinethreshold)
+- **[Page 3](parts/06-quadratic-varieties/page-3.md)** · from *Affine geometry of one equation*
+  - [6.14 A uniform bit on field curves inside binary rank-two varieties](parts/06-quadratic-varieties/page-3.md#quad-fieldcurvecriterion)
+  - [6.15 One bit for sumsets and lifted field curves](parts/06-quadratic-varieties/page-3.md#quad-sidonpatch)
+  - [6.16 A limit on combining bits computed on separate input blocks](parts/06-quadratic-varieties/page-3.md#quad-blockcombiner)
+  - [6.17 The optimal threshold order for quadratic-variety dispersal](parts/06-quadratic-varieties/page-3.md#quad-cubicthreshold)
+  - [6.18 Quadratic varieties at the gate-elimination threshold](parts/06-quadratic-varieties/page-3.md#quad-algebraicfrontier)
+- **[Page 4](parts/06-quadratic-varieties/page-4.md)** · from *A necessary lower bound on Boolean algebraic degree*
+  - [6.19 Explicit candidates for quadratic-variety dispersal](parts/06-quadratic-varieties/page-4.md#quad-candidateattack)
+  - [6.20 Artin–Schreier point-fiber labels on quadratic varieties](parts/06-quadratic-varieties/page-4.md#quad-curvefibertests)
+  - [6.21 Quadratic varieties can avoid every high-entropy quadratic image](parts/06-quadratic-varieties/page-4.md#quad-imagebridge)
+  - [6.22 A polynomial-length seed for the exact Lean extractor parameters](parts/06-quadratic-varieties/page-4.md#quad-shortseed)
+  - [6.23 Monochromatic partitions for fixed-exponent trace polynomials](parts/06-quadratic-varieties/page-4.md#quad-tracesubspace)
+- **[Page 5](parts/06-quadratic-varieties/page-5.md)** · from *Finite witnesses*
+  - [6.24 Exact finite testing of binary quadratic varieties](parts/06-quadratic-varieties/page-5.md#quad-exactfiniteaudit)
+  - [6.25 Exact five-input optimum for quadratic varieties](parts/06-quadratic-varieties/page-5.md#quad-fivebitsearch)
+  - [6.26 Independent five-input symmetry and optimum count](parts/06-quadratic-varieties/page-5.md#quad-fivebitsymmetry)
+  - [6.27 From quadratic dispersal to multiplicity, and the limits of fixed test suites](parts/06-quadratic-varieties/page-5.md#quad-quadraticfrontier)
+  - [6.28 Exact quadratic extractor thresholds for a six-bit cubic](parts/06-quadratic-varieties/page-5.md#quad-six-bit-example)
+  - [6.29 Independent certificates from affine cubes](parts/06-quadratic-varieties/page-5.md#quad-cubecertificates)
 
-- [7.1 Testing the record-attempt plan against the affine gate-elimination proof](chapters/07-affine-record-attempt.md#record-affine-record-attempt)
-- [7.2 Affine dispersers, circuit restrictions and Hamming distance](chapters/07-affine-record-attempt.md#record-affinerobustness)
-- [7.3 How many errors must a circuit below the four-n bound make?](chapters/07-affine-record-attempt.md#record-erroramplification)
-- [7.4 Which overlapping promises preserve an affine flat?](chapters/07-affine-record-attempt.md#record-signedpromises)
+### [Part 7 · The affine record attempt](parts/07-affine-record.md)
 
-### [Part 8 · What joshlf/pnp contributes](chapters/08.1-joshlf-pnp-contributions.md)
+- [7.1 Testing the record-attempt plan against the affine gate-elimination proof](parts/07-affine-record.md#record-affine-record-attempt)
+- [7.2 Affine dispersers, circuit restrictions and Hamming distance](parts/07-affine-record.md#record-affinerobustness)
+- [7.3 How many errors must a circuit below the four-n bound make?](parts/07-affine-record.md#record-erroramplification)
+- [7.4 Which overlapping promises preserve an affine flat?](parts/07-affine-record.md#record-signedpromises)
 
-- **[Page 1](chapters/08.1-joshlf-pnp-contributions.md)**
-  - [8.1 The ordering-principle update and an ordinary circuit for clause selection](chapters/08.1-joshlf-pnp-contributions.md#pnp-orderingupdate)
-  - [8.2 The Buss–Pudlák update and the scope of the source audit](chapters/08.1-joshlf-pnp-contributions.md#pnp-pnp-latest)
-  - [8.3 What the threshold-Frege update contributes to MCSP](chapters/08.1-joshlf-pnp-contributions.md#pnp-pnp-update)
-  - [8.4 What the linked repositories contribute](chapters/08.1-joshlf-pnp-contributions.md#pnp-earlier-results)
-  - [8.5 What the pinned repository proves for ordinary circuits](chapters/08.1-joshlf-pnp-contributions.md#pnp-repositoryaudit)
-  - [8.6 A constant affine flat for the 18-state candidate](chapters/08.1-joshlf-pnp-contributions.md#pnp-complementarypairs)
-  - [8.7 A direct range generator for ordinary scalar MCSP](chapters/08.1-joshlf-pnp-contributions.md#pnp-directrange)
-  - [8.8 Ordinary MCSP as membership in the direct generator's range](chapters/08.1-joshlf-pnp-contributions.md#pnp-paddedrange)
-  - [8.9 A single one-bit-stretch generator for ordinary MCSP](chapters/08.1-joshlf-pnp-contributions.md#pnp-taggedrange)
-- **[Page 2](chapters/08.2-running-the-code.md)** · from *Running the code*
-  - [8.10 A linear-length reduction to the direct range family](chapters/08.2-running-the-code.md#pnp-linearpadding)
-  - [8.11 A quadratic extractor gives a robust $4n$ circuit bound](chapters/08.2-running-the-code.md#pnp-quadaffinebridge)
-  - [8.12 Padding the local potential witnesses inside a disperser](chapters/08.2-running-the-code.md#pnp-livedisperserbarrier)
-  - [8.13 The upstream Lean proof of the four-gate coefficient](chapters/08.2-running-the-code.md#pnp-upstreamfourn)
-  - [8.14 What the new algebraic modules prove](chapters/08.2-running-the-code.md#pnp-algebraicmodels)
-  - [8.15 What the new proof-complexity modules give MCSP](chapters/08.2-running-the-code.md#pnp-proofbarriers)
-  - [8.16 What transfers from joshlf/pnp](chapters/08.2-running-the-code.md#pnp-currentrevision)
+### [Part 8 · What joshlf/pnp contributes](parts/08-joshlf-pnp/page-1.md)
 
-### [Part 9 · What the later proofs settle](chapters/09-what-the-later-proofs-settle.md)
+- **[Page 1](parts/08-joshlf-pnp/page-1.md)**
+  - [8.1 The ordering-principle update and an ordinary circuit for clause selection](parts/08-joshlf-pnp/page-1.md#pnp-orderingupdate)
+  - [8.2 The Buss–Pudlák update and the scope of the source audit](parts/08-joshlf-pnp/page-1.md#pnp-pnp-latest)
+  - [8.3 What the threshold-Frege update contributes to MCSP](parts/08-joshlf-pnp/page-1.md#pnp-pnp-update)
+  - [8.4 What the linked repositories contribute](parts/08-joshlf-pnp/page-1.md#pnp-earlier-results)
+  - [8.5 What the pinned repository proves for ordinary circuits](parts/08-joshlf-pnp/page-1.md#pnp-repositoryaudit)
+  - [8.6 A constant affine flat for the 18-state candidate](parts/08-joshlf-pnp/page-1.md#pnp-complementarypairs)
+  - [8.7 A direct range generator for ordinary scalar MCSP](parts/08-joshlf-pnp/page-1.md#pnp-directrange)
+  - [8.8 Ordinary MCSP as membership in the direct generator's range](parts/08-joshlf-pnp/page-1.md#pnp-paddedrange)
+  - [8.9 A single one-bit-stretch generator for ordinary MCSP](parts/08-joshlf-pnp/page-1.md#pnp-taggedrange)
+- **[Page 2](parts/08-joshlf-pnp/page-2.md)** · from *Running the code*
+  - [8.10 A linear-length reduction to the direct range family](parts/08-joshlf-pnp/page-2.md#pnp-linearpadding)
+  - [8.11 A quadratic extractor gives a robust $4n$ circuit bound](parts/08-joshlf-pnp/page-2.md#pnp-quadaffinebridge)
+  - [8.12 Padding the local potential witnesses inside a disperser](parts/08-joshlf-pnp/page-2.md#pnp-livedisperserbarrier)
+  - [8.13 The upstream Lean proof of the four-gate coefficient](parts/08-joshlf-pnp/page-2.md#pnp-upstreamfourn)
+  - [8.14 What the new algebraic modules prove](parts/08-joshlf-pnp/page-2.md#pnp-algebraicmodels)
+  - [8.15 What the new proof-complexity modules give MCSP](parts/08-joshlf-pnp/page-2.md#pnp-proofbarriers)
+  - [8.16 What transfers from joshlf/pnp](parts/08-joshlf-pnp/page-2.md#pnp-currentrevision)
 
-- [9.1 The same table measured in rectangles and in gates](chapters/09-what-the-later-proofs-settle.md#tagged-minima)
-- [9.2 A cutoff for all labeled graphs and budgets](chapters/09-what-the-later-proofs-settle.md#tagged-cutoff-proof)
-- [9.3 Connected cubic graphs](chapters/09-what-the-later-proofs-settle.md#cubic-cutoff)
-- [9.4 Exact synthesis, records and compressed inputs](chapters/09-what-the-later-proofs-settle.md#current-synthesis)
-- [9.5 Hard original outputs, grammar tables and graph symmetries](chapters/09-what-the-later-proofs-settle.md#current-restrictions)
+### [Part 9 · What the later proofs settle](parts/09-current-results.md)
 
-### [Part 10 · Complete research supplements](chapters/10-research-supplements.md)
+- [9.1 The same table measured in rectangles and in gates](parts/09-current-results.md#tagged-minima)
+- [9.2 A cutoff for all labeled graphs and budgets](parts/09-current-results.md#tagged-cutoff-proof)
+- [9.3 Connected cubic graphs](parts/09-current-results.md#cubic-cutoff)
+- [9.4 Exact synthesis, records and compressed inputs](parts/09-current-results.md#current-synthesis)
+- [9.5 Hard original outputs, grammar tables and graph symmetries](parts/09-current-results.md#current-restrictions)
 
-### [Open proof obligations](chapters/11-open-proof-obligations.md)
+### [Part 10 · Complete research supplements](parts/10-research-reports.md)
 
-### [Verification, sources and executable replay](chapters/12-verification-sources-and-replay.md)
+### [Open proof obligations](parts/11-open-problems.md)
 
-- [Replay driver](chapters/12-verification-sources-and-replay.md#replay-driver)
+### [Verification, sources and executable replay](parts/12-replay-and-sources.md)
+
+- [Replay driver](parts/12-replay-and-sources.md#replay-driver)
 
 ## Embedded sources and certificates
 
-The programs, data and proof files that the monograph cites. There are 76 files, grouped by directory, each with its SHA-256 digest.
+The programs, data and proof files that the monograph cites: 76 files, each with its SHA-256 digest.
 
-| Source directory | Files |
-|---|---:|
-| [`alternative/`](sources/alternative.md) | 2 |
-| [`initial/`](sources/initial.md) | 2 |
-| [`lift/`](sources/lift.md) | 1 |
-| [`one_read/`](sources/one_read.md) | 1 |
-| [`quadratic/`](sources/quadratic.md) | 2 |
-| [`ranklean/`](sources/ranklean.md) | 6 |
-| [`round10/`](sources/round10.md) | 7 |
-| [`round11/`](sources/round11.md) | 12 |
-| [`round12/`](sources/round12.md) | 3 |
-| [`round4/`](sources/round4.md) | 9 |
-| [`round5/`](sources/round5.md) | 8 |
-| [`round6/`](sources/round6.md) | 4 |
-| [`round7/`](sources/round7.md) | 3 |
-| [`round9/`](sources/round9.md) | 11 |
-| [`sixbit/`](sources/sixbit.md) | 4 |
-| [`source_limit/`](sources/source_limit.md) | 1 |
+| Page | Original directories | Files |
+|---|---|---:|
+| [Standalone checking programs](master/sources-standalone-checks.md) | `initial/`, `alternative/`, `lift/`, `one_read/`, `quadratic/`, `sixbit/`, `source_limit/` | 13 |
+| [Rounds 4 to 7](master/sources-rounds-4-7.md) | `round4/`, `round5/`, `round6/`, `round7/` | 24 |
+| [Rounds 9 to 12](master/sources-rounds-9-12.md) | `round9/`, `round10/`, `round11/`, `round12/` | 33 |
+| [The rank-two Lean patch](master/sources-rank-two-lean.md) | `ranklean/` | 6 |
 
 ## Single-file edition
 
-The whole monograph is also kept as one Markdown file, from which these pages are generated. It is too large for GitHub to preview. [About the single-file edition](single-file/README.md)
+The whole monograph is also kept as one Markdown file, from which these pages are generated. It is too large for GitHub to preview. [About the single-file edition](master/README.md)

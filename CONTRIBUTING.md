@@ -25,7 +25,7 @@ The README and the [verification ledger](docs/monograph/verification.md) state t
 
 ## Documentation
 
-- **The monograph pages are generated.** Do not edit `docs/monograph/chapters/`, `docs/monograph/sources/` or `docs/monograph/README.md`. Edit the [single-file master](docs/monograph/single-file/README.md), then run `python3 scripts/check_monograph.py --write-reader`.
+- **The monograph pages are generated.** Do not edit `docs/monograph/parts/`, the `sources-*.md` pages in `docs/monograph/master/`, or `docs/monograph/README.md`. Edit the [single-file master](docs/monograph/master/README.md), then run `python3 scripts/check_monograph.py --write-reader`.
 - **Part 10 comes from the reports.** To change it, edit the report in `research/reports/` and update that folder's `SHA256SUMS`.
 - **Links and anchors are checked** in every Markdown file in the repository.
 - **Equations follow GitHub's renderer.** Write inline math as `$x$`, or with backtick-protected delimiters next to a word, punctuation or TeX punctuation. Use a `math` fence for display equations, `\lt` in place of `<`, and `\mathrm{...}` in place of `\operatorname{...}`.

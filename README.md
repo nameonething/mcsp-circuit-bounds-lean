@@ -13,7 +13,7 @@ Machine-checked circuit lower bounds in Lean 4, and a research monograph on Levi
 
 **[📖 Read the monograph](docs/monograph/README.md)** &nbsp;·&nbsp;
 **[✅ What Lean verifies](docs/monograph/verification.md)** &nbsp;·&nbsp;
-**[🧮 Lean library](docs/lean-library.md)** &nbsp;·&nbsp;
+**[🧮 Lean library](McspLean/README.md)** &nbsp;·&nbsp;
 **[🔁 Reproduce](research/README.md)**
 
 | 73 | 1,854 | 456 | 0 |
@@ -79,14 +79,14 @@ The second rung assumes a Kloosterman bound. Dispersers with the required parame
 - On a matching of `2^r` edges, the circuit cost is exactly `2r + 1` gates and the rectangle cost exactly `2^(r+1)`.
 - For the 32-vertex Möbius ladder: minimum vertex cover 17, minimum rectangle cover 65, and between 13 and 52 gates.
 
-[Hypotheses, declaration names and caveats for every result](docs/lean-library.md#scope-of-each-result)
+[Hypotheses, declaration names and caveats for every result](McspLean/README.md#scope-of-each-result)
 
 ### 📝 Proved in writing
 
 These have complete written proofs in the monograph. Lean checks supporting lemmas for some of them, but not the main statements. The library has no formal notion of polynomial time.
 
-- **A cutoff theorem equivalent to P = NP.** For the tagged graph table, a polynomial-time exact cutoff at every cover budget exists if and only if P = NP. This holds even on connected triangle-free cubic graphs. [Part 9](docs/monograph/chapters/09-what-the-later-proofs-settle.md)
-- **A conditional reduction from SAT to one MCSP instance.** One explicit truth table and one cutoff, under four stated hardness and proof-system assumptions. [Part 2](docs/monograph/chapters/02.1-conditional-reduction-to-one-instance.md)
+- **A cutoff theorem equivalent to P = NP.** For the tagged graph table, a polynomial-time exact cutoff at every cover budget exists if and only if P = NP. This holds even on connected triangle-free cubic graphs. [Part 9](docs/monograph/parts/09-current-results.md)
+- **A conditional reduction from SAT to one MCSP instance.** One explicit truth table and one cutoff, under four stated hardness and proof-system assumptions. [Part 2](docs/monograph/parts/02-conditional-reduction/page-1.md)
 - **The exact size of the eight-data multiplexer** over AND and OR gates with free negations, with every one of its 6,561 restrictions, by written proof and exhaustive computation. [Reports](research/README.md)
 
 ### 🔁 Checked by computation
@@ -100,17 +100,17 @@ Fourteen replay suites and ten LRAT certificates reproduce the finite checks tha
 - An explicit family of quadratic dispersers at the parameters the 3.05n bound needs.
 - Whether a six-input function passes the full affine pair test.
 
-[All open proof obligations](docs/monograph/chapters/11-open-proof-obligations.md)
+[All open proof obligations](docs/monograph/parts/11-open-problems.md)
 
 ## Where to go
 
 | If you want to… | Start here |
 |---|---|
-| Understand the question | [The question and the circuit model](docs/monograph/chapters/00-question-and-circuit-model.md) |
+| Understand the question | [The question and the circuit model](docs/monograph/parts/00-introduction.md) |
 | Read the monograph | [Contents](docs/monograph/README.md) |
-| See the newest results | [What the later proofs settle](docs/monograph/chapters/09-what-the-later-proofs-settle.md) |
+| See the newest results | [What the later proofs settle](docs/monograph/parts/09-current-results.md) |
 | Check a claim against Lean | [Verification ledger](docs/monograph/verification.md) |
-| Browse the Lean modules | [Library reference](docs/lean-library.md) |
+| Browse the Lean modules | [Library reference](McspLean/README.md) |
 | Re-run the computations | [Reports and replays](research/README.md) |
 
 ## Build and verify
@@ -133,12 +133,10 @@ The audit confirms that the proofs use no `sorry`, no custom axioms and no `nati
 ## Repository layout
 
 ```text
-McspLean/        Circuit library: the model, lower bounds, barriers, graph encodings
+McspLean/        Circuit library, with its reference in McspLean/README.md
 Monograph/       Lean proofs that support the monograph
 docs/
   monograph/     The monograph, its verification ledger and its sources
-  lean-library.md  Scope of each result and the module index
-  archive/       Earlier notes, kept for the record
 research/        Reports, replay programs and LRAT certificates
 scripts/         Audits and documentation checks
 ```

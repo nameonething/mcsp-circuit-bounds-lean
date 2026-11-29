@@ -14,29 +14,39 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 READER = DOCS / "monograph"
-MASTER = READER / "single-file" / "Levin-MCSP-Master-Monograph.md"
-CHAPTERS = READER / "chapters"
+MASTER = READER / "master" / "Levin-MCSP-Master-Monograph.md"
+PARTS_DIR = READER / "parts"
 # Location of the standalone reports as seen from the master.
 REPORT_LINK = "../../../research/reports"
 ANCHOR = re.compile(r'^<a id="([\w.-]+)"></a>\s*$', re.M)
 SECTION = re.compile(r'^<a id="([\w.-]+)"></a>\n+#{2,6} ([^\n]+)', re.M)
 PAYLOAD = re.compile(r"^<!-- master-source (\S+) ([a-f0-9]{64}) -->\n"
                      r"~~~~~~~[a-z0-9]+\n(.*?)^~~~~~~~$", re.M | re.S)
-# One entry per part: master anchor, file-name prefix and file-name slug.
+# One entry per part: master anchor, number and name. A part that fits on one
+# page is published as parts/NN-name.md, a longer one as parts/NN-name/page-K.md.
 PARTS = (
-    ("model", "00", "question-and-circuit-model"),
-    ("foundations", "01", "starting-monograph-and-circuit-model"),
-    ("records", "02", "conditional-reduction-to-one-instance"),
-    ("writers", "03", "partial-tables-and-total-writers"),
-    ("selection", "04", "graph-encodings-and-sat-self-reduction"),
-    ("questions", "05", "alternative-hardness-questions"),
-    ("quad", "06", "quadratic-varieties-and-extraction"),
-    ("record", "07", "affine-record-attempt"),
-    ("pnp", "08", "joshlf-pnp-contributions"),
-    ("current-results", "09", "what-the-later-proofs-settle"),
-    ("supplements", "10", "research-supplements"),
-    ("open", "11", "open-proof-obligations"),
-    ("verification", "12", "verification-sources-and-replay"),
+    ("model", "00", "introduction"),
+    ("foundations", "01", "foundations"),
+    ("records", "02", "conditional-reduction"),
+    ("writers", "03", "partial-tables-and-writers"),
+    ("selection", "04", "graph-encodings"),
+    ("questions", "05", "alternative-questions"),
+    ("quad", "06", "quadratic-varieties"),
+    ("record", "07", "affine-record"),
+    ("pnp", "08", "joshlf-pnp"),
+    ("current-results", "09", "current-results"),
+    ("supplements", "10", "research-reports"),
+    ("open", "11", "open-problems"),
+    ("verification", "12", "replay-and-sources"),
+)
+# The 76 embedded source files are published on these pages beside the master:
+# file name, title, and the original source directories each page holds.
+SOURCE_PAGES = (
+    ("sources-standalone-checks", "Standalone checking programs",
+     ("initial", "alternative", "lift", "one_read", "quadratic", "sixbit", "source_limit")),
+    ("sources-rounds-4-7", "Rounds 4 to 7", ("round4", "round5", "round6", "round7")),
+    ("sources-rounds-9-12", "Rounds 9 to 12", ("round9", "round10", "round11", "round12")),
+    ("sources-rank-two-lean", "The rank-two Lean patch", ("ranklean",)),
 )
 # One line per part for the contents page.
 PART_SUMMARIES = {
@@ -65,37 +75,35 @@ SOURCE_MANIFEST = ROOT / "research" / "embedded-sources.sha256"
 REPORT_INDEX = ROOT / "research" / "reports" / "index.json"
 REPORTS_BEGIN = "<!-- research-reports-start -->"
 REPORTS_END = "<!-- research-reports-end -->"
-# A long part continues on a new page at each of these master anchors, which
-# keeps every page within the size at which GitHub renders all its equations.
-# The values are file-name slugs. Chapter URLs and section anchors stay fixed
-# across source edits.
+# GitHub renders the equations of a page in order and stops for good once a
+# fixed budget is used up. An old 153 KB page of this repository lost every
+# equation after its first 1,379. Pages here stay well below that count.
+MAX_FORMULAS_PER_PAGE = 850
+# A long part continues on a new page at each of these master anchors. Page
+# URLs and section anchors stay fixed across source edits.
 CHAPTER_BREAKS = {
-    "rev5--4-5-affine-masks-and-batched-factorization": "affine-masks-and-batched-factorization",
-    "rev5--7-the-14-input-benchmark": "the-14-input-benchmark",
-    "rev5--theorem-9-10-public-compression-gives-a-deterministic-test-for-the-source-promise":
-        "public-compression-test",
-    "rev5--reproducing-the-nonlinear-first-gate-exclusions": "nonlinear-first-gate-exclusions",
-    "records-imagecompletions": "auxiliary-addresses-and-record-tables",
-    "records-rangesampler--two-samplers": "two-samplers",
-    "records-shortsetuparguments--more-setups-with-a-smaller-soundness-error": "smaller-soundness-error",
-    "writers-layered-tables--synthesizing-the-memory-with-binary-gates": "synthesizing-the-memory",
-    "writers-sharppartialoptimum--parameters-and-the-lower-bound": "parameters-and-the-lower-bound",
-    "writers-commonheaderencodings--header-information-and-affine-total-writers":
-        "header-information-and-affine-writers",
-    "writers-scalarpayloads": "indexing-hard-payloads",
-    "writers-signedorbitcompletion--what-the-signed-action-actually-recognizes": "signed-action",
-    "writers-ilangolistdecoding": "deterministic-list-decoding",
-    "selection-maskedtrace": "set-cover-cost-of-an-additional-output",
-    "selection-canonicalorbit": "sat-answers-in-one-target-orbit",
-    "questions-hardnessevidence--what-forms-of-evidence-can-one-check": "checkable-hardness-evidence",
-    "questions-liveregisters--minimizing-a-tree-when-old-signals-can-be-used-repeatedly":
-        "trees-with-reusable-signals",
-    "quad-sumset-obstruction": "sumset-extractor-obstruction",
-    "quad-affinethreshold--affine-geometry-of-one-equation": "affine-geometry-of-one-equation",
-    "quad-algebraicfrontier--a-necessary-lower-bound-on-boolean-algebraic-degree":
-        "boolean-algebraic-degree-bound",
-    "quad-tracesubspace--finite-witnesses": "finite-witnesses",
-    "pnp-taggedrange--running-the-code": "running-the-code",
+    "rev5--4-5-affine-masks-and-batched-factorization",
+    "rev5--7-the-14-input-benchmark",
+    "rev5--theorem-9-10-public-compression-gives-a-deterministic-test-for-the-source-promise",
+    "rev5--reproducing-the-nonlinear-first-gate-exclusions",
+    "records-imagecompletions",
+    "records-rangesampler--two-samplers",
+    "records-shortsetuparguments--more-setups-with-a-smaller-soundness-error",
+    "writers-layered-tables--synthesizing-the-memory-with-binary-gates",
+    "writers-sharppartialoptimum--parameters-and-the-lower-bound",
+    "writers-commonheaderencodings--header-information-and-affine-total-writers",
+    "writers-scalarpayloads",
+    "writers-signedorbitcompletion--what-the-signed-action-actually-recognizes",
+    "writers-ilangolistdecoding",
+    "selection-maskedtrace",
+    "selection-canonicalorbit",
+    "questions-hardnessevidence--what-forms-of-evidence-can-one-check",
+    "questions-liveregisters--minimizing-a-tree-when-old-signals-can-be-used-repeatedly",
+    "quad-sumset-obstruction",
+    "quad-affinethreshold--affine-geometry-of-one-equation",
+    "quad-algebraicfrontier--a-necessary-lower-bound-on-boolean-algebraic-degree",
+    "quad-tracesubspace--finite-witnesses",
+    "pnp-taggedrange--running-the-code",
 }
 GENERATED = "<!-- Generated by scripts/check_monograph.py --write-reader from the single-file master. -->\n\n"
 REPLAY_RUNNERS = {
@@ -288,11 +296,15 @@ def report_chapters():
     return "\n\n".join(chapters)
 
 
+def relative(target, page):
+    """Markdown destination for `target` as written on `page`."""
+    return posixpath.relpath(target.as_posix(), page.parent.as_posix())
+
+
 def source_pages(tail):
-    """Publish each original source directory at a size GitHub can preview."""
-    pages = {}
+    """Publish the embedded source files on a few pages that GitHub can preview."""
+    blocks = {}
     locations = {}
-    groups = {}
     anchors = list(ANCHOR.finditer(tail))
     for i, anchor in enumerate(anchors):
         end = anchors[i + 1].start() if i + 1 < len(anchors) else len(tail)
@@ -301,20 +313,28 @@ def source_pages(tail):
         if not marker:
             raise ValueError(f"Missing source payload at {anchor[1]}")
         name = marker[1]
-        group = name.split("/")[0]
-        locations[anchor[1]] = f"../sources/{group}.md"
-        groups.setdefault(group, []).append((name, anchor[1], block))
+        blocks.setdefault(name.split("/")[0], []).append((name, anchor[1], block))
+    listed = [group for _, _, groups in SOURCE_PAGES for group in groups]
+    if sorted(listed) != sorted(blocks):
+        raise ValueError(f"Source directories without a page: {sorted(set(blocks) ^ set(listed))}")
+    pages = {}
+    for stem, title, groups in SOURCE_PAGES:
+        path = MASTER.parent / f"{stem}.md"
+        index = []
+        sections = []
+        for group in groups:
+            index.append(f"**`{group}/`**\n\n" + "\n".join(f"- [`{name}`](#{key})" for name, key, _ in blocks[group]))
+            for _, key, block in blocks[group]:
+                locations[key] = path
+                sections.append(block)
+        pages[path] = (
+            "[Contents](../README.md) · [Verification ledger](../verification.md) · "
+            "[All source pages](../README.md#embedded-sources-and-certificates)\n\n"
+            f"# Embedded sources: {title}\n\n" + "\n\n".join(index) + "\n\n" + "\n\n".join(sections) + "\n"
+        )
     if len(locations) != 76:
         raise ValueError("The source reader must link to all 76 original payloads")
-    for group, entries in groups.items():
-        links = "\n".join(f"- [`{name}`](#{key})" for name, key, _ in entries)
-        sections = "\n\n".join(block for _, _, block in entries)
-        pages[READER / "sources" / f"{group}.md"] = (
-            "[Contents](../README.md) · [Verification ledger](../verification.md) · "
-            "[All source groups](../README.md#embedded-sources-and-certificates)\n\n"
-            f"# Embedded sources in `{group}/`\n\n{links}\n\n{sections}\n"
-        )
-    return pages, locations
+    return pages, locations, {stem: sum(len(blocks[g]) for g in groups) for stem, _, groups in SOURCE_PAGES}
 
 
 def plain(heading):
@@ -329,14 +349,15 @@ def report_table():
     rows = ["| | Report | Sections | Finite checks |", "|---:|---|---:|---|"]
     targets = {}
     for number, report in enumerate(index, 1):
-        text = (REPORT_INDEX.parent / report["file"]).read_text(encoding="utf-8")
+        path = REPORT_INDEX.parent / report["file"]
+        text = path.read_text(encoding="utf-8")
         title = text.splitlines()[0][2:]
-        href = f"{REPORT_LINK}/{report['file']}"
         key = f"supplement-{number:02}"
-        targets[key] = href
+        targets[key] = (path, None)
         for anchor in ANCHOR.findall(text):
-            targets[f"{key}-{anchor}"] = f"{href}#{anchor}"
-        rows.append(f"| 10.{number} | [{title}]({href}) | {report['sections']} | "
+            targets[f"{key}-{anchor}"] = (path, anchor)
+        # Written as the master would write them. The page generator rebases every local link.
+        rows.append(f"| 10.{number} | [{title}]({REPORT_LINK}/{report['file']}) | {report['sections']} | "
                     f"[`{report['replay']}`](../../../research/replays/{report['replay']}/) |")
     return "\n".join(rows), targets
 
@@ -344,53 +365,54 @@ def report_table():
 def chapter_files(book):
     narrative, _, tail = book.partition("<!-- master-source-count 76 -->")
     headings = {m[1]: (m.start(), m[2]) for m in SECTION.finditer(narrative)}
-    if missing := CHAPTER_BREAKS.keys() - headings.keys():
+    if missing := CHAPTER_BREAKS - headings.keys():
         raise ValueError(f"Missing published chapter boundaries: {sorted(missing)}")
     table, report_links = report_table()
     chunks = []
     for i, (part, prefix, slug) in enumerate(PARTS):
         start, title = headings[part]
         end = headings[PARTS[i + 1][0]][0] if i + 1 < len(PARTS) else len(narrative)
-        cuts = [(0 if i == 0 else start, title, slug)]
+        cuts = [(0 if i == 0 else start, title)]
         for m in SECTION.finditer(narrative, start, end):
             if m[1] in CHAPTER_BREAKS:
-                cuts.append((m.start(), m[2], CHAPTER_BREAKS[m[1]]))
-        for j, (a, heading, name) in enumerate(cuts):
+                cuts.append((m.start(), m[2]))
+        for j, (a, heading) in enumerate(cuts):
             b = cuts[j + 1][0] if j + 1 < len(cuts) else end
-            number = prefix if len(cuts) == 1 else f"{prefix}.{j + 1}"
             content = narrative[a:b]
             if part == "supplements":
                 # The reader links to each standalone report. Only the master repeats their text.
                 before, rest = content.split(REPORTS_BEGIN)
                 content = before + table + rest.split(REPORTS_END)[1]
+            # A part that fits on one page is a file. A longer part is a folder of pages.
+            path = (PARTS_DIR / f"{prefix}-{slug}.md" if len(cuts) == 1
+                    else PARTS_DIR / f"{prefix}-{slug}" / f"page-{j + 1}.md")
             chunks.append(dict(part=part, title=title, heading=heading, page=j + 1, pages=len(cuts),
-                               name=f"{number}-{name}.md", content=content))
-    pages, source_links = source_pages(tail)
+                               path=path, content=content))
+    pages, source_links, source_counts = source_pages(tail)
     links = dict(report_links)
-    links.update({key: f"{target}#{key}" for key, target in source_links.items()})
+    links.update({key: (target, key) for key, target in source_links.items()})
     for chunk in chunks:
         for key in ANCHOR.findall(chunk["content"]):
             if key in links:
                 raise ValueError(f"Duplicate book anchor {key}")
-            links[key] = f"{chunk['name']}#{key}"
+            links[key] = (chunk["path"], key)
 
     result = dict(pages)
     for n, chunk in enumerate(chunks):
-        name = chunk["name"]
+        page = chunk["path"]
 
         def rebase(match):
             dest = match[1]
             if dest.startswith("#"):
-                target = links.get(dest[1:])
-                if target is None:
-                    raise ValueError(f"Unknown master anchor {dest} in {name}")
-                return "](" + target.removeprefix(name) + ")"
+                if dest[1:] not in links:
+                    raise ValueError(f"Unknown master anchor {dest} in {page.name}")
+                target, fragment = links[dest[1:]]
+                return "](" + ("" if target == page else relative(target, page)) + ("#" + fragment if fragment else "") + ")"
             local, _, fragment = dest.partition("#")
             target = (MASTER.parent / local).resolve()
             if not target.is_relative_to(ROOT) or (target != READER / "README.md" and not target.exists()):
-                raise ValueError(f"Missing local citation {dest} in {name}")
-            local = posixpath.relpath(target.as_posix(), CHAPTERS.as_posix())
-            return "](" + local + ("#" + fragment if fragment else "") + ")"
+                raise ValueError(f"Missing local citation {dest} in {page.name}")
+            return "](" + relative(target, page) + ("#" + fragment if fragment else "") + ")"
         # Adapt Markdown destinations in prose. Preserve the executable replay and source examples.
         fence = None
         lines = []
@@ -406,22 +428,34 @@ def chapter_files(book):
                 line = re.sub(r"\]\((#[\w.-]+|\.\.?/[^\s)]+)\)", rebase, line)
             lines.append(line)
         body = "".join(lines).strip()
+
+        def label(other):
+            if other["part"] == chunk["part"]:
+                return f"Page {other['page']}"
+            text = plain(other["title"])
+            return text if other["pages"] == 1 else f"{text}, page {other['page']}"
         nav = []
         if n:
-            nav.append(f"[← {plain(chunks[n - 1]['heading'])}]({chunks[n - 1]['name']})")
-        nav.extend(["[Contents](../README.md)", "[Verification ledger](../verification.md)"])
+            nav.append(f"[← {label(chunks[n - 1])}]({relative(chunks[n - 1]['path'], page)})")
+        nav.extend([f"[Contents]({relative(READER / 'README.md', page)})",
+                    f"[Verification ledger]({relative(READER / 'verification.md', page)})"])
         if n + 1 < len(chunks):
-            nav.append(f"[{plain(chunks[n + 1]['heading'])} →]({chunks[n + 1]['name']})")
+            nav.append(f"[{label(chunks[n + 1])} →]({relative(chunks[n + 1]['path'], page)})")
         nav = " · ".join(nav)
         if chunk["page"] > 1:
-            first = chunks[n - chunk["page"] + 1]
             body = (f"# {chunk['title']}\n\n*Page {chunk['page']} of {chunk['pages']}. "
-                    f"This part begins [on its first page]({first['name']}).*\n\n" + body)
+                    f"This part begins [on page 1](page-1.md).*\n\n" + body)
         elif n:
             # The opening page of a part carries the part title as the page title.
             body = body.replace("\n## ", "\n# ", 1)
-        result[CHAPTERS / name] = f"{GENERATED}{nav}\n\n{body}\n\n---\n\n{nav}\n"
+            if chunk["pages"] > 1:
+                title_line = f"# {chunk['title']}\n"
+                body = body.replace(title_line, f"{title_line}\n*Page 1 of {chunk['pages']}.*\n", 1)
+        result[page] = f"{GENERATED}{nav}\n\n{body}\n\n---\n\n{nav}\n"
 
+    def href(path):
+        return path.relative_to(READER).as_posix()
+    first = {chunk["part"]: href(chunk["path"]) for chunk in chunks if chunk["page"] == 1}
     index = [
         GENERATED.strip(),
         "# Levin’s question and the Minimum Circuit Size Problem",
@@ -430,31 +464,31 @@ def chapter_files(book):
         "and records what is proved, what a computer has checked and what is still open.",
         "Every page renders on GitHub and links to the previous and the next one.",
         "| New here? Read these first | |\n|---|---|\n"
-        "| [The question and the circuit model](chapters/00-question-and-circuit-model.md) | "
-        "Levin’s question, the full binary basis and where the main proofs lead. |\n"
-        "| [What the later proofs settle](chapters/09-what-the-later-proofs-settle.md) | "
+        f"| [The question and the circuit model]({first['model']}) | "
+        "Levin’s question in plain terms, why it is hard and what this monograph does. |\n"
+        f"| [What the later proofs settle]({first['current-results']}) | "
         "The graph-cutoff theorem, its hypotheses and the matching example. |\n"
         "| [Verification ledger](verification.md) | "
         "Which claims have a Lean proof, a written proof, a finite check, or remain open. |\n"
-        "| [Open proof obligations](chapters/11-open-proof-obligations.md) | "
+        f"| [Open proof obligations]({first['open']}) | "
         "What would resolve each outstanding question. |",
         "## Contents",
     ]
     overview = ["| Part | What it covers | Pages |", "|---|---|---:|"]
     detail = []
     for chunk in chunks:
-        href = f"chapters/{chunk['name']}"
+        link = href(chunk["path"])
         if chunk["page"] == 1:
             title = re.sub(r"^(Part \d+)\.", r"\1 ·", chunk["title"])
-            overview.append(f"| [{title}]({href}) | {PART_SUMMARIES[chunk['part']]} | {chunk['pages']} |")
-            detail.append(f"### [{title}]({href})")
+            overview.append(f"| [{title}]({link}) | {PART_SUMMARIES[chunk['part']]} | {chunk['pages']} |")
+            detail.append(f"### [{title}]({link})")
             entries = []
-        sections = [f"[{plain(m[2])}]({href}#{m[1]})" for m in SECTION.finditer(chunk["content"])
+        sections = [f"[{plain(m[2])}]({link}#{m[1]})" for m in SECTION.finditer(chunk["content"])
                     if m[0].split("\n")[-1].startswith("### ")]
         if chunk["pages"] == 1:
             entries.extend("- " + section for section in sections)
         else:
-            entry = f"- **[Page {chunk['page']}]({href})**"
+            entry = f"- **[Page {chunk['page']}]({link})**"
             if chunk["page"] > 1 and plain(chunk["heading"]) not in "".join(sections[:1]):
                 entry += f" · from *{plain(chunk['heading'])}*"
             entries.append(entry)
@@ -462,19 +496,16 @@ def chapter_files(book):
         if chunk["page"] == chunk["pages"] and entries:
             detail.append("\n".join(entries))
     index.extend(["\n".join(overview), "## Sections", *detail])
-    counts = {}
-    for name, _, _ in PAYLOAD.findall(tail):
-        counts[name.split("/")[0]] = counts.get(name.split("/")[0], 0) + 1
     index.extend([
         "## Embedded sources and certificates",
-        "The programs, data and proof files that the monograph cites. There are 76 files, grouped by "
-        "directory, each with its SHA-256 digest.",
-        "| Source directory | Files |\n|---|---:|\n"
-        + "\n".join(f"| [`{page.stem}/`](sources/{page.name}) | {counts[page.stem]} |" for page in pages),
+        "The programs, data and proof files that the monograph cites: 76 files, each with its SHA-256 digest.",
+        "| Page | Original directories | Files |\n|---|---|---:|\n"
+        + "\n".join(f"| [{title}](master/{stem}.md) | {', '.join(f'`{g}/`' for g in groups)} | {source_counts[stem]} |"
+                    for stem, title, groups in SOURCE_PAGES),
         "## Single-file edition",
         "The whole monograph is also kept as one Markdown file, from which these pages are generated. "
         "It is too large for GitHub to preview. "
-        "[About the single-file edition](single-file/README.md)",
+        "[About the single-file edition](master/README.md)",
     ])
     result[READER / "README.md"] = "\n\n".join(index) + "\n"
     return result
@@ -506,11 +537,21 @@ def main():
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(content, encoding="utf-8", newline="\n")
         elif not path.is_file() or path.read_text(encoding="utf-8") != content:
-            raise ValueError(f"Chapter edition differs at {path.name}; run with --write-reader")
-    if set(CHAPTERS.glob("*.md")) != {p for p in files if p.parent == CHAPTERS}:
-        raise ValueError("Unexpected or missing chapter file in the reader")
-    if set((READER / "sources").glob("*.md")) != {p for p in files if p.parent.name == "sources"}:
-        raise ValueError("Unexpected or missing source page in the reader")
+            raise ValueError(f"Generated page differs at {path.relative_to(ROOT)}; run with --write-reader")
+    part_pages = {p for p in files if PARTS_DIR in p.parents}
+    source_files = {p for p in files if p.parent == MASTER.parent}
+    if set(PARTS_DIR.rglob("*")) - {p.parent for p in part_pages} != part_pages:
+        raise ValueError("Unexpected or missing page under the monograph parts")
+    if set(MASTER.parent.glob("sources-*.md")) != source_files:
+        raise ValueError("Unexpected or missing source page beside the master")
+    if set(READER.iterdir()) != {READER / "README.md", READER / "verification.md", PARTS_DIR, MASTER.parent}:
+        raise ValueError("Unexpected entry in docs/monograph")
+    from check_markdown import inspect
+    for path in sorted(part_pages):
+        count = inspect(files[path], path.relative_to(ROOT))[1]
+        if count > MAX_FORMULAS_PER_PAGE:
+            raise ValueError(f"{path.relative_to(ROOT)} has {count} formulas, above the "
+                             f"{MAX_FORMULAS_PER_PAGE} that GitHub is known to render on one page")
     root = ROOT / "research" / "replays"
     catalog = replay_catalog(root)
     reports = ROOT / "research" / "reports"
@@ -532,9 +573,7 @@ def main():
             raise ValueError("A replay group still publishes a prose document outside Markdown")
     verify_files(reports, report_files)
     subprocess.run([sys.executable, "-B", str(ROOT / "scripts" / "check_markdown.py")], check=True)
-    chapter_count = sum(path.parent == CHAPTERS for path in files)
-    source_count = sum(path.parent.name == "sources" for path in files)
-    print(f"Verified {chapter_count} readable chapters, {source_count} source appendix pages, "
+    print(f"Verified {len(part_pages)} monograph pages in {len(PARTS)} parts, {len(source_files)} source pages, "
           f"{sum(len(g['files']) for g in catalog.values())} "
           f"replay files in {len(catalog)} groups and {len(report_files)} research reports.")
     if args.run_replays:
