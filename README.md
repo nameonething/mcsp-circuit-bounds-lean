@@ -38,67 +38,51 @@ This project works on that question from two directions:
 
 ## What we formalized and proved
 
-### ✅ Formalized in Lean
+Each result is labeled **Lean** (checked by the Lean kernel), **written** (proved on paper only), **computed** (a finite check you can [re-run](research/README.md#reproduction)) or **open**. The library has no formal notion of polynomial time, so anything about P, NP or polynomial-time reductions is written, even where Lean checks its lemmas.
 
-Every statement in this section is checked by the Lean kernel. Circuits are unrestricted: all sixteen two-input gates (the full binary basis $`B_2`$), free negations and unbounded fan-out.
+Circuits are unrestricted: all sixteen two-input gates (the full binary basis $`B_2`$), free negations and unbounded fan-out. `C(f)` is the least number of gates computing `f`.
 
-**A ladder of circuit lower bounds.** Each rung is proved for a class of functions.
+### The three main contributions
 
-```mermaid
-flowchart LR
-    A["<b>2n + t − 2</b><br/>functions passing the<br/>affine pair test"] --> B["<b>2n + ⌊n/2⌋ − 7</b><br/>inverse-trace family<br/><i>conditional</i>"] --> C["<b>3n − 4d + 1</b><br/>affine dispersers"] --> D["<b>3.05n</b><br/>quadratic dispersers"]
-```
+The first formalizes a known method. The other two are results of the monograph.
 
-The second rung assumes a Kloosterman bound. Dispersers with the required parameters are shown to exist by counting. No explicit family is constructed.
+**1. A machine-checked `3.05n` circuit lower bound** (Lean)
 
-**Exact answers for concrete functions**
+Let `f` on `n` inputs be a *quadratic disperser*: non-constant on every common zero set of at most `K` quadratic polynomials that has at least `s` points. If `102n + 50 ≤ 50K`, `s ≥ 1` and `4s ≤ 2^t`, then `C(f) ≥ 3.05n - 5.1t`. Equations `ab + c = 0` with affine `a`, `b`, `c` suffice. Lean also proves by counting that such functions exist for `K(n² + n + 1) + 1 < s ≤ 2^n`, which allows `t = O(log n)`. No explicit family is constructed.
 
-| Function | Result |
+The method is Golovnev and Kulikov’s weighted gate elimination. The contribution is a complete formal proof of a bound of the strongest known kind, linear in `n`. Larger constants are published for explicit functions and are not formalized here. [Scope](McspLean/README.md#quadratic-dispersers) · [Lean](McspLean/WeightedQuadElim.lean) · [Context](docs/monograph/parts/00-introduction.md#model-difficulty)
+
+**2. A graph encoding with exact costs, and a cutoff theorem equivalent to P = NP** (Lean for the costs, written for the theorem)
+
+A fixed construction writes a graph `G` as a truth table `T_G`. Its *rectangle cost* is the least number of all-ones blocks, each a set of rows times a set of columns, that cover its ones. Lean proves that on a triangle-free graph with `m` edges and minimum vertex cover `τ` this cost is exactly `m + τ`. Gates count differently: a 32-edge matching needs exactly 64 rectangles and exactly 11 gates.
+
+The written theorem considers a polynomial-time rule giving, for every triangle-free graph of maximum degree three and every budget `k`, a cutoff `s` with `τ(G) ≤ k` exactly when `C(T_G) ≤ s`. Such a rule exists if and only if P = NP, even restricted to connected cubic graphs. Lean checks only that proof’s arithmetic and gadget lemmas. The table is easy to write, so the difficulty lies in the cutoff. This is about one construction, not NP-hardness of MCSP. [Ledger](docs/monograph/verification.md#all-budgets-cutoff) · [Proof](research/replays/hard-restrictions/edge-numbered-writer.md) · [Lean](McspLean/TaggedRectangles.lean)
+
+**3. A conditional reduction from SAT to one MCSP instance** (written)
+
+Under four unproved assumptions, a deterministic polynomial-time algorithm maps each formula to one fully written table `T` and one cutoff `s`, with `C(T) ≤ s` if the formula is satisfiable and `C(T) > hs` if not, for any fixed `h ≥ 1`. The assumptions are a locally accessible hard key, an independent hard hitting word, a one-bit-stretch generator exponentially secure against nondeterministic tests, and a compact non-interactive witness-indistinguishable proof. Part 2 states each one precisely. This is the output format Levin’s question asks for. [Part 2](docs/monograph/parts/02-conditional-reduction/page-1.md#records-conditional-reduction)
+
+### Further results
+
+| Result | Label |
 |---|---|
-| Ascon S-box (NIST SP 800-232) | Multiplicative complexity exactly 5 |
-| Inner product on $n=2m$ inputs | Exactly $n-1$ gates |
-| 18-bit inverse trace | At least 38 gates |
-| Seven-input `witness7` | At least 12 gates |
-| AND with one fresh input | Adds exactly one gate to any nonconstant function |
+| `C(f) ≥ 2n + t - 2` when `t + 2 ≤ n` and `f` passes the affine pair test `R_t`, a condition on all affine subspaces of codimension up to `t`. Formalizes Demenkov–Kulikov gate elimination. [Scope](McspLean/README.md#affine-pair-test) | Lean |
+| `C(f) ≥ 3n - 4d + 1` for *affine dispersers*, non-constant on every `d`-dimensional affine subspace. For small `d`, existence is by counting only. [Scope](McspLean/README.md#affine-dispersers) | Lean |
+| Inverse trace, the field trace of `1/x`: at least `2n + ⌊n/2⌋ - 7` gates for `n ≥ 10` under an assumed Kloosterman-sum bound, and at least 38 gates at `n = 18` unconditionally. [Scope](McspLean/README.md#inverse-trace-family) | Lean (first conditional) |
+| Ascon S-box: *multiplicative complexity*, the least number of non-linear gates with XOR free, is exactly 5. [Scope](McspLean/README.md#ascon) | Lean |
+| Limits on exact 3-SAT reductions of restricted shape: local, low degree or rank, uniform parameters. No running time is modelled, and the local limit assumes a size bound on one unsatisfiable image. [Scope](McspLean/README.md#mcsp-barriers) | Lean |
+| An exact MCSP decider for explicit tables, and Shannon’s counting lower bound. [Modules](McspLean/README.md#module-reference-27-module-milestone) | Lean |
+| Möbius ladder on 32 vertices: vertex cover 17, rectangle cost 65, between 13 and 52 gates. [Ledger](docs/monograph/verification.md#mobius-ladder) | Lean, computed |
+| Eight-data multiplexer over AND, OR and free negations: exactly 21 gates, with exact sizes of all 6,561 restrictions. [Ledger](docs/monograph/verification.md#eight-data-multiplexer) | Written, computed |
 
-**The circuit model itself**
+Every other result, with its label: [verification ledger](docs/monograph/verification.md#status-at-a-glance) · [circuit-library scope notes](McspLean/README.md#scope-of-each-result)
 
-- A verified exact decider for MCSP on explicit tables.
-- Shannon’s exponential lower bound, by counting circuits.
-- Partial and multi-output variants of the problem.
+### Still open
 
-**Limits on reductions to MCSP**
-
-- No local reduction from 3-SAT exists in a stated parameter regime, under a hypothesis on the size of one unsatisfiable image. The proof uses PPZ coding.
-- Degree, rank and set-disjointness barriers for reductions that read the whole formula.
-- A two-sided counting dichotomy for uniform-parameter reductions.
-
-**Graph encodings with exact minima**
-
-- On a triangle-free graph with `m` edges and minimum vertex cover `τ`, the tagged incidence table has rectangle cost exactly `m + τ`.
-- On a matching of `2^r` edges, the circuit cost is exactly `2r + 1` gates and the rectangle cost exactly `2^(r+1)`.
-- For the 32-vertex Möbius ladder: minimum vertex cover 17, minimum rectangle cover 65, and between 13 and 52 gates.
-
-Hypotheses, declaration names and caveats: [circuit-library results](McspLean/README.md#scope-of-each-result) · [graph-encoding results](docs/monograph/verification.md#status-at-a-glance)
-
-### 📝 Proved in writing
-
-These have complete written proofs in the monograph. Lean checks supporting lemmas for some of them, but not the main statements. The library has no formal notion of polynomial time.
-
-- **A cutoff theorem equivalent to P = NP.** For the tagged graph table, a polynomial-time exact cutoff at every cover budget exists if and only if P = NP. This holds even on connected triangle-free cubic graphs. [Part 9](docs/monograph/parts/09-current-results.md)
-- **A conditional reduction from SAT to one MCSP instance.** One explicit truth table and one cutoff, under four stated hardness and proof-system assumptions. [Part 2](docs/monograph/parts/02-conditional-reduction/page-1.md)
-- **The exact size of the eight-data multiplexer** over AND and OR gates with free negations, with every one of its 6,561 restrictions, by written proof and exhaustive computation. [Reports](research/README.md)
-
-### 🔁 Checked by computation
-
-Fourteen replay suites and ten LRAT certificates reproduce the finite checks that the monograph cites. Their inputs are pinned by hash. [How to run them](research/README.md#reproduction)
-
-### ❓ Still open
-
-- Levin’s question: unconditional NP-hardness of MCSP under deterministic many-one reductions.
-- The same cutoff question at a single square-root budget, for an unrestricted cutoff.
-- An explicit family of quadratic dispersers at the parameters the 3.05n bound needs.
-- Whether a six-input function passes the full affine pair test.
+- **Levin’s question:** unconditional NP-hardness of MCSP under deterministic many-one reductions.
+- An explicit family of quadratic dispersers at the parameters the `3.05n` bound needs.
+- The cutoff question at one square-root budget, for a different graph encoding. [Ledger](docs/monograph/verification.md#polynomial-hadamard)
+- Whether a six-input function passes the affine pair test `R_0`.
 
 [All open proof obligations](docs/monograph/parts/11-open-problems.md)
 
