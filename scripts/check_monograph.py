@@ -49,6 +49,17 @@ SOURCE_PAGES = (
     ("rounds-9-12", "Rounds 9 to 12", ("round9", "round10", "round11", "round12")),
     ("rank-two-lean", "The rank-two Lean patch", ("ranklean",)),
 )
+# How the contents page groups the parts. Pages still follow one another in
+# the numbered order above.
+PART_GROUPS = (
+    ("Main text", "The question, the constructions, the results and what remains open.",
+     ("model", "records", "writers", "selection", "questions", "quad", "record", "current-results", "open")),
+    ("Background", "An earlier monograph reproduced in full and a review of a related Lean project. "
+                   "The main text cites both for specific results.",
+     ("foundations", "pnp")),
+    ("Appendices", "The research reports, the replay record and, further down this page, the embedded source files.",
+     ("supplements", "verification")),
+)
 # One line per part for the contents page.
 PART_SUMMARIES = {
     "model": "Levin’s question, the circuit model, and a map of where the main proofs lead.",
@@ -66,7 +77,7 @@ PART_SUMMARIES = {
     "record": "An attempt to improve the affine gate-elimination coefficient, and why the potential studied "
               "stops at four.",
     "pnp": "A review of the joshlf/pnp Lean project and what it adds.",
-    "current-results": "The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer "
+    "current-results": "The tagged graph-cutoff theorem, exact matching and multiplexer "
                        "minima, and the later graph, grammar and hard-output results.",
     "supplements": "Sixteen research reports, each a standalone study with its own finite checks.",
     "open": "What the proofs supply for each outstanding problem, and what would resolve it.",
@@ -339,6 +350,7 @@ def monograph_files(chunks, payloads):
     def href(path):
         return path.relative_to(READER).as_posix()
     first = {chunk["part"]: href(chunk["path"]) for chunk in chunks if chunk["page"] == 1}
+    titles = {chunk["part"]: plain(chunk["title"]) for chunk in chunks}
     index = [
         GENERATED.strip(),
         "# Levin’s question and the Minimum Circuit Size Problem",
@@ -349,7 +361,7 @@ def monograph_files(chunks, payloads):
         "| New here? Read these first | |\n|---|---|\n"
         f"| [The question and the circuit model]({first['model']}) | "
         "Levin’s question in plain terms, why it is hard and what this monograph does. |\n"
-        f"| [What the later proofs settle]({first['current-results']}) | "
+        f"| [{titles['current-results']}]({first['current-results']}) | "
         "The graph-cutoff theorem, its hypotheses and the matching example. |\n"
         "| [Verification ledger](verification.md) | "
         "Which claims have a Lean proof, a written proof, a finite check, or remain open. |\n"
@@ -357,13 +369,13 @@ def monograph_files(chunks, payloads):
         "What would resolve each outstanding question. |",
         "## Contents",
     ]
-    overview = ["| Part | What it covers | Pages |", "|---|---|---:|"]
+    overview = {}
     detail = []
     for chunk in chunks:
         link = href(chunk["path"])
         if chunk["page"] == 1:
             title = re.sub(r"^(Part \d+)\.", r"\1 ·", chunk["title"])
-            overview.append(f"| [{title}]({link}) | {PART_SUMMARIES[chunk['part']]} | {chunk['pages']} |")
+            overview[chunk["part"]] = f"| [{title}]({link}) | {PART_SUMMARIES[chunk['part']]} | {chunk['pages']} |"
             detail.append(f"### [{title}]({link})")
             entries = []
         sections = [f"[{plain(m[2])}]({link}#{m[1]})" for m in SECTION.finditer(chunk["body"])
@@ -378,7 +390,12 @@ def monograph_files(chunks, payloads):
             entries.extend("  - " + section for section in sections)
         if chunk["page"] == chunk["pages"] and entries:
             detail.append("\n".join(entries))
-    index.extend(["\n".join(overview), "## Sections", *detail])
+    if sorted(part for _, _, parts in PART_GROUPS for part in parts) != sorted(overview):
+        raise ValueError("PART_GROUPS must place every part in exactly one group")
+    for name, note, parts in PART_GROUPS:
+        index.extend([f"### {name}", note,
+                      "| Part | What it covers | Pages |\n|---|---|---:|\n" + "\n".join(overview[p] for p in parts)])
+    index.extend(["## Sections", "Every section of every part, in reading order.", *detail])
     counts = {stem: sum(name.split("/")[0] in groups for name in payloads) for stem, _, groups in SOURCE_PAGES}
     index.extend([
         "## Embedded sources and certificates",

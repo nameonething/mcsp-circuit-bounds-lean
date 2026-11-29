@@ -1,6 +1,6 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← Complete research supplements](10-research-reports.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Verification, sources and executable replay →](12-replay-and-sources.md)
+[← Research reports](10-research-reports.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Replay record, driver and sources →](12-replay-and-sources.md)
 
 <!-- navigation:end -->
 
@@ -26,6 +26,6 @@ For Levin’s question, the remaining logical gap is already visible on a single
 
 ---
 
-[← Complete research supplements](10-research-reports.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Verification, sources and executable replay →](12-replay-and-sources.md)
+[← Research reports](10-research-reports.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Replay record, driver and sources →](12-replay-and-sources.md)
 
 <!-- navigation:end -->

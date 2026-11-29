@@ -31,6 +31,22 @@ Each row pairs the reports on one question with the program that replays its fin
 | Original hard NO outputs, substring equality, graph rigidity, and the tagged table | [Hard restrictions for ordinary MCSP](reports/Hard-restrictions-for-ordinary-MCSP.md) · [Isolated signed labelings](proofs/signed-isolation.md) | [Hard restrictions](replays/hard-restrictions/run_checks.py) · [Möbius gate lists](replays/mobius-ladder/verify.py) |
 | Connected triangle-free cubic graphs at all budgets | [Exact cover prices, numbering, and pruning proof](replays/connected-edge-grids/connected-cubic.md) | [Build grids, compute covers, and evaluate the gates](replays/connected-edge-grids/check_connected.py) |
 
+## Written proofs
+
+The proofs that Lean does not check are Markdown files, most of them kept beside the programs that test them.
+
+| Result | Proof |
+|---|---|
+| Exact cutoff for the tagged table at every cover budget iff P = NP | [Edge-numbered writer](replays/hard-restrictions/edge-numbered-writer.md) · [Independent proof](replays/hard-restrictions/independent-proof.md) |
+| The same equivalence on connected triangle-free cubic graphs | [Connected cubic graphs](replays/connected-edge-grids/connected-cubic.md) |
+| Isolated signed labelings | [Signed isolation](proofs/signed-isolation.md) · [First-order signed rigidity](replays/hard-restrictions/first-order-signed-rigidity.md) |
+| Grammar factors and order reversal | [Grammar overlap](replays/hard-restrictions/grammar-overlap.md) |
+| A verified cover from a public forward evaluator | [Alternating recovery](replays/hard-restrictions/alternating-recovery.md) · [Symmetric recovery](replays/hard-restrictions/symmetric-recovery.md) |
+| Conditional generators of hard NO outputs | [Assumption and generator](replays/hard-restrictions/hard-no-generators.md) · [Universal sequence](replays/hard-restrictions/universal-sequence.md) |
+| Exact eight-data multiplexer | [Census and proof](replays/masked-keys/README.md) |
+
+The [verification ledger](../docs/monograph/verification.md) states, claim by claim, which parts are Lean theorems, which are written proofs and which are finite checks.
+
 ## Hashes and provenance
 
 The statements, tables, diagrams and citations of the sixteen reports come from the original authoring text and layout data. [Edition inventory and source hashes](reports/index.json)
@@ -39,7 +55,7 @@ The replay catalog records each filename and SHA-256 digest. For archive-derived
 
 ## Reproduction
 
-Run the following at repository root. The first command checks the manuscript, chapter edition and manifests. The next two show the connected graph and the independent 52-gate example. The LRAT command reconstructs each DIMACS formula and checks the corresponding certificate with the pinned Lean standard library. [LRAT families, provenance and action counts](lrat/README.md)
+Run the following at repository root. The first command checks the monograph pages and the manifests. The next two show the connected graph and the independent 52-gate example. The LRAT command reconstructs each DIMACS formula and checks the corresponding certificate with the pinned Lean standard library. [LRAT families, provenance and action counts](lrat/README.md)
 
 ~~~sh
 python scripts/check_monograph.py

@@ -9,29 +9,49 @@ Every page renders on GitHub and links to the previous and the next one.
 | New here? Read these first | |
 |---|---|
 | [The question and the circuit model](parts/00-introduction.md) | Levin’s question in plain terms, why it is hard and what this monograph does. |
-| [What the later proofs settle](parts/09-current-results.md) | The graph-cutoff theorem, its hypotheses and the matching example. |
+| [The newest results](parts/09-current-results.md) | The graph-cutoff theorem, its hypotheses and the matching example. |
 | [Verification ledger](verification.md) | Which claims have a Lean proof, a written proof, a finite check, or remain open. |
 | [Open proof obligations](parts/11-open-problems.md) | What would resolve each outstanding question. |
 
 ## Contents
 
+### Main text
+
+The question, the constructions, the results and what remains open.
+
 | Part | What it covers | Pages |
 |---|---|---:|
 | [The question, the circuit model and the main implications](parts/00-introduction.md) | Levin’s question, the circuit model, and a map of where the main proofs lead. | 1 |
-| [Part 1 · The starting monograph and the formal circuit model](parts/01-foundations/page-1.md) | The earlier monograph, Revision 5, in full, with the public Lean library and the first results on completion and separated gates. | 5 |
 | [Part 2 · A conditional reduction to one ordinary MCSP instance](parts/02-conditional-reduction/page-1.md) | A deterministic polynomial-time reduction from SAT to one ordinary MCSP instance under stated assumptions, and the limits of that construction. | 4 |
 | [Part 3 · Partial tables, total writers and unrestricted sharing](parts/03-partial-tables-and-writers/page-1.md) | Completing partial truth tables, what a writer of a total table can hide, and the cost of unrestricted gate sharing. | 7 |
 | [Part 4 · Graph encodings, equality of minima and SAT self-reduction](parts/04-graph-encodings/page-1.md) | Graph encodings of SAT, constructions whose circuit minima coincide, and self-reduction. | 3 |
 | [Part 5 · Alternative questions about hardness and exact synthesis](parts/05-alternative-questions/page-1.md) | Other forms of the question: which evidence of hardness can be checked, and exact synthesis in restricted settings. | 3 |
 | [Part 6 · Quadratic varieties, finite witnesses and explicit extraction](parts/06-quadratic-varieties/page-1.md) | The quadratic varieties behind the weighted gate-elimination bound: obstructions, extractors and exact small cases. | 5 |
 | [Part 7 · The affine record attempt](parts/07-affine-record.md) | An attempt to improve the affine gate-elimination coefficient, and why the potential studied stops at four. | 1 |
-| [Part 8 · What joshlf/pnp contributes](parts/08-joshlf-pnp/page-1.md) | A review of the joshlf/pnp Lean project and what it adds. | 2 |
-| [Part 9 · What the later proofs settle](parts/09-current-results.md) | The newest results: the tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar and hard-output results. | 1 |
-| [Part 10 · Complete research supplements](parts/10-research-reports.md) | Sixteen research reports, each a standalone study with its own finite checks. | 1 |
+| [Part 9 · The newest results](parts/09-current-results.md) | The tagged graph-cutoff theorem, exact matching and multiplexer minima, and the later graph, grammar and hard-output results. | 1 |
 | [Open proof obligations](parts/11-open-problems.md) | What the proofs supply for each outstanding problem, and what would resolve it. | 1 |
-| [Verification, sources and executable replay](parts/12-replay-and-sources.md) | How the finite checks were run, and the driver that replays them. | 1 |
+
+### Background
+
+An earlier monograph reproduced in full and a review of a related Lean project. The main text cites both for specific results.
+
+| Part | What it covers | Pages |
+|---|---|---:|
+| [Part 1 · Background: the earlier monograph and the formal circuit model](parts/01-foundations/page-1.md) | The earlier monograph, Revision 5, in full, with the public Lean library and the first results on completion and separated gates. | 5 |
+| [Part 8 · Related Lean work: the joshlf/pnp project](parts/08-joshlf-pnp/page-1.md) | A review of the joshlf/pnp Lean project and what it adds. | 2 |
+
+### Appendices
+
+The research reports, the replay record and, further down this page, the embedded source files.
+
+| Part | What it covers | Pages |
+|---|---|---:|
+| [Part 10 · Research reports](parts/10-research-reports.md) | Sixteen research reports, each a standalone study with its own finite checks. | 1 |
+| [Replay record, driver and sources](parts/12-replay-and-sources.md) | How the finite checks were run, and the driver that replays them. | 1 |
 
 ## Sections
+
+Every section of every part, in reading order.
 
 ### [The question, the circuit model and the main implications](parts/00-introduction.md)
 
@@ -44,7 +64,7 @@ Every page renders on GitHub and links to the previous and the next one.
 - [Seed selection and entropy](parts/00-introduction.md#model-seed-selection)
 - [Selected finite benchmarks](parts/00-introduction.md#model-finite-benchmarks)
 
-### [Part 1 · The starting monograph and the formal circuit model](parts/01-foundations/page-1.md)
+### [Part 1 · Background: the earlier monograph and the formal circuit model](parts/01-foundations/page-1.md)
 
 - **[Page 1](parts/01-foundations/page-1.md)**
   - [1.1 Revision 5 of the supplied research monograph](parts/01-foundations/page-1.md#rev5)
@@ -212,7 +232,7 @@ Every page renders on GitHub and links to the previous and the next one.
 - [7.3 How many errors must a circuit below the four-n bound make?](parts/07-affine-record.md#record-erroramplification)
 - [7.4 Which overlapping promises preserve an affine flat?](parts/07-affine-record.md#record-signedpromises)
 
-### [Part 8 · What joshlf/pnp contributes](parts/08-joshlf-pnp/page-1.md)
+### [Part 8 · Related Lean work: the joshlf/pnp project](parts/08-joshlf-pnp/page-1.md)
 
 - **[Page 1](parts/08-joshlf-pnp/page-1.md)**
   - [8.1 The ordering-principle update and an ordinary circuit for clause selection](parts/08-joshlf-pnp/page-1.md#pnp-orderingupdate)
@@ -233,7 +253,7 @@ Every page renders on GitHub and links to the previous and the next one.
   - [8.15 What the new proof-complexity modules give MCSP](parts/08-joshlf-pnp/page-2.md#pnp-proofbarriers)
   - [8.16 What transfers from joshlf/pnp](parts/08-joshlf-pnp/page-2.md#pnp-currentrevision)
 
-### [Part 9 · What the later proofs settle](parts/09-current-results.md)
+### [Part 9 · The newest results](parts/09-current-results.md)
 
 - [9.1 The same table measured in rectangles and in gates](parts/09-current-results.md#tagged-minima)
 - [9.2 A cutoff for all labeled graphs and budgets](parts/09-current-results.md#tagged-cutoff-proof)
@@ -241,11 +261,11 @@ Every page renders on GitHub and links to the previous and the next one.
 - [9.4 Exact synthesis, records and compressed inputs](parts/09-current-results.md#current-synthesis)
 - [9.5 Hard original outputs, grammar tables and graph symmetries](parts/09-current-results.md#current-restrictions)
 
-### [Part 10 · Complete research supplements](parts/10-research-reports.md)
+### [Part 10 · Research reports](parts/10-research-reports.md)
 
 ### [Open proof obligations](parts/11-open-problems.md)
 
-### [Verification, sources and executable replay](parts/12-replay-and-sources.md)
+### [Replay record, driver and sources](parts/12-replay-and-sources.md)
 
 - [Replay driver](parts/12-replay-and-sources.md#replay-driver)
 

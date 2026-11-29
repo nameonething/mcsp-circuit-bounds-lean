@@ -1,8 +1,8 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← Page 1](page-1.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 2 of 2 · [What the later proofs settle →](../09-current-results.md)
+[← Page 1](page-1.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 2 of 2 · [The newest results →](../09-current-results.md)
 
-# Part 8. What joshlf/pnp contributes
+# Part 8. Related Lean work: the joshlf/pnp project
 
 <!-- navigation:end -->
 
@@ -295,6 +295,6 @@ For an independent Git-object check, run `python check_pinned.py PATH_TO_CLONE` 
 
 ---
 
-[← Page 1](page-1.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 2 of 2 · [What the later proofs settle →](../09-current-results.md)
+[← Page 1](page-1.md) · [Contents](../../README.md) · [Verification ledger](../../verification.md) · Page 2 of 2 · [The newest results →](../09-current-results.md)
 
 <!-- navigation:end -->

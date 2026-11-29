@@ -176,7 +176,13 @@ def audit_published_counts(repo_root: pathlib.Path, modules: int, theorems: int)
     if stated != (modules, sum(listed), *listed):
         raise ValueError(f"The verification ledger states {stated}; this checkout has "
                          f"{(modules, sum(listed), *listed)} (modules, audited declarations, then each audit list)")
-    print("The counts published in README.md and the verification ledger match this checkout.")
+    reference = (repo_root / "McspLean" / "README.md").read_text(encoding="utf-8")
+    unlisted = sorted(path.stem for path in (repo_root / "McspLean").glob("*.lean")
+                      if f"]({path.name})" not in reference)
+    if unlisted:
+        raise ValueError(f"McspLean/README.md does not list these modules: {unlisted}")
+    print("The counts published in README.md and the verification ledger match this checkout, "
+          "and the library reference lists every McspLean module.")
 
 
 def audit_axioms(repo_root: pathlib.Path, lake_bin: str, audit: str, seen: set[str]) -> list[str]:

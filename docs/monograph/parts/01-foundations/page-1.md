@@ -6,7 +6,7 @@
 
 <a id="foundations"></a>
 
-# Part 1. The starting monograph and the formal circuit model
+# Part 1. Background: the earlier monograph and the formal circuit model
 
 Revision 5 establishes the truth-table model, the motivating graph constructions, the original encrypted records and the 14-input synthesis benchmark. Its open questions are dated. Later results in this volume refer to the exact writer, input order and cutoff named in each statement.
 

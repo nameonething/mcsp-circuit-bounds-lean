@@ -6,7 +6,7 @@
 
 <a id="pnp"></a>
 
-# Part 8. What joshlf/pnp contributes
+# Part 8. Related Lean work: the joshlf/pnp project
 
 The applicable lemmas concern the full binary basis, ordinary circuit descriptions and proof interpolation. Several superficially similar claims change the basis, use a different quantity or carry a range-avoidance hypothesis. The pinned audits and counterexamples state what can transfer.
 

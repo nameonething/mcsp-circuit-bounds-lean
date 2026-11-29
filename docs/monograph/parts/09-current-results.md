@@ -1,12 +1,12 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← What joshlf/pnp contributes, page 2](08-joshlf-pnp/page-2.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Complete research supplements →](10-research-reports.md)
+[← Related Lean work: the joshlf/pnp project, page 2](08-joshlf-pnp/page-2.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Research reports →](10-research-reports.md)
 
 <!-- navigation:end -->
 
 <a id="current-results"></a>
 
-# Part 9. What the later proofs settle
+# Part 9. The newest results
 
 The tagged edge-incidence table has an exact rectangle cost on every finite simple triangle-free graph. The same table, minimized over ordinary binary circuits, admits a polynomial-time label-dependent cutoff for every cover budget if and only if $\mathrm P=\mathrm{NP}$. The proof already works on connected triangle-free cubic graphs when unused edge codes have value zero. These statements measure different things. For a matching on 32 edges the two exact answers are **64 rectangles and 11 gates**. The two matching minima and the general rectangle identity have Lean proofs. The all-budgets complexity theorem has a written proof with several of its finite steps checked in Lean. [Verification ledger](../verification.md)
 
@@ -93,6 +93,6 @@ For alternating cover recovery, Lean also checks the public dictionary construct
 
 ---
 
-[← What joshlf/pnp contributes, page 2](08-joshlf-pnp/page-2.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Complete research supplements →](10-research-reports.md)
+[← Related Lean work: the joshlf/pnp project, page 2](08-joshlf-pnp/page-2.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Research reports →](10-research-reports.md)
 
 <!-- navigation:end -->

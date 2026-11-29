@@ -1,6 +1,6 @@
 # Verification ledger
 
-The repository builds two zero-external-dependency libraries with Lean 4.36.0. The table specifies the part of each result that a reader can check. The claims about polynomial-time reductions quantify over algorithms and their running times. Their proofs appear in the manuscript and research notes. [Current chapter](parts/09-current-results.md) · [Reproducible research](../../research/README.md)
+The repository builds two zero-external-dependency libraries with Lean 4.36.0. The table specifies the part of each result that a reader can check. The claims about polynomial-time reductions quantify over algorithms and their running times. Their proofs appear in the manuscript and research notes. [Current results](parts/09-current-results.md) · [Reproducible research](../../research/README.md)
 
 ## Status at a glance
 
@@ -19,6 +19,20 @@ The repository builds two zero-external-dependency libraries with Lean 4.36.0. T
 | [Exact eight-data multiplexer and cofactor spectrum](#eight-data-multiplexer) | Written proof and finite exhaustive computation |
 | [Earlier formal development and quadratic-variety certificates](#earlier-development) | Lean theorems · Ten LRAT checks |
 | [One ordinary explicit table and cutoff for SAT](#one-table-for-sat) | Open unconditionally |
+
+The circuit-library results have their own scope notes in the [`McspLean` reference](../../McspLean/README.md#scope-of-each-result).
+
+| Circuit-library result | Status |
+|---|---|
+| [$`3.05n`$ (`61/20 n`) lower bound for quadratic dispersers & fixed-potential ceiling](../../McspLean/README.md#quadratic-dispersers) | Unconditionally proved |
+| [Existential $3.05n - O(\log n)$ hardness & Hamming-ball robustness](../../McspLean/README.md#existential-hardness) | Unconditionally proved *(existence by counting; non-explicit)* |
+| [$`3n - 4d + 1`$ & $3n - 2d - 1$ lower bounds for affine / period-free dispersers](../../McspLean/README.md#affine-dispersers) | Unconditionally proved |
+| [Reed–Muller rank certificates for $`R_t`$ and affine dispersion](../../McspLean/README.md#reed-muller-certificates) | Certificate soundness |
+| [18-bit inverse trace over the full binary basis](../../McspLean/README.md#inverse-trace-18) | Unconditionally proved |
+| [Inverse-trace family bound $`2n + \lfloor n/2 \rfloor - 7`$](../../McspLean/README.md#inverse-trace-family) | Conditional on the ordinary Kloosterman bound |
+| [Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary](../../McspLean/README.md#affine-pair-test) | Lean theorems, with the six-input exclusion open |
+| [NIST SP 800-232 Ascon 5-bit S-box multiplicative complexity = 5](../../McspLean/README.md#ascon) | Unconditionally proved |
+| [Partial multi-output $`B_2`$-MCSP & structural barriers for reductions to Explicit Total $`B_2`$-MCSP](../../McspLean/README.md#mcsp-barriers) | Proved as stated; no complexity classes formalized |
 
 ## The claims in detail
 
@@ -146,7 +160,7 @@ python -B research/lrat/replay.py
 
 Run `python scripts/check_monograph.py --run-replays` to execute every portable replay on a temporary copy. Some reports also give independent native enumerations. [Programs and requirements](../../research/README.md)
 
-The publication check scans every Markdown page for broken local links, missing anchors and malformed equations. The rendering audit also compared formulas with GitHub’s Markdown output and tested each distinct formula in GitHub’s math renderer. Chapter filenames and section anchors stay fixed when an equation changes. The browser edition includes the 76 original source files grouped by directory. [Chapters and source appendix](README.md)
+The publication check scans every Markdown page for broken local links, missing anchors and malformed equations. The rendering audit also compared formulas with GitHub’s Markdown output and tested each distinct formula in GitHub’s math renderer. Page paths and section anchors stay fixed when an equation changes. The 76 original source files are published on four source pages. [Contents and source pages](README.md)
 
 The trust audit scanned 73 Lean modules for proof escapes and checked the axiom dependencies of 456 distinct named declarations. The core list contributed 100, the archival list 290, and the continuation list 66. Every dependency was among Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`. To replay the compiled declarations independently, run `lake env leanchecker --fresh Monograph` and `lake env leanchecker --fresh McspLean` after building. [Core audit](../../scripts/AuditAxioms.lean) · [Archival audit](../../scripts/AuditMonographLegacy.lean) · [Continuation audit](../../scripts/AuditMonograph.lean)
 

@@ -1,14 +1,14 @@
 <!-- navigation:start (written by scripts/check_monograph.py --write-reader) -->
 
-[← What the later proofs settle](09-current-results.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Open proof obligations →](11-open-problems.md)
+[← The newest results](09-current-results.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Open proof obligations →](11-open-problems.md)
 
 <!-- navigation:end -->
 
 <a id="supplements"></a>
 
-# Part 10. Complete research supplements
+# Part 10. Research reports
 
-The sixteen reports retain the arguments, tables and source citations of the original studies. Each is also available as a standalone Markdown file. [Research index](../../../research/README.md)
+The sixteen reports retain the arguments, tables and source citations of the original studies. Each is a standalone Markdown file. [Research index](../../../research/README.md)
 
 <!-- report-table:start (written by scripts/check_monograph.py --write-reader) -->
 | | Report | Sections | Finite checks |
@@ -35,6 +35,6 @@ The sixteen reports retain the arguments, tables and source citations of the ori
 
 ---
 
-[← What the later proofs settle](09-current-results.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Open proof obligations →](11-open-problems.md)
+[← The newest results](09-current-results.md) · [Contents](../README.md) · [Verification ledger](../verification.md) · [Open proof obligations →](11-open-problems.md)
 
 <!-- navigation:end -->

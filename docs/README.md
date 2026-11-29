@@ -12,7 +12,7 @@
 ## Three good starting points
 
 1. [The question, the circuit model and the main implications](monograph/parts/00-introduction.md)
-2. [What the later proofs settle](monograph/parts/09-current-results.md)
+2. [Part 9. The newest results](monograph/parts/09-current-results.md)
 3. [Open proof obligations](monograph/parts/11-open-problems.md)
 
 ## Earlier notes
