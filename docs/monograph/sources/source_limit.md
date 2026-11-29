@@ -1,4 +1,4 @@
-[Contents](../README.md) · [Verification ledger](../verification.md)
+[Contents](../README.md) · [Verification ledger](../verification.md) · [All source groups](../README.md#embedded-sources-and-certificates)
 
 # Embedded sources in `source_limit/`
 
