@@ -1,7 +1,6 @@
 # Levin’s question and the Minimum Circuit Size Problem
 
-**A master monograph on ordinary circuit minimization, SAT reductions and explicit quadratic dispersers**  
-Research edition incorporating the supplied Revision 5, the public Lean development, the project’s subsequent proof notes and the completed agent investigations.
+**A monograph on circuit minimization, reductions from SAT and explicit quadratic dispersers**
 
 **Levin’s question remains open.** Does a deterministic polynomial-time algorithm transform each SAT formula $\varphi$ into one explicitly written, fully labeled Boolean truth table $`T_\varphi`$ and an integer $`s_\varphi`$ such that $\varphi$ is satisfiable exactly when $`T_\varphi`$ has a circuit of at most $`s_\varphi`$ gates? This volume gives a conditional construction with that precise output format, proves limits on several concrete proposals, and identifies weaker ways to obtain the quadratic extraction needed by gate elimination. The strongest positive construction still requires quantitative hardness and proof-system assumptions. [Hirahara and Ilango, FOCS 2025](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf) · [Goldberg, Juvekar and Kabanets, 2026](https://eccc.weizmann.ac.il/report/2026/091/)
 
@@ -29,6 +28,65 @@ Research edition incorporating the supplied Revision 5, the public Lean developm
 
 ## The question, the circuit model and the main implications
 
+This chapter introduces the question, fixes the circuit model and then states the main results. The first four sections need little background beyond the definition of NP. The remaining sections are a technical summary with exact statements.
+
+<a id="model-question"></a>
+
+### The question in plain terms
+
+A Boolean function of $q$ inputs can be written out in full as a truth table with $2^q$ rows. The **Minimum Circuit Size Problem**, or MCSP, takes such a table $T$ and a number $s$. It asks whether some circuit with at most $s$ gates computes $T$.
+
+MCSP is in NP, because a circuit of the claimed size can be checked against the table row by row. Whether MCSP is NP-complete is not known. This is Levin’s question, and it has been open since the 1970s.
+
+The statement at the top of this page is the form studied here. Three of its requirements matter throughout.
+
+- **Every entry of the table is written out.** Allowing unspecified entries gives a more general problem, for which hardness is easier to prove. Hirahara showed that this partial version is NP-hard under randomized reductions. [Hirahara, 2022](https://eccc.weizmann.ac.il/report/2022/119/download/)
+- **There is one table and one cutoff.** The reduction is deterministic and many-one. It asks a single question and uses no random bits.
+- **Any circuit counts.** The circuit may use every two-input gate, and it may reuse an intermediate result as often as it likes.
+
+<a id="model-difficulty"></a>
+
+### Why the question is hard
+
+A reduction has two sides, and they are not equally difficult.
+
+On a satisfiable formula the reduction must write a table that has a small circuit. This is the easier side, since it is enough to exhibit one circuit.
+
+On an unsatisfiable formula it must write a table that has **no** circuit within the cutoff. That is a circuit lower bound for an explicitly given function. It has to hold against every circuit, including circuits that share gates in ways unrelated to how the table was built. An argument that defeats one natural family of circuits says nothing about the others.
+
+Unconditional lower bounds of this kind are weak. The strongest ones for unrestricted circuits are linear in the number $n$ of inputs. This monograph works with two of them: a $3.05n$ bound for quadratic dispersers, whose proof is checked in Lean, and a $4n-O(\log n)$ bound for affine dispersers from a recent preprint. Most tables on $n$ inputs need about $2^n/n$ gates. A reduction has to certify hardness somewhere in that much larger range, and for tables that it writes itself.
+
+The results below therefore take one of three forms: a reduction under stated hardness assumptions, an exact theorem about one specific construction, or a limit showing that a proposed approach cannot work.
+
+<a id="model-contributions"></a>
+
+### What this monograph does
+
+- **A reduction under assumptions.** Under four stated assumptions, a deterministic polynomial-time algorithm maps each formula to one table and one cutoff. Satisfiable formulas give $C(T)\le s$ and unsatisfiable ones give $`C(T)\gt hs`$, for any fixed $h\ge1$. [Part 2](#records)
+- **Limits on natural variations.** Several changes to that construction, and several ways of writing one total table from partial information, are shown to fail under the stated premises or to imply a collapse such as $\mathrm P=\mathrm{NP}$ or $\mathrm{NP}=\mathrm{RP}$. [Part 2](#records) · [Part 3](#writers) · [Part 4](#selection)
+- **A graph encoding analysed exactly.** One fixed way of writing a graph as a table is studied in detail. On triangle-free graphs its cost in rectangles is exactly the number of edges plus the size of a minimum vertex cover. A polynomial-time rule that gives the correct circuit cutoff at every cover budget exists if and only if $\mathrm P=\mathrm{NP}$. [Part 9](#current-results)
+- **The functions that gate elimination needs.** The $3.05n$ bound applies to functions that are non-constant on every large set cut out by quadratic equations. Part 6 finds the order of the size at which such functions exist, shows that equations of a special rank-two form suffice, and constructs such functions under an assumption or from a sampled key. An unconditional uniform construction is open. [Part 6](#quad)
+- **A question with a complete answer.** How many rows of a table must be shown in order to rule out every small circuit? At a quadratic gate budget the answer is determined up to a constant factor in the exponent, and it can be exponential. [Part 5](#questions)
+- **A test of a proposed improvement.** A plan to improve the $4n$ bound by reweighting its potential is tested against the proof. The inequalities cap the reweighted potential at coefficient four. [Part 7](#record)
+
+<a id="model-reading-guide"></a>
+
+### How to read it
+
+Every claim says how it is established. “Lean” means that a declaration or attached certificate was checked in the identified environment. A paper proof, a finite exhaustive computation, an upstream build record and an open hypothesis each have separate labels in this volume. The [verification ledger](../verification.md) lists the main claims with their labels.
+
+- **For the newest results**, start with [Part 9](#current-results).
+- **For the conditional reduction**, read [Part 2](#records), then [Part 3](#writers) and [Part 4](#selection) for its variations and their limits.
+- **For circuit lower bounds**, read [Part 6](#quad) and [Part 7](#record).
+- **[Part 1](#foundations)** reproduces an earlier monograph, Revision 5, in full. Its chapter and page numbers are its own.
+- **[Part 10](#supplements)** collects sixteen research reports, and [Open proof obligations](#open) says what would resolve each remaining question.
+
+This edition incorporates Revision 5, the public Lean development, the project’s subsequent proof notes and the completed agent investigations.
+
+<a id="model-circuit-model"></a>
+
+### The circuit model
+
 Let $C(T)$ be the minimum gate count of a single-output acyclic circuit that agrees with $T$ on every row. The full binary basis $`B_2`$ has all sixteen two-input Boolean operations, permits arbitrary fan-out and permits free constants and signed outputs in the main model. A primary-input permutation preserves $C$. For a $`q`$-bit address the input to the decision problem contains $2^q$ table bits. Thus for a polynomial-time reduction on a source of length $m$, the output address has $q=O(\log m)$ bits. Any auxiliary proof, list index, random string or key represented as address bits must fit within that total.
 
 **Membership in NP.** A gate list is a witness. Evaluate it in topological order on all rows and compare with the supplied table. A decision tree selecting among the rows gives a circuit of size $O(2^q)$ using constant-size multiplexers, so even a very large binary cutoff admits a polynomial-length witness whenever the answer is YES. A deterministic many-one hardness proof would therefore establish NP-completeness. [Definition and circuit counting](#foundations-repository-model)
@@ -42,7 +100,11 @@ Let $C(T)$ be the minimum gate count of a single-output acyclic circuit that agr
 | Quadratic source | This is a distribution produced by a degree-two map. A large quadratic zero set need not contain the image of a high-entropy quadratic source. |
 | Explicitness | A polynomial-time point evaluator uses time polynomial in $n$ on an $`n`$-bit point. Enumeration polynomial in the truth-table length $2^n$, a nonuniform good seed and a finite truth word are each weaker guarantees. |
 
+<a id="model-main-proofs"></a>
+
 ### Where the main proofs lead
+
+The rest of this chapter states the main results with their exact parameters. Each paragraph links to the full proof.
 
 **One ordinary query under four premises.** For each fixed $h\ge1$, the record construction maps YES to $C(T)\le s$ and NO to $`C(T)\gt hs`$. Its premises cover a locally accessible hard key, an independent hard hitting word, an exponentially secure one-bit-stretch generator against nondeterministic tests, and a compact noninteractive witness-indistinguishable proof for the stated relation. The exact quantifier order, clocks, advice lengths, soundness and proof length are part of the theorem. The writer enumerates a polynomial-size list of candidate auxiliary words and filters out image words. Every surviving slice admits the common cover circuit on YES. On NO the hitting lemma guarantees a hard slice. Fixing the slice index then transfers its lower bound to the single emitted table. The published Hirahara–Ilango theorem proves conditional deterministic quasipolynomial-time nonadaptive hardness from different premises. [Complete one-query proof](#records-conditional-reduction) · [Published theorem](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf)
 
@@ -78,6 +140,8 @@ For some classes the point evaluator is already explicit. Examples include syste
 
 The same map gives a positive example and a counterexample for one explicit bit. Its image is a Sidon set, so altering a sumset extractor only there changes the error on the sum of two independent min-entropy-$`k`$ sources by at most $`\sqrt{3}\,2^{-k/2}`$. Using the field-curve bit on that image gives at least 30% of each color on every member of a family of $2^{\Omega(\sqrt n)}$ lifted BCH varieties, while preserving affine dispersal at logarithmic dimension. The resulting bit meets the published $4n-O(\log n)$ ordinary lower bound. An even-parity choice of field constants nevertheless gives a legal monochromatic variety of size $2^{\Omega(\sqrt n/\log n)}$ for precisely the same bit. [Construction, balance and explicit failure set](#quad-sidonpatch)
 
+<a id="model-seed-selection"></a>
+
 ### Seed selection and entropy
 
 **The remaining choice of a seed.** In the record construction the writer can use one $`O(\log m)`$-bit advice string for every source input of length $m$. This holds for $\mathrm{NP}\cap\mathrm{coNP}$ sources under the certified key, demi-bit and proof-system hypotheses. For SAT the proof additionally assumes exponential hardness in $\mathrm E$ against circuits with a $`\Sigma_2^{\mathrm P}`$ oracle. The independent hard hitting word is unnecessary for this advised version. Choosing a successful seed in deterministic polynomial time for the uniform SAT reduction remains open. [Length-advice theorem](#records-globalseed)
@@ -85,6 +149,8 @@ The same map gives a positive example and a counterexample for one explicit bit.
 **The quadratic target under one existing hypothesis.** The assumed exponentially secure demi-bit in H3 yields the nondeterministic circuit lower bound needed by Ball, Chattopadhyay, Gurumukhani, Shaltiel and Zhao. Their extractor gives a uniform polynomial-time bit and a constant $A$ such that each color occupies at least $3/8$ of every quadratic variety of size at least $n^A$ for all large $n$. It allows any number of equations of any polar rank. Unconditionally, a single sampled $`O(n^2)`$-bit key works simultaneously at $O(n^2)$ support for the weighted rank-two budget with probability $1-2^{-\Omega(n^2)}$. Its point evaluator takes polynomial time, and its Boolean degree is $O(\log n)$. The latter result still needs a good key for each length. [Conditional construction](#quad-postselection) · [Sampled construction](#quad-implicitseed)
 
 **A single randomized query for entropy.** Given a sampling circuit, the writer prints the bits of independent samples as one ordinary scalar table. Its minimum circuit size distinguishes Shannon entropy at most $k$ from entropy at least $(1+\eta)k$, for any fixed $`\eta\gt 0`$ in the stated range, with high probability. The upper bound uses a small circuit for typical samples whose descriptions the writer never computes. The source is a statistical promise problem in SZK. A reduction from SAT to that promise is a separate open step for this approach. [Entropy-gap reduction and its source promise](#writers-canonicalcolumns)
+
+<a id="model-finite-benchmarks"></a>
 
 ### Selected finite benchmarks
 
@@ -96,7 +162,7 @@ The same map gives a positive example and a counterexample for one explicit bit.
 | Two-biclique swap controls | Nine-point row minus column is one gate. The $`K_6`$ difference is zero. | The replay compares 4,194,304 and 16,777,216 packed table entries respectively. [Finite certificates](#selection-weighted-pair-swap-rule) |
 | BCH curve over $`\mathbb F_{65536}`$ | At least 8,849 points of each color on every invertible field-affine placement in four words for the specified bit. The identity placement has 21,860 ones. | The universal statement uses the character estimate. The replay counts the identity placement. [Field calculation](#quad-fieldcurvecriterion) |
 
-The original Revision 5 text is preserved below with integrated navigation. Its source SHA-256 is `0609a0f99bd6519441dd37faa5e95aa76ba071c2932021158e120c526243e17f`. Its chapter and page references describe that edition. Later sections state the advances and narrower hypotheses explicitly. “Lean” means that a declaration or attached certificate was checked in the identified environment. A paper proof, a finite exhaustive computation, an upstream build record and an open hypothesis each have separate labels in this volume. Supplied monograph
+The original Revision 5 text is preserved below with integrated navigation. Its source SHA-256 is `0609a0f99bd6519441dd37faa5e95aa76ba071c2932021158e120c526243e17f`. Its chapter and page references describe that edition. Later sections state the advances and narrower hypotheses explicitly. Supplied monograph
 
 <a id="foundations"></a>
 

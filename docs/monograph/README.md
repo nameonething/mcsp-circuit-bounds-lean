@@ -35,6 +35,15 @@ Every page renders on GitHub and links to the previous and the next one.
 
 ### [The question, the circuit model and the main implications](chapters/00-question-and-circuit-model.md)
 
+- [The question in plain terms](chapters/00-question-and-circuit-model.md#model-question)
+- [Why the question is hard](chapters/00-question-and-circuit-model.md#model-difficulty)
+- [What this monograph does](chapters/00-question-and-circuit-model.md#model-contributions)
+- [How to read it](chapters/00-question-and-circuit-model.md#model-reading-guide)
+- [The circuit model](chapters/00-question-and-circuit-model.md#model-circuit-model)
+- [Where the main proofs lead](chapters/00-question-and-circuit-model.md#model-main-proofs)
+- [Seed selection and entropy](chapters/00-question-and-circuit-model.md#model-seed-selection)
+- [Selected finite benchmarks](chapters/00-question-and-circuit-model.md#model-finite-benchmarks)
+
 ### [Part 1 · The starting monograph and the formal circuit model](chapters/01.1-starting-monograph-and-circuit-model.md)
 
 - **[Page 1](chapters/01.1-starting-monograph-and-circuit-model.md)**
