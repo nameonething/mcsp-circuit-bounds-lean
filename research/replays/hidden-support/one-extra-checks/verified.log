@@ -1,0 +1,9 @@
+Downward-closed interpolation: 582 sets, 3457 nested extensions; integer determinant ±1 and independent greedy bases in F2, F3, F5.
+Public symbolic identities: 2528 baseline and 5480 corrected row specializations, all Boolean decoders per evaluator; observed degree 6.
+All-positive one-surplus circuits (one ignored coordinate added): {'live topologies': 386, 'positive circuit lists': 7136, 'different functions': 227, 'functions with a missing support coefficient': 33, 'missing rows with a valid witness': 65}
+Strict planted K3,4: baseline [0, 1, 2, 3, 4, 5, 6], zero covers; 9 anchored lists contain the true residual, decoder-free cover 7, unique optimum size 3.
+Strict-cover-surplus star: optimum 1, hidden support 3, returned verified mask 7.
+Internal repeat K5,6: baseline [0, 3, 4, 7, 24, 27, 28], no cover; logged failed test 22, pivot 4, witness 18; uncorrected public list [0, 1, 8], corrected [0, 1, 8, 9].
+Residual 9 has ordinary scalar row 0 and corrected row 1; decoder-free cover 31, unique optimum 5.
+Internal repeat K6,7: baseline [0, 3, 24, 27, 36, 39, 60], no cover; logged failed test 22, pivot 2, witness 20; uncorrected public list [1, 9, 33], corrected [1, 9, 33, 41].
+Residual 41 has ordinary scalar row 0 and corrected row 1; decoder-free cover 63, unique optimum 6.

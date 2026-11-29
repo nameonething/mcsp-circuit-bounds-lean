@@ -5,13 +5,25 @@
 [![Dependencies](https://img.shields.io/badge/dependencies-zero%20(no%20Mathlib)-brightgreen)](./lakefile.toml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)](./LICENSE)
 
+## Current research edition
+
+The repository includes the full master monograph, the later research reports and their evidence alongside the Lean proofs. On a triangle-free graph with `m` edges and minimum vertex-cover size `τ`, the tagged incidence table has exact rectangle cost `m + τ`. On a matching of `2^r` edges, the exact ordinary circuit cost is `2r + 1` gates and the exact rectangle cost is `2^(r+1)`. Lean proves all three statements.
+
+For the 32-vertex Möbius ladder, Lean certifies a minimum vertex cover of 17, a minimum rectangle cover of 65, and ordinary circuit bounds of 13 to 52 gates. At cover budget 16 the rectangle-derived cutoff 64 accepts the table. A cutoff of 12 rejects it. [Circuit and essential inputs](Monograph/MobiusLadder.lean) · [Exact covers and cutoff proof](Monograph/MobiusCover.lean)
+
+The written all-budgets theorem for this tagged table allows the cutoff to inspect the entire labeled graph. With edge numbering fixed across trials, such a polynomial-time cutoff exists if and only if P = NP, even on connected triangle-free cubic graphs with zero padding. Revision 5 already proves an all-budgets theorem for a separate polynomial–Hadamard encoding. Its single square-root budget remains open for an unrestricted cutoff, as does unconditional deterministic many-one NP-hardness of ordinary explicit MCSP.
+
+- [Read the monograph by chapter](docs/monograph/README.md) or [open the full Markdown master with all sixteen supplements and 76 embedded sources](docs/Levin-MCSP-Master-Monograph.md).
+- [See exactly which statements Lean verifies](docs/monograph/verification.md) and [inspect the archival declarations](Monograph/LegacySources.md).
+- [Reproduce the finite checks or read the sixteen research reports](research/README.md).
+
 **Zero-Dependency Lean 4 Formalization of Unrestricted $B_2$ Circuit Lower-Bound Theorems (`2n + t - 2` under the affine pair test; `3n` and `3.05n` for affine and quadratic dispersers), Certified Multiplicative Complexity, and Structural Barriers for Reductions to Explicit Total & Partial MCSP**
 
 - **Lean Toolchain:** `leanprover/lean4:v4.36.0` (pinned in [`lean-toolchain`](./lean-toolchain))
 - **External Dependencies:** **None** (zero Mathlib, zero external Lake packages)
-- **Scale:** 27 modules · 40,884 lines · 1,135 theorems (858 public, 277 private)
-- **Trust Base:** Zero `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `extern`, `partial`, and zero compiler warnings. All 90 audited headline theorems depend strictly on Lean's standard axioms `[propext, Classical.choice, Quot.sound]` (or zero axioms for constructive proofs).
-- **What the bounds apply to:** The `3n - 4d + 1` and `3.05n` theorems are implications for affine and quadratic *dispersers*, whose existence is proved by counting only; no explicit disperser family is constructed. The unconditional bounds on **explicit** functions are: the 7-input `witness7` (`≥ 12 = 2n - 2` gates), the 18-bit inverse trace (`≥ 38 = 2n + 2` gates), inner product (`= n - 1` gates, the elementary bound), and the Ascon S-box (multiplicative complexity `= 5`). No explicit infinite family receives an unconditional bound above `n - 1` here: the `2n + ⌊n/2⌋ - 7` inverse-trace family bound is conditional on a Kloosterman/Weil estimate that is assumed as a hypothesis, not formalized.
+- **Earlier circuit-library milestone:** 27 modules · 40,884 lines · 1,135 theorems (858 public, 277 private)
+- **Trust base.** Both libraries are scanned for proof escapes. The three explicit axiom audits accept only subsets of Lean’s standard axioms. The build and audit report the current module and declaration counts. [Audit and reproduction](docs/monograph/verification.md)
+- **Bounds in the earlier circuit-library milestone.** The `3n - 4d + 1` and `3.05n` theorems are implications for affine and quadratic *dispersers*, whose existence is proved by counting only; no explicit disperser family is constructed. The unconditional bounds on **explicit** functions are: the 7-input `witness7` (`≥ 12 = 2n - 2` gates), the 18-bit inverse trace (`≥ 38 = 2n + 2` gates), inner product (`= n - 1` gates, the elementary bound), and the Ascon S-box (multiplicative complexity `= 5`). No explicit infinite family receives an unconditional bound above `n - 1` here: the `2n + ⌊n/2⌋ - 7` inverse-trace family bound is conditional on a Kloosterman/Weil estimate that is assumed as a hypothesis, not formalized.
 
 ---
 
@@ -43,7 +55,9 @@ To keep the exact mathematical boundary completely transparent:
 
 ---
 
-## Module Architecture (27 Modules)
+## Circuit-library milestone (27 modules)
+
+The line counts and theorem descriptions below describe base commit `1c384431ff03f7da04b871dcadd7f33128e42f59`. The expanded build also includes the tagged tables, the rank-two extension and both libraries’ subsequent proofs. [Current verification ledger](docs/monograph/verification.md)
 
 | Module | Lines | Theorems | Key Headline Results |
 |---|---:|---:|---|
@@ -81,19 +95,15 @@ To keep the exact mathematical boundary completely transparent:
 
 ### Prerequisites
 - [elan](https://github.com/leanprover/elan) (which automatically installs the pinned toolchain `leanprover/lean4:v4.36.0` from [`lean-toolchain`](./lean-toolchain))
-- Python 3 (only needed for the optional automated audit script)
+- Python 3.10 or later for the automated audits, manifests and default research replays
 
 ### Build & Audit
 
 ```bash
-# 1. Build all 27 modules from scratch (zero external dependencies)
 lake build
-
-# 2. Print exact kernel axiom dependencies for all 90 headline theorems
-lake env lean scripts/AuditAxioms.lean
-
-# 3. Run the automated comment-stripped static scan + axiom check
 python3 scripts/check_trust_base.py --check-axioms
+python3 scripts/check_monograph.py
+python3 -B research/lrat/replay.py
 ```
 
 ---
@@ -103,12 +113,17 @@ python3 scripts/check_trust_base.py --check-axioms
 ```text
 mcsp-circuit-bounds-lean/
 ├── .github/workflows/ci.yml   # GitHub Actions: full build, zero-warning check, axiom & token audit
-├── McspLean.lean              # Root library entrypoint re-exporting all 27 modules
-├── McspLean/                  # 27 zero-dependency Lean 4 modules (40,884 lines)
+├── McspLean.lean              # Circuit-model library and tagged rectangle/matching proofs
+├── McspLean/                  # Circuit bounds, rank-two specialization and graph encodings
+├── Monograph.lean             # Combined monograph library
+├── Monograph/                 # Archived and continuation proofs plus declaration inventory
 ├── scripts/
-│   ├── AuditAxioms.lean       # #print axioms audit over 90 headline theorems across all 27 modules
+│   ├── AuditAxioms.lean       # Circuit-library axiom audit
+│   ├── AuditMonograph*.lean   # Named archival and continuation declarations
+│   ├── check_monograph.py     # Verify source digests and check or regenerate the reader
 │   └── check_trust_base.py    # Comment-stripped forbidden-token scan + automated axiom verification
-├── docs/                      # Archived Version 17 research notes (historical; prose NOT covered by the Lean audit)
+├── docs/                      # Current master, browsable chapters, verification ledger and Version 17 archive
+├── research/                  # Reports, replay source, and ten LRAT certificates
 ├── lakefile.toml              # Lake package manifest (zero dependencies)
 ├── lake-manifest.json
 ├── lean-toolchain             # Pinned Lean 4.36.0 toolchain

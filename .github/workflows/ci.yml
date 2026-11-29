@@ -18,13 +18,20 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
 
-      - name: Build McspLean (zero errors, zero warnings)
+      - name: Build both Lean libraries
         run: |
+          set -o pipefail
           lake build 2>&1 | tee build.log
           if grep -E "warning:" build.log; then
-            echo "Compiler warnings found in McspLean build."
+            echo "Compiler warnings found in the Lean build."
             exit 1
           fi
 
       - name: Run static trust-base & kernel axiom audit
         run: python3 scripts/check_trust_base.py --check-axioms
+
+      - name: Check the monograph edition and research manifests
+        run: python3 scripts/check_monograph.py
+
+      - name: Replay ten finite LRAT certificates
+        run: python3 -B research/lrat/replay.py

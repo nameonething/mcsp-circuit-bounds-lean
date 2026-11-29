@@ -1,0 +1,3 @@
+72 circuits, 323208 ordered cut pairs, 14221152 guarded whole-table simulations, 0 missing-address hits
+Explicit double-reader control agrees on 256 enlarged input rows. Its two added reader gates use opposite input signs.
+Constructive opposite-reader control passes at address 4 with two nontrivial interventions on the output socket.

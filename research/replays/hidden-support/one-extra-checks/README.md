@@ -1,0 +1,15 @@
+# Independent one-repeated-wire checks
+
+Run `python verify_one_extra.py` with Python 3.10 or newer. The script imports `../one-extra-wire/one_extra.py`. It uses only the standard library. The file `verified.log` records a successful run.
+
+The scalar reference obtains coefficients from a full-cube Möbius transform over the integers, squares them modulo three, and evaluates the correction by distributing each residual coordinate directly among four ordered factors. The public reference enumerates every binary decoder on the small public range. Gaussian elimination on the resulting scalar columns tests membership. Its interpolation basis is chosen by greedy linear independence in lexicographic order. Neither reference uses the extractor's sparse polynomial arithmetic, dependency routine, or recursively constructed basis. The extractor receives only the public map, coordinates and edges.
+
+The numerical census exhausts live ordered circuits with two through four labeled inputs and exactly as many gates as inputs. Every gate uses two distinct earlier signals. The five zero-normalized operations cover all binary gates that depend on both operands up to absorbed polarities. Every input and gate is live, so exactly one wire is read twice. The test retains circuits with all singleton values one, adds one ignored coordinate and checks every missing coefficient for a successful anchor. It covers 7,136 gate lists and 227 different functions counted by arity.
+
+Three complete bipartite instances require the extractor to recover the unique smaller side. The public labels are opaque names for two-bit addresses.
+
+- For $K_{3,4}$ the address is $(x_0\oplus x_1,x_0\oplus x_2)$, and the hidden scalar is the OR of those components. The ordinary public list contains all proper subsets of the three-bit core and no cover. The anchor search recovers the unique optimum.
+- For $K_{5,6}$ the shared wire is $W=x_0\oplus x_1$, and the address is $(W\oplus x_3\oplus x_4,W\oplus x_2)$. Pivot $x_1$ and witness $\{x_2,x_4\}$ give a successful attempt of the form used in the proof. The additional working pivot $x_2$ lies outside the shared support. At this second pivot the correction restores a residual that the uncorrected public columns reject.
+- For $K_{6,7}$ use $W=x_0\oplus x_1$, $P=x_3\oplus x_4$ and $Q=x_2\oplus x_5$. The address is $(W\oplus P,W\oplus Q)$ and the hidden scalar is OR. The failed test $\{x_1,x_2,x_4\}$ is actually queried. Its pivot $x_1$ is inside the shared support and its witness $\{x_2,x_4\}$ is disjoint from it. The residual $\{x_0,x_3,x_5\}$ has numerical row zero before correction and one afterward. It is absent from the uncorrected public list and present in the corrected one. The end-to-end procedure returns exactly the six essential coordinates.
+
+A star control has optimum one and hidden support three. The returned cover has size three and satisfies the promised bound. The exact-size guarantee for a minimum hidden cover and the guarantee relative to a larger hidden support are checked separately.

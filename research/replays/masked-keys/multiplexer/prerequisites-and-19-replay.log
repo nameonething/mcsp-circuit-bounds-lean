@@ -1,0 +1,48 @@
+verify_twenty.py
+8 gates: 1200765 wirings, 486356960 final evaluations, 34 matched classes
+Five-, six- and seven-data floors 13, 15, 17. Exactly eight possible absorbing profiles.
+With datum 7 fixed to zero, exactly four profiles admit the 17-gate deletion bound.
+pairs 0, tested 154440 cores, output trials 319260 / 605232, possible False / False
+pairs 1, tested 16216200 cores, output trials 39868296 / 67885584, possible False / False
+two open four-data groups: 16950 topologies 281017 signed nodes 11596276 root trials 0 single splits 0 survive
+Known 21-gate example survives: True
+Known 21-gate two-four-group example survives: True
+Two explicit 21-gate circuits verified on all 2,048 input rows each.
+All three size-19 cases excluded. Both size-21 controls passed.
+pairs 0, tested 154440 cores, output trials 319260 / 605232, possible False / False
+pairs 1, tested 16216200 cores, output trials 39868296 / 67885584, possible False / False
+two groups with three and four data: 16950 topologies 281017 signed nodes 11596276 root trials 0 single splits 0 survive
+410142 topologies; 16008455 signed; 358432121 flag-root trials; 0 singleton splits; any pair-compatible False
+Known 19-gate seven-data example survives: True
+Known 19-gate seven-data two-flag example survives: True
+known seven-data 19-gate example survives True
+All four size-17 cases for a one-datum restriction are excluded.
+verify_six.py
+MuxSixFloor.cs(10,17): warning CS0169: The field 'MuxSixFloor.witnessC' is never used
+MuxSixFloor.cs(10,27): warning CS0169: The field 'MuxSixFloor.witnessU' is never used
+MuxSixFloor.cs(146,17): warning CS0169: The field 'MuxSixFloor.topologies' is never used
+8 gates: 1200765 wirings, 486356960 final evaluations, 34 matched classes
+Allowed baseline and free-address pairs 400
+pairs 0, tested 6480 cores, output trials 15947 / 29413, possible False / False
+pairs 1, tested 300350 cores, output trials 861160 / 1541640, possible False / False
+pairs 2, tested 16991332 cores, output trials 55866993 / 97054995, possible False / False
+410142 topologies; 16008455 signed; 710468416 flag-root trials; 4354832 singleton splits; any pair-compatible False
+Known sixteen-gate six-data example survives True
+Known sixteen-gate six-data example survives True
+The sixteen-gate positive circuit agrees on all 512 inputs.
+All six-data cofactors require at least sixteen gates.
+verify_nineteen.py
+The 19-gate upper circuits checked on 16,384 input rows across all sixteen fixed choices.
+Rebuilt the two-free leaf census and verified all 1,792 three-free cofactors require at least 8 gates.
+Profile counts 628, 1,808, 1,088 and 134 verified by SHA-256. The 142 seven-free baselines add exactly eight.
+4 free data, catalogue records by common-reader pairs (24, 24, 24).
+Excluded 0 common-reader pairs over 300,350 normalized cores.
+5 free data, catalogue records by common-reader pairs (200, 77, 32).
+All 88,320 circuit rows passed. The four-free list covers two size-12 orbits, or 24 of 1,120 cofactors.
+Native and Python restoration checks agree on 72 records, 6,288 serial and 13,854 parallel tests, zero matches.
+Native and Python restoration checks agree on 309 records, 35,362 serial and 67,436 parallel tests, zero matches.
+All four serial and parallel restoration controls passed.
+The original 1,200 triple-pair records reproduced and failed restoration. The eight additional baselines supplied zero records.
+Excluded 1 common-reader pairs over 16,991,332 normalized cores.
+Every seven-free cofactor has exact De Morgan gate count 19.
+Every prerequisite and the exact 19-gate proof passed.
