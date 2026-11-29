@@ -13,7 +13,7 @@
       "golay/golay_encoder.json": "d61a51f8b18f34c95158af405251220dc6dc3557b5b692f061762ea83151381c",
       "golay/golay_membership.json": "3560644829e84da107663a2a65d1f76623caa2130bc1d06fa9564c35c85d0eaa",
       "quadratics/check_equation_budget.py": "a04c7e1b9251697c0ae057815f71981f13d7405fe5dcbe4fd2af9c83d252f86a",
-      "quadratics/proof.md": "c808c0429fd46b619d89fd96161b94e11a2f3165dd4912a243ef62950e98be1a",
+      "quadratics/proof.md": "29cb14f563137ed3db682a90685b06c7102fc9960025ba6892273c2b4e5c0624",
       "records/check_sparse_hits.py": "21d814170cdabe0e37422c5617ee8f282cd58e7d70c916f66f438a629e5d4935",
       "records/proof.md": "c2b22b6c9f38a2f3a73b054cdf8b0b6d68e070f5b1ddbb999abaebcc931a0358",
       "replay_all.py": "c84e987d67bfb089c369567a35ef0232f4a886dd69fdbd87f17af36df0adfeef"
