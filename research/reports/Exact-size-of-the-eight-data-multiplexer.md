@@ -17,7 +17,7 @@
 
 ## 1. The circuit model and the minimum
 
-Three selector bits give an address $i$ from 0 to 7. The circuit receives eight independent data bits $x_{0}$ through $x_{7}$ and must output $x_{i}$. A binary tree of seven two-way switches does this in 21 gates. Can sharing signals across switches save one gate?
+Three selector bits give an address $i$ from 0 to 7. The circuit receives eight independent data bits $`x_{0}`$ through $`x_{7}`$ and must output $`x_{i}`$. A binary tree of seven two-way switches does this in 21 gates. Can sharing signals across switches save one gate?
 
 **Exactly 21 gates are necessary and sufficient.** Count fan-in-two AND and OR gates. Allow free wire inversions, constants, and arbitrary fan-out. In particular, the lower bound covers circuits in which the same intermediate result feeds several gates.
 
@@ -58,11 +58,11 @@ For other settings, fix the absorbing matches first, then save at least the one 
 
 ## 3. Forced wiring near a data input
 
-Assume a $20$-gate circuit exists. The $\ge 18$ seven-data floor rules out a multiply read datum. The eight distinct reader gates have the form $G_{i}=y_{i} \land W_{i}$, with $y_{i}=x_{i} \oplus d_{i}$ and $d_{i}$ the setting forcing $G_{i}$ to zero. Each reader has an output path avoiding all other readers because its datum remains selectable when they are all forced to zero.
+Assume a $`20`$-gate circuit exists. The $\ge 18$ seven-data floor rules out a multiply read datum. The eight distinct reader gates have the form $`G_{i}=y_{i} \land W_{i}`$, with $`y_{i}=x_{i} \oplus d_{i}`$ and $`d_{i}`$ the setting forcing $`G_{i}`$ to zero. Each reader has an output path avoiding all other readers because its datum remains selectable when they are all forced to zero.
 
-Forcing one reader can remove at most two gates. Its output has exactly one successor, reading $\neg G_{i}$. Two successors would both simplify. A positive occurrence of $G_{i}$ would make the successor constant and simplify one further gate. The restricted output must still select seven data.
+Forcing one reader can remove at most two gates. Its output has exactly one successor, reading $`\neg G_{i}`$. Two successors would both simplify. A positive occurrence of $`G_{i}`$ would make the successor constant and simplify one further gate. The restricted output must still select seven data.
 
-If two readers meet, the shared gate computes $B=\neg G_{i} \land \neg G_{j}$. Forcing both readers removes three gates inside the pair. The $\ge 16$ six-data floor allows at most one further gate to disappear. Consequently the pair also has one successor, reading $B$ positively. Every other group input remains selectable.
+If two readers meet, the shared gate computes $`B=\neg G_{i} \land \neg G_{j}`$. Forcing both readers removes three gates inside the pair. The $\ge 16$ six-data floor allows at most one further gate to disappear. Consequently the pair also has one successor, reading $B$ positively. Every other group input remains selectable.
 
 ### 3.1 Contract closed groups and expose bigger groups
 
@@ -102,15 +102,15 @@ Toggle one missing datum while the other stays at its absorbing value. If the mi
 
 To see why this list is complete, trace each branch after the original closing gate through the bypassed inactive operations. It ends at a raw input, a surviving guard or the output. A branch reaching an inactive guard has no effect. The changing datum’s own guard precedes its reader. After the bypasses it is a signed available wire. It cannot tap the private interior of a surviving triple or directly reread an existing datum.
 
-Let $I_{S}$ be the change in the output table if the signal is inverted at exactly $S$. The change from a conditional clamp is
+Let $`I_{S}`$ be the change in the output table if the signal is inverted at exactly $S$. The change from a conditional clamp is
 
-$$
+```math
 I_{S} \land (v \oplus t) \land W.
-$$
+```
 
 At the missing address this must be one for every assignment of the six free data. At every other address it must be zero.
 
-The checker tries every eligible $v$ and nonempty $S$, both $t$, and both signs of every available $W$. Admitting guards regardless of their raw order includes every legal guard. For each intervention it evaluates all 512 rows. All 1,200 records have zero individually restorable addresses. A separately implemented $C$# test also rules out simultaneous restoration for every record. Both implementations accept restoration of addresses 3 and 7 in the positive 21-gate control.
+The checker tries every eligible $v$ and nonempty $S$, both $t$, and both signs of every available $W$. Admitting guards regardless of their raw order includes every legal guard. For each intervention it evaluates all 512 rows. All 1,200 records have zero individually restorable addresses. A separately implemented $`C`$# test also rules out simultaneous restoration for every record. Both implementations accept restoration of addresses 3 and 7 in the positive 21-gate control.
 
 This eliminates the 3-and-3 case and completes the lower bound. The output identity compares full truth tables. Checking it only at the all-absorbing data assignment would leave candidates that a remaining free datum can distinguish.
 
@@ -124,7 +124,7 @@ Unpack the companion archive. From its root run `python -B multiplexer/mux-resto
 
 ### 6.2 Regenerate the catalogue from gate lists
 
-Run `python -B multiplexer/verify_exact.py`. This compiles the supplied $C$# code, rebuilds the five-input leaves and deletion profiles, replays the 19-gate and seven-data exclusions, proves the six-data floor, and runs the full 20-gate exclusion. It compares the final catalogue byte for byte and runs the acceptance controls. The longer run needs the .NET Framework $C$# compiler on Windows or mcs with Mono.
+Run `python -B multiplexer/verify_exact.py`. This compiles the supplied $`C`$# code, rebuilds the five-input leaves and deletion profiles, replays the 19-gate and seven-data exclusions, proves the six-data floor, and runs the full 20-gate exclusion. It compares the final catalogue byte for byte and runs the acceptance controls. The longer run needs the .NET Framework $`C`$# compiler on Windows or mcs with Mono.
 
 The source archive includes the full structural proofs in `multiplexer/mux-exact-proof.md` and the three prerequisite proofs beside it. Retaining the wiring identities in each record matters here. Two circuits with the same output may expose different wires when a missing datum is restored.
 
@@ -132,14 +132,14 @@ With just one datum fixed the exact value is still 18 or 19. A separate optional
 
 ### 6.3 Consequence for larger powers of two
 
-Let $C(D)$ denote the minimum size of the same multiplexer model on $D$ data. In a circuit on $2D$ data, freeze the $D$ entries in one half one at a time. At each step force a last direct reader to a constant. At least that reader and a consumer disappear, or at least two direct readers disappear. Until these restrictions finish the other half has a selectable datum. The high selector is still essential and fixing it to the live half saves at least one more gate. The resulting function on the remaining inputs is the $D$-data multiplexer.
+Let $C(D)$ denote the minimum size of the same multiplexer model on $D$ data. In a circuit on $2D$ data, freeze the $D$ entries in one half one at a time. At each step force a last direct reader to a constant. At least that reader and a consumer disappear, or at least two direct readers disappear. Until these restrictions finish the other half has a selectable datum. The high selector is still essential and fixing it to the live half saves at least one more gate. The resulting function on the remaining inputs is the $`D`$-data multiplexer.
 
 Thus $C(2D) \ge C(D)+2D+1$. Starting with $C(8)=21$ and summing gives
 
-$$
+```math
 C(D) \ge 2D+\log_{2}D+2
-$$
+```
 
 for every power of two $D\ge 8$. At $D=16$ the resulting lower bound is 38.
 
-The exact count here concerns eight data and three selector inputs in the signed AND$/$OR model. Table 1 of Carmosino, Dang and Jackman gives context for asymptotic multiplexer bounds. [STACS 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2026.23).
+The exact count here concerns eight data and three selector inputs in the signed AND$`/`$OR model. Table 1 of Carmosino, Dang and Jackman gives context for asymptotic multiplexer bounds. [STACS 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.STACS.2026.23).

@@ -8,11 +8,11 @@
 
 When k ≤ $D^{15/16}$, directly add the k entries of each binary layer. All t layers together cost O(kr), which is O(k log(2D/k)) because log(2D/k) ≥ (log D)/16. The square-root term already pays for field-coordinate conversion.
 
-For larger k put L = ⌈D/k⌉ and m = ⌊log D/(4 log(4eL))⌋. For sufficiently large D we have 1 ≤ L ≤ 2$D^{1/16}$, m ≥ 1 and 1/m = O(log(2L)/log D). Partition the h signals into consecutive blocks of at most Lm. Precompute in every block the XORs of all subsets of size at most m. Removing one member gives a previously computed sum. The number of entries in a block is at most $(4eL)^{m}$ ≤ $D^{1/4}$, including the case L = 1. There are O(√D) blocks, even without using their full width.
+For larger k put L = ⌈D/k⌉ and m = ⌊log D/(4 log(4eL))⌋. For sufficiently large D we have 1 ≤ L ≤ 2$`D^{1/16}`$, m ≥ 1 and 1/m = O(log(2L)/log D). Partition the h signals into consecutive blocks of at most Lm. Precompute in every block the XORs of all subsets of size at most m. Removing one member gives a previously computed sum. The number of entries in a block is at most $(4eL)^{m}$ ≤ $D^{1/4}$, including the case L = 1. There are O(√D) blocks, even without using their full width.
 
 In each row and block split its selected inputs into chunks of at most m. The number of lookups across the matrix is at most k/m + a⌈h/(Lm)⌉. Combining these partial sums costs no more than their number. Summed over t = O(log D) layers, this is O((k+D/L)log(2L)+√D log D). The lookup preparation costs O($D^{3/4}$ log D) across the layers. Since k > $D^{15/16}$, k absorbs that cost. Together with the field maps this proves the estimate.
 
-For any two arrays P,Q at word distance k, the binary sum of their tables is the table of their coefficient difference. One final XOR works in either direction, giving |C($T_{P}$)−C($T_{Q}$)| ≤ C($T_{P+Q}$)+1. Since x log(2/x) tends to zero as x tends to zero, k = o(D) gives a uniform o(D) bound on the change of minimum size.
+For any two arrays P,Q at word distance k, the binary sum of their tables is the table of their coefficient difference. One final XOR works in either direction, giving |C($`T_{P}`$)−C($`T_{Q}`$)| ≤ C($`T_{P+Q}`$)+1. Since x log(2/x) tends to zero as x tends to zero, k = o(D) gives a uniform o(D) bound on the change of minimum size.
 
 On same-order graph encodings, m changed sorted rows give k ≤ 3m, and moving s labels changes at most 4s rows in maximum degree three. A fixed linear circuit-size gap consequently requires a fixed positive fraction of the rows or labels to change. The estimate counts changes to the polynomial description. A correction can still affect many truth-table entries.
 
@@ -23,13 +23,13 @@ On same-order graph encodings, m changed sorted rows give k ≤ 3m, and moving s
 
 *Perfect soundness*
 
-Choose a canonical one-switch prism $Y_{0}$ at the same order. Its full labeling orbit contains a fixed π($Y_{0}$) with minimum circuit size at least $c_{0}$N, by injectivity and the automorphism and circuit counts. Here $c_{0}$ is an absolute positive constant and π may depend on N.
+Choose a canonical one-switch prism $`Y_{0}`$ at the same order. Its full labeling orbit contains a fixed π($`Y_{0}`$) with minimum circuit size at least $`c_{0}`$N, by injectivity and the automorphism and circuit counts. Here $`c_{0}`$ is an absolute positive constant and π may depend on N.
 
-Suppose a correct cutoff on this expensive YES queries q labels. Pull those labels back along π. When q < t some seam’s four middle rows avoid them. Toggle that seam in $Y_{0}$. There are now zero or two switched seams, so the graph $G_{s}$ is a NO. It differs from the regular straight NO in at most eight canonical rows. Direct evaluation of the constant number of changed monomials costs O(r³) extra gates, keeping its table at O(r⁴).
+Suppose a correct cutoff on this expensive YES queries q labels. Pull those labels back along π. When q < t some seam’s four middle rows avoid them. Toggle that seam in $`Y_{0}`$. There are now zero or two switched seams, so the graph $`G_{s}`$ is a NO. It differs from the regular straight NO in at most eight canonical rows. Direct evaluation of the constant number of changed monomials costs O(r³) extra gates, keeping its table at O(r⁴).
 
-Prescribe π on the preimages of all queried labels and all their reported neighbors. These are at most 4q arguments. A partial bijection on a finite set extends to a permutation σ supported on its domain and image, for example by closing its directed paths. Hence σ moves at most 8q labels. The graph σ($G_{s}$) is NO and has exactly the expensive YES transcript. Its circuit size is at most O(r⁴ + q log(2N/q) + √N (log N)²), using the comparison to the canonical straight NO and the sparse bound. At q = 0 use just the sublinear remainder.
+Prescribe π on the preimages of all queried labels and all their reported neighbors. These are at most 4q arguments. A partial bijection on a finite set extends to a permutation σ supported on its domain and image, for example by closing its directed paths. Hence σ moves at most 8q labels. The graph σ($`G_{s}`$) is NO and has exactly the expensive YES transcript. Its circuit size is at most O(r⁴ + q log(2N/q) + √N (log N)²), using the comparison to the canonical straight NO and the sparse bound. At q = 0 use just the sublinear remainder.
 
-Choose c > 0 so small that q ≤ cN makes this upper bound strictly below $c_{0}$N for large N and still gives q < t. A cutoff high enough on the chosen YES then accepts this cheaper NO. Every correct deterministic cutoff consequently reads at least cN rows on that YES as well.
+Choose c > 0 so small that q ≤ cN makes this upper bound strictly below $`c_{0}`$N for large N and still gives q < t. A cutoff high enough on the chosen YES then accepts this cheaper NO. Every correct deterministic cutoff consequently reads at least cN rows on that YES as well.
 
 > Under perfect soundness, fix coins correct on every NO at this order, a probability-one event. On the fixed expensive YES, every tape that also gives a correct answer must make at least cN probes. Completeness 2/3 therefore gives Ω(N) probes in expectation.
 
@@ -40,15 +40,15 @@ Choose c > 0 so small that q ≤ cN makes this upper bound strictly below $c_{0}
 
 *Ordinary gate count*
 
-This independent calculation resolves the one-gate interval in the earlier rank-one endpoint construction. Four fields i,j,k,l name endpoints, the first two using $r_{L}$ bits and the last two $r_{R}$ bits. All bit strings are legal addresses. In binary arithmetic put $A_{t}$ = [i=t]+[j=t] and $B_{t}$ = [k=t]+[l=t]. The block has ones at (0,0), (0,1), (1,0). Its total Boolean function is
+This independent calculation resolves the one-gate interval in the earlier rank-one endpoint construction. Four fields i,j,k,l name endpoints, the first two using $`r_{L}`$ bits and the last two $`r_{R}`$ bits. All bit strings are legal addresses. In binary arithmetic put $`A_{t}`$ = [i=t]+[j=t] and $`B_{t}`$ = [k=t]+[l=t]. The block has ones at (0,0), (0,1), (1,0). Its total Boolean function is
 
-> T = $A_{0} B_{0}$ + $A_{0} B_{1}$ + $A_{1} B_{0}$ = ($A_{0}$+$A_{1}$)($B_{0}$+$B_{1}$) + $A_{1} B_{1}$.
+> T = $`A_{0} B_{0}`$ + $`A_{0} B_{1}`$ + $`A_{1} B_{0}`$ = ($`A_{0}`$+$`A_{1}`$)($`B_{0}`$+$`B_{1}`$) + $`A_{1} B_{1}`$.
 
 At two bits per endpoint, denote the bits by h and x. Four gates compute x AND NOT h = [endpoint=1]. Four XORs form the two high-bit parities and the two parities of these four indicators. Two ANDs and one XOR complete the displayed expression. All eight primaries are essential. The next page gives the exhaustive lower bound of eleven.
 
 At larger widths the effective valid bit for an endpoint is the conjunction of the negations of all its high bits. Splitting an essential bit into a conjunction of two fresh literals increases the minimum by exactly one. The conjunction gives the upper bound. For the lower bound pin one fresh literal to the value that transmits the other. It was essential, so at least one gate read it directly. Pinning makes that gate unary or constant, and full-basis gates can absorb its sign. This deletes at least one gate while computing the original function. All subsequent high-bit conjunctions remain essential.
 
-Thus C(T) = 11 + (2$r_{L}$+2$r_{R}$−8) = 2$r_{L}$+2$r_{R}$+3 for $r_{L}$,$r_{R}$ ≥ 2. The measured scalar table is specified by the same block on both feasibility sides at equal index widths. Its exact minimum, including its additive constant, is common to both.
+Thus C(T) = 11 + (2$`r_{L}`$+2$`r_{R}`$−8) = 2$`r_{L}`$+2$`r_{R}`$+3 for $`r_{L}`$,$`r_{R}`$ ≥ 2. The measured scalar table is specified by the same block on both feasibility sides at equal index widths. Its exact minimum, including its additive constant, is common to both.
 
 <a id="supplement-13-page-11"></a>
 <a id="supplement-13-section-11"></a>
@@ -78,11 +78,11 @@ The archive’s standard Python replay checks the lower bound without external s
 
 The monograph asks what a hypothetical deterministic SAT-to-MCSP reduction R must output on efficiently generated unsatisfiable formulas. A separate conditional result gives a randomized generator with large cutoffs and large essential tables at every sufficiently large index. This statement assumes both the reduction and the following distributional hardness.
 
-Let two polynomial-time samplers at parameter k give equal-length strings. All outputs of the first belong to some language in NP and all outputs of the second lie outside it. Suppose every circuit of size at most 2<sup>$k^{\eta}$</sup> has distinguishing advantage at most 1/4 for some fixed η > 0 and all sufficiently large k. This is a security premise about the source pair.
+Let two polynomial-time samplers at parameter k give equal-length strings. All outputs of the first belong to some language in NP and all outputs of the second lie outside it. Suppose every circuit of size at most 2<sup>$`k^{\eta}`$</sup> has distinguishing advantage at most 1/4 for some fixed η > 0 and all sufficiently large k. This is a security premise about the source pair.
 
-Reduce the NP language to SAT, pad the formulas by tautologies to length at least k, and apply R. All intermediate strings have length poly(k). Put t = ⌊c $k^{\eta}$/log(k+2)⌋ for a small constant c. A distinguishing circuit flags malformed outputs and well-formed NOs with s ≤ t. For the latter it enumerates gate lists through size t, checking all rows and comparing the size to the supplied s. This costs $2^{O((t+1)\log (k+2))}$poly(k), within the distinguishing budget. It never flags a positive sample, so it flags at most 1/4 of the negative samples.
+Reduce the NP language to SAT, pad the formulas by tautologies to length at least k, and apply R. All intermediate strings have length poly(k). Put t = ⌊c $`k^{\eta}`$/log(k+2)⌋ for a small constant c. A distinguishing circuit flags malformed outputs and well-formed NOs with s ≤ t. For the latter it enumerates gate lists through size t, checking all rows and comparing the size to the supplied s. This costs $`2^{O((t+1)\log (k+2))}`$poly(k), within the distinguishing budget. It never flags a positive sample, so it flags at most 1/4 of the negative samples.
 
-For the other negative samples C(T) > s > t. If p variables are essential, direct disjunctive normal form gives C(T) ≤ (p+2)$2^{p}$+2, and explicitness gives p = O(log k). Both s and $2^{p}$ exceed $k^{\eta /2}$ for large k. Sample negatives until those two public tests pass. The original formula is always unsatisfiable, its length is between k and poly(k), and the expected trial count is at most 4/3. This conditional generator preserves R’s actual cutoff and table.
+For the other negative samples C(T) > s > t. If p variables are essential, direct disjunctive normal form gives C(T) ≤ (p+2)$`2^{p}`$+2, and explicitness gives p = O(log k). Both s and $2^{p}$ exceed $k^{\eta /2}$ for large k. Sample negatives until those two public tests pass. The original formula is always unsatisfiable, its length is between k and poly(k), and the expected trial count is at most 4/3. This conditional generator preserves R’s actual cutoff and table.
 
 ##### Remaining questions
 
@@ -147,7 +147,7 @@ There is a further limit at the exact gate allowance. On a connected double subd
 
 *Nonlinear evaluators*
 
-Let G = (V,$E_{G}$) be a simple graph on N vertices. A public function E takes at most M values. For a hidden decoder d, F(X) = d(E(X)), F(∅) = 0 and F({u,v}) = 1 for every edge. Let J be the ignored coordinates and S = V outside J. Two ignored endpoints would give the edge the value of the empty set, so J is independent. Every neighbor of J has positive singleton value.
+Let G = (V,$`E_{G}`$) be a simple graph on N vertices. A public function E takes at most M values. For a hidden decoder d, F(X) = d(E(X)), F(∅) = 0 and F({u,v}) = 1 for every edge. Let J be the ignored coordinates and S = V outside J. Two ignored endpoints would give the edge the value of the empty set, so J is independent. Every neighbor of J has positive singleton value.
 
 First assume all false inputs are independent. This includes every monotone fitting F. In a fixed vertex order, keep one largest independent subset of the processed prefix per represented address. Start with the empty set. Copy the old candidates, extend each by the next vertex if independent, and keep a largest representative per new address. Equal-size ties are arbitrary. Only the address and the graph are used.
 
@@ -168,7 +168,7 @@ Start from the empty set. Each stored representative X proposes X∪{v} for ever
 
 At termination, some stored address still decodes to zero. Let Y be a largest representative among all zero addresses, solely for the proof. If F(Y∪{v}) = 0 for a missing vertex v, the representative at its address must be at least |Y|+1, a contradiction. Thus Y is a locally maximal false input under single-vertex addition. In particular it contains every ignored vertex, since adding an ignored vertex would preserve zero.
 
-> If every locally maximal false Y induces a graph with vertex-cover number at most b, exact recovery relative to |S| takes $2^{O(b)}$·poly(N,M) time plus the cost of the forward queries. No restriction on graph degree or support surplus is required.
+> If every locally maximal false Y induces a graph with vertex-cover number at most b, exact recovery relative to |S| takes $`2^{O(b)}`$·poly(N,M) time plus the cost of the forward queries. No restriction on graph degree or support surplus is required.
 
 For each final representative run the bounded vertex-cover algorithm in its induced graph, branching on the endpoints of an uncovered edge for at most b deletions. If a cover within budget exists, select the smallest found. Removing it leaves a maximum independent subset of that representative. The hidden Y contains J, so the size of its independent optimum is at least |J|. Take the largest verified independent set across all successful trials and return its complement. A supplied b = O(log N) allows polynomial time. The guarantee depends only on locally maximal false inputs, even if other candidates exceed the budget.
 
@@ -185,11 +185,11 @@ On a graph with an edge, seed the search with both the empty input and one edge.
 
 For a training set T, the face test marks a vertex v outside T when the images E(X), X⊆T, and E(X∪{v}), X⊆T, are disjoint. Unmarked vertices are predicted ignored. If T⊆J, every truly positive singleton receives a mark. This predictor underlies the randomized approximate-recovery argument in the preceding continuation.
 
-Fix constants C,a > 0, integer r ≥ 1 and 0 < η < 1. Prescribe any list of at most $N^{C}$ training sets of size at most $(\log  N)^{a}$. The list can use the graph and all public answers on inputs of weight at most r. There is an actual polynomial-time evaluator with at most $\sum_{i\le r}$ binom(N,i)+N+2 addresses, fitting the disjunction on a chosen nonempty cover. For every listed row $T_{i}$ and every honest T⊆$T_{i}$∩J, the face test recognizes at most $N^{\eta +o(1)}$ ignored vertices. For r = 1 the range is linear.
+Fix constants C,a > 0, integer r ≥ 1 and 0 < η < 1. Prescribe any list of at most $N^{C}$ training sets of size at most $(\log  N)^{a}$. The list can use the graph and all public answers on inputs of weight at most r. There is an actual polynomial-time evaluator with at most $`\sum_{i\le r}`$ binom(N,i)+N+2 addresses, fitting the disjunction on a chosen nonempty cover. For every listed row $`T_{i}`$ and every honest T⊆$`T_{i}`$∩J, the face test recognizes at most $N^{\eta +o(1)}$ ignored vertices. For r = 1 the range is linear.
 
 For the construction give the low-weight input sets separate public labels. Among the other inputs, those meeting the cover get a common positive label. A negative set contained in a training row gets a color determined by a short subset of its elements. All remaining negative sets share a default label. The decoder marks the positive label and the appropriate low-weight labels. It therefore realizes precisely the disjunction.
 
-To obtain the short subset, start at the empty fingerprint f. Among the dictionary rows containing f, collect in $B_{f}$ the vertices appearing with frequency at least $N^{-\eta}$. For a set X contained in a row, append the least member of X outside $B_{f}$ until X⊆$B_{f}$. Each addition cuts the number of containing rows by a factor strictly below $N^{-\eta}$, so at most ⌈C/η⌉ additions occur. Each $B_{f}$ has size at most $(\log  N)^{a} N^{\eta}$.
+To obtain the short subset, start at the empty fingerprint f. Among the dictionary rows containing f, collect in $`B_{f}`$ the vertices appearing with frequency at least $N^{-\eta}$. For a set X contained in a row, append the least member of X outside $`B_{f}`$ until X⊆$`B_{f}`$. Each addition cuts the number of containing rows by a factor strictly below $N^{-\eta}$, so at most ⌈C/η⌉ additions occur. Each $`B_{f}`$ has size at most $(\log  N)^{a} N^{\eta}$.
 
 <a id="supplement-14-page-5"></a>
 <a id="supplement-14-section-5"></a>
@@ -198,11 +198,11 @@ To obtain the short subset, start at the empty fingerprint f. Among the dictiona
 
 *An actual evaluator*
 
-Fix a training row $T_{i}$. There are polylogarithmically many possible fingerprints inside it. Put their containers and the row itself in an exceptional set $W_{i}$ of size $N^{\eta +o(1)}$. If j lies outside $W_{i}$ and X⊆$T_{i}$, then a fingerprint assigned to X∪{j} must contain j. Otherwise that fingerprint’s container would already contain j. Different outside vertices thus use disjoint possible extended keys.
+Fix a training row $`T_{i}`$. There are polylogarithmically many possible fingerprints inside it. Put their containers and the row itself in an exceptional set $`W_{i}`$ of size $N^{\eta +o(1)}$. If j lies outside $`W_{i}`$ and X⊆$`T_{i}`$, then a fingerprint assigned to X∪{j} must contain j. Otherwise that fingerprint’s container would already contain j. Different outside vertices thus use disjoint possible extended keys.
 
-Color fingerprints using a 2t-wise independent polynomial hash followed by reduction into N colors. For t fixed outside vertices, a union bound over polylogarithmically many key choices per vertex gives collision probability at most $(2L^{2}/N)^{t}$, where L bounds the possible keys in one row. Conditioning on the chosen old key colors leaves the t distinct extended keys independent. A factorial-moment bound puts the probability of at least $N^{\eta}$ spoiled vertices in a row below (4L²/$N^{\eta}$)<sup>t</sup>. Taking t > (C+1)/η covers all rows. The finite polynomial hash family permits deterministic seed search in polynomial time for these fixed constants. The archive gives the integer construction and the complete bounds.
+Color fingerprints using a 2t-wise independent polynomial hash followed by reduction into N colors. For t fixed outside vertices, a union bound over polylogarithmically many key choices per vertex gives collision probability at most $(2L^{2}/N)^{t}$, where L bounds the possible keys in one row. Conditioning on the chosen old key colors leaves the t distinct extended keys independent. A factorial-moment bound puts the probability of at least $N^{\eta}$ spoiled vertices in a row below (4L²/$`N^{\eta}`$)<sup>t</sup>. Taking t > (C+1)/η covers all rows. The finite polynomial hash family permits deterministic seed search in polynomial time for these fixed constants. The archive gives the integer construction and the complete bounds.
 
-An unspoiled j outside $W_{i}$ has a new address on every extended face. Its low-weight addresses are distinct, and any larger input uses the default or a color that the old face lacks. Thus the predictor marks it even if it is ignored. On odd cycles the archive also checks the usual edge-endpoint and double-cover matching repairs on wrong training guesses.
+An unspoiled j outside $`W_{i}`$ has a new address on every extended face. Its low-weight addresses are distinct, and any larger input uses the default or a color that the old face lacks. Thus the predictor marks it even if it is ignored. On odd cycles the archive also checks the usual edge-endpoint and double-cover matching repairs on wrong training guesses.
 
 > On the 1,539-cycle, the 378 maximal honest trainings each identify at most 9 of 769 ignored vertices. Running the prefix algorithm on exactly the same order, label function and graph takes 1,916,038 forward calls and returns a minimum cover of 770. On the 99-cycle the same comparison gives an exact cover of 50 in 7,652 calls.
 
@@ -215,7 +215,7 @@ A separate adaptive bound applies before enough addresses have been seen. If a d
 
 *Additive encoders*
 
-Now let the address be a fixed offset plus $\sum_{v\in X}$ $g_{v}$ in an explicitly represented finite abelian group of order M. Encode J using its difference set $D_{J}$ = Σ(J)−Σ(J), where Σ(J) is the set of Boolean subset sums of the physical ignored columns. Any physical column in $D_{J}$ is ignored. If an essential v had such a column, two ignored-only subsets would equalize the before and after addresses on every assignment of the other essential bits.
+Now let the address be a fixed offset plus $`\sum_{v\in X}`$ $`g_{v}`$ in an explicitly represented finite abelian group of order M. Encode J using its difference set $`D_{J}`$ = Σ(J)−Σ(J), where Σ(J) is the set of Boolean subset sums of the physical ignored columns. Any physical column in $`D_{J}`$ is ignored. If an essential v had such a column, two ignored-only subsets would equalize the before and after addresses on every assignment of the other essential bits.
 
 Suppose there is a subgroup H whose physical columns are all ignored and at most b ignored vertices have columns outside H. The subgroup and the exceptional vertices are hidden. In a graph of maximum degree Δ, a verified cover of size at most |S| can be found in $M^{O((\Delta +1)^{3})}$ $2^{O((\Delta +1)b)}$ poly(N,M) time given the numerical bound b.
 
@@ -232,7 +232,7 @@ For bounded exponent e, the previous aperiodic signed-sum bound supplies a publi
 
 *Exact polynomial-time extraction*
 
-Fix a prime p and Δ. Suppose each input column in GF$(p)^{r}$ has at most two nonzero entries in some common basis. The basis need not be supplied. For M = $p^{r}$ polynomial in N, deterministic exact extraction at |S| is possible for every fitting decoder and every input multiplicity. For p = 2,3 the earlier signed-span theorem already covers arbitrary columns. Consider p ≥ 5.
+Fix a prime p and Δ. Suppose each input column in GF$`(p)^{r}`$ has at most two nonzero entries in some common basis. The basis need not be supplied. For M = $p^{r}$ polynomial in N, deterministic exact extraction at |S| is possible for every fitting decoder and every input multiplicity. For p = 2,3 the earlier signed-span theorem already covers arbitrary columns. Consider p ≥ 5.
 
 Let c = 8 binom(p,2)(3p−4)+p−1 and k = ⌈c/2⌉. Any c bases of two-coordinate vectors in a common ambient coordinate system have all vectors of their space as Boolean subset sums. [Esperet, de Joannis de Verclos, Le and Thomassé, Corollary 4](https://arxiv.org/pdf/1701.03366)
 
@@ -240,7 +240,7 @@ Start with the zero subgroup and pass repeatedly to quotients. In quotient dimen
 
 Project U isomorphically onto pivot coordinates, which preserves two-sparsity. The k bases and their negatives give at least c two-coordinate bases. Their subset sums cover U, equivalently the original positions have all of U as signed sums since selecting both signs cancels. Add the lifted subgroup to the existing signed-sum subgroup. The physical positions used at this stage were nonzero after quotienting and thus disjoint from the positions already used.
 
-Contract U one chosen basis vector at a time. To quotient by v eliminate a coordinate i with $v_{i}$ ≠ 0 by subtracting ($x_{i}$/$v_{i}$)v and dropping i. A vector that loses one nonzero coordinate gains at most one other. Every later column stays two-sparse. When the process stops, fewer than kr ignored nonzero positions remain outside the constructed subgroup, or the quotient is trivial. The preceding theorem with b = kr applies. The extraction algorithm never searches for that hidden basis.
+Contract U one chosen basis vector at a time. To quotient by v eliminate a coordinate i with $`v_{i}`$ ≠ 0 by subtracting ($`x_{i}`$/$`v_{i}`$)v and dropping i. A vector that loses one nonzero coordinate gains at most one other. Every later column stays two-sparse. When the process stops, fewer than kr ignored nonzero positions remain outside the constructed subgroup, or the quotient is trivial. The preceding theorem with b = kr applies. The extraction algorithm never searches for that hidden basis.
 
 <a id="supplement-14-page-8"></a>
 <a id="supplement-14-section-8"></a>
@@ -266,13 +266,13 @@ The replay tests the exact arithmetic-interval threshold at every prime through 
 
 *Arbitrary nonlinear addresses*
 
-For x,u in GF$(2)^{N}$, let $χ_{u}$(x) = $(-1)^{u\cdot x}$, with values in GF(3). These characters form a basis of all functions to GF(3) because their Gram matrix has nonzero diagonal $2^{N}$. Regard the decoded Boolean value as 0 or 1 in GF(3). Its sparsity s counts nonzero Walsh coefficients in this field. This assumption concerns the composed function on physical inputs. The public evaluator can be arbitrary.
+For x,u in GF$`(2)^{N}`$, let $`χ_{u}`$(x) = $(-1)^{u\cdot x}$, with values in GF(3). These characters form a basis of all functions to GF(3) because their Gram matrix has nonzero diagonal $2^{N}$. Regard the decoded Boolean value as 0 or 1 in GF(3). Its sparsity s counts nonzero Walsh coefficients in this field. This assumption concerns the composed function on physical inputs. The public evaluator can be arbitrary.
 
 > For supplied s ≥ 1, construct in poly(N,M,s) time a public list of O(M(1+Ns)²) characters containing every nonzero Fourier term of every compatible function of sparsity at most s. The list may include other characters.
 
-Choose q, a power of two, greater than (s−1)(N−1), with q ≥ 2. Use all shifts w(a,b) for a,b in GF(q), whose ith bit is the field trace Tr($ba^{i}$), i = 0,…,N−1. For each u put U(T) = Σ $u_{i} T^{i}$. Given a term u in an s-sparse polynomial, some a separates U(a) from the values for all its other terms by the polynomial root bound. For this a, summing the translates F(x+w(a,b)) with weights $(-1)^{Tr(bU(a))}$ over b isolates a nonzero multiple of $χ_{u}$(x) by character orthogonality. The scalar q is invertible in GF(3).
+Choose q, a power of two, greater than (s−1)(N−1), with q ≥ 2. Use all shifts w(a,b) for a,b in GF(q), whose ith bit is the field trace Tr($ba^{i}$), i = 0,…,N−1. For each u put U(T) = Σ $`u_{i} T^{i}`$. Given a term u in an s-sparse polynomial, some a separates U(a) from the values for all its other terms by the polynomial root bound. For this a, summing the translates F(x+w(a,b)) with weights $(-1)^{Tr(bU(a))}$ over b isolates a nonzero multiple of $`χ_{u}`$(x) by character orthogonality. The scalar q is invertible in GF(3).
 
-Every translate of F lies in the span of the public functions 1[E(x+w) = address], one for each shift w and address. Thus every genuine $χ_{u}$ lies in a shared feature space of dimension at most Mq². The algorithm can use the distinct address columns actually seen in each finite evaluation matrix. It need not enumerate unreachable address names.
+Every translate of F lies in the span of the public functions 1[E(x+w) = address], one for each shift w and address. Thus every genuine $`χ_{u}`$ lies in a shared feature space of dimension at most Mq². The algorithm can use the distinct address columns actually seen in each finite evaluation matrix. It need not enumerate unreachable address names.
 
 To construct the list, grow frequency strings one bit at a time. For a provisional list of h distinct prefix characters choose h physical prefix inputs where their h-by-h evaluation matrix is nonsingular. One deterministic method builds the row of ones and closes its span under coordinatewise multiplication by the sign pattern for each single input-bit flip. Gaussian elimination keeps an independent basis of actual evaluation rows. The row space is full by orthogonality. Set future input bits to zero and keep the candidates whose restricted signatures lie in the span of the public feature signatures. Every true prefix survives. At most Mq² signatures survive, since the tested character signatures are independent. This inductive procedure needs only polynomially many forward queries.
 
@@ -283,15 +283,15 @@ To construct the list, grow frequency strings one bit at a time. For a provision
 
 *Entropy and constructive compression*
 
-Let $F_{1}$,…,$F_{h}$ be any collection of compatible Boolean functions, each with at most s nonzero GF(3) characters. The joint binary rank of all their frequency vectors is at most s H(E(X)) ≤ s $\log_{2}$ M for uniform X. One can construct a public linear map of rank at most ⌊s $\log_{2}$ M⌋ through which every compatible s-sparse Boolean function factors.
+Let $`F_{1}`$,…,$`F_{h}`$ be any collection of compatible Boolean functions, each with at most s nonzero GF(3) characters. The joint binary rank of all their frequency vectors is at most s H(E(X)) ≤ s $`\log_{2}`$ M for uniform X. One can construct a public linear map of rank at most ⌊s $`\log_{2}`$ M⌋ through which every compatible s-sparse Boolean function factors.
 
 To prove the entropy bound, consider a new function after earlier frequencies have spanned B. Select at most s shifts for which the translate-sign matrix on its distinct terms is invertible. Such rows exist by character independence. The values of the new function at these shifts recover every supported character at X by linear inversion over GF(3). If m new frequency directions extend B, their independent parity bits have conditional entropy m given B(X). Here B(X) records the parities for any basis of B.
 
-The conditional entropy of all the selected shifted outputs is at most the sum of their conditional entropies. Under uniform X, translating X also translates B(X) by a constant, so each summand equals H($F_{j}$(X) given B(X)). Earlier functions are determined by B(X). Thus m ≤ s H($F_{j}$ given earlier functions). The chain rule summed over j bounds the total rank by s times the joint entropy, at most s H(E(X)).
+The conditional entropy of all the selected shifted outputs is at most the sum of their conditional entropies. Under uniform X, translating X also translates B(X) by a constant, so each summand equals H($`F_{j}`$(X) given B(X)). Earlier functions are determined by B(X). Thus m ≤ s H($`F_{j}`$ given earlier functions). The chain rule summed over j bounds the total rank by s times the joint entropy, at most s H(E(X)).
 
-For the algorithm, enumerate all polynomials on at most s frequencies of the public list from the preceding page. Test whether they are Boolean using all patterns on a basis of their at most s frequency vectors. Keep the Boolean candidates. If their joint rank exceeds s $\log_{2}$ M, greedily choose a subfamily first crossing that bound. Its joint rank R is at most s $\log_{2}$ M + s. The entropy inequality applied with its joint value as the encoder shows it assumes more than M different joint patterns.
+For the algorithm, enumerate all polynomials on at most s frequencies of the public list from the preceding page. Test whether they are Boolean using all patterns on a basis of their at most s frequency vectors. Keep the Boolean candidates. If their joint rank exceeds s $`\log_{2}`$ M, greedily choose a subfamily first crossing that bound. Its joint rank R is at most s $`\log_{2}`$ M + s. The entropy inequality applied with its joint value as the encoder shows it assumes more than M different joint patterns.
 
-Enumerate all $2^{R}$ patterns on a frequency basis and lift them to physical inputs by binary linear algebra. Query E at witnesses for M+1 distinct joint outputs. Some pair has the same address, so every candidate separating that pair can be deleted. At least one is deleted and all genuinely compatible functions survive. Repeating eventually leaves a joint frequency basis of rank at most s $\log_{2}$ M. It is the promised public linear map. The runtime is $(NM)^{O(s)} 2^{O(s \log (s+1))}$ up to polynomial preprocessing, and is polynomial for fixed s.
+Enumerate all $2^{R}$ patterns on a frequency basis and lift them to physical inputs by binary linear algebra. Query E at witnesses for M+1 distinct joint outputs. Some pair has the same address, so every candidate separating that pair can be deleted. At least one is deleted and all genuinely compatible functions survive. Repeating eventually leaves a joint frequency basis of rank at most s $`\log_{2}`$ M. It is the promised public linear map. The runtime is $(NM)^{O(s)} 2^{O(s \log (s+1))}$ up to polynomial preprocessing, and is polynomial for fixed s.
 
 <a id="supplement-14-page-11"></a>
 <a id="supplement-14-section-11"></a>
@@ -304,11 +304,11 @@ A normalized fitting function has positive singleton value at every essential ve
 
 For any X one can compute B⊆X of size at most d satisfying X⊆J if and only if B⊆J, simultaneously for every normalized compatible decoder. Process the elements of X in order, adding one to the current B. If its size reaches d+1, two distinct subsets U,W have the same address. Drop one v in their symmetric difference. If every remaining vertex of B were ignored but v essential, the two decoded outputs would be zero and the positive singleton value at v. Their equal address rules this out. Dropping v thus preserves the equivalence. At most 2M evaluations per added vertex find a collision.
 
-Use the set of singleton addresses in B as the new address of X. For each compatible normalized F, the disjunction on its support is one exactly when one of these singleton addresses decodes positively. The new common range has at most $\sum_{i\le d}$ binom(K,i) values. Complementing the final prefix representatives from page [2](#supplement-14-page-2) gives a list containing all such supports, possibly with extraneous candidates. All computations use the original forward evaluator.
+Use the set of singleton addresses in B as the new address of X. For each compatible normalized F, the disjunction on its support is one exactly when one of these singleton addresses decodes positively. The new common range has at most $`\sum_{i\le d}`$ binom(K,i) values. Complementing the final prefix representatives from page [2](#supplement-14-page-2) gives a list containing all such supports, possibly with extraneous candidates. All computations use the original forward evaluator.
 
 > In the worst case a single public encoder representing all these disjunctions needs $2^{\Omega ((\log  M)^{2})}$ addresses. This matches the exponent order of the construction and holds even if all of the relevant supports are minimum covers, when degree is unrestricted.
 
-Use the earlier coset-clique example. Give each word of GF$(2)^{r}$ one vertex and sum the selected words to obtain M = $2^{r}$ addresses. Fix a subspace U of dimension h = ⌊r/2⌋ and make each coset a clique. For every complement W of U, let the decoder test whether the sum lies outside W. It fits all edges. Its ignored vertices are exactly W, one per clique. There are $2^{h(r-h)}$ such complements, graphs of the linear maps from a fixed complement to U. On input X = W the disjunction for W is zero, whereas every other complement’s disjunction is one. The common encoder must distinguish all these X.
+Use the earlier coset-clique example. Give each word of GF$`(2)^{r}`$ one vertex and sum the selected words to obtain M = $2^{r}$ addresses. Fix a subspace U of dimension h = ⌊r/2⌋ and make each coset a clique. For every complement W of U, let the decoder test whether the sum lies outside W. It fits all edges. Its ignored vertices are exactly W, one per clique. There are $2^{h(r-h)}$ such complements, graphs of the linear maps from a fixed complement to U. On input X = W the disjunction for W is zero, whereas every other complement’s disjunction is one. The common encoder must distinguish all these X.
 
 For a connected degree-two example, interleave the word vertices around a cycle with separator vertices all carrying one new independent column. Keep the same decoders with W in the old space. All edge sums have a nonzero new coordinate and the complements remain distinguishable, with 2M available original addresses. Here the example allows support surplus. Both lower bounds concern a common re-encoding of all disjunctions. Returning any one good cover is easier on these graph families.
 
@@ -321,15 +321,15 @@ For a connected degree-two example, interleave the word vertices around a cycle 
 
 The worst-case range is already necessary on the monograph’s connected twice-subdivided cubic graphs when every hidden support is a minimum cover. Every witness below is a read-once formula using exactly τ−1 gates. The original public encoder has only O(N) addresses.
 
-Let m = $2^{d}$, d ≥ 2. For every g in GF$(2)^{d}$ form a triangle on variable vertices (g,0),(g,1) and a hub. Join each hub to its own vertex on a common m-cycle. Attach one five-vertex cap to each variable vertex by its port. The cap is $K_{4}$ with one edge subdivided, using its subdivision vertex as port. This makes a connected simple cubic core with 14m vertices and 21m edges.
+Let m = $2^{d}$, d ≥ 2. For every g in GF$`(2)^{d}`$ form a triangle on variable vertices (g,0),(g,1) and a hub. Join each hub to its own vertex on a common m-cycle. Attach one five-vertex cap to each variable vertex by its port. The cap is $`K_{4}`$ with one edge subdivided, using its subdivision vertex as port. This makes a connected simple cubic core with 14m vertices and 21m edges.
 
-For a hidden parameter a in GF$(2)^{d}$, choose as ignored (g,t) with t = a·g, alternate cycle vertices, and the two old endpoints of the removed edge in each cap. This is an independent set meeting the maximum within each triangle, the cycle and each cap, so α = 11m/2. The hubs and ports are fixed essential vertices. Every core edge except the variable pair in each triangle has a fixed essential endpoint.
+For a hidden parameter a in GF$`(2)^{d}`$, choose as ignored (g,t) with t = a·g, alternate cycle vertices, and the two old endpoints of the removed edge in each cap. This is an independent set meeting the maximum within each triangle, the cycle and each cap, so α = 11m/2. The hubs and ports are fixed essential vertices. Every core edge except the variable pair in each triangle has a fixed essential endpoint.
 
 Double subdivide. On a variable-pair edge give its new vertices the opposite endpoint’s variable labels, so statuses alternate along the path. On any other edge, choose the new vertex next to a fixed essential endpoint as fixed ignored and make the other fixed essential. Each old edge contributes one new ignored vertex. The subdivision identity from the companion report proves maximal size α(H) = 53m/2 on N = 56m vertices. Its complement has size τ(H) = 59m/2.
 
-The public address stores the OR of the fixed-essential input bits and the sum in GF$(2)^{d+1}$ of the selected variable labels (g,t). On this sum the hidden decoder applies t+a·g and ORs it with the fixed flag. Every edge is positive. On physical inputs this is the OR of one disjunction and one parity on disjoint essential sets. It uses |S|−1 = τ−1 gates, optimal by the essential-input bound.
+The public address stores the OR of the fixed-essential input bits and the sum in GF$`(2)^{d+1}`$ of the selected variable labels (g,t). On this sum the hidden decoder applies t+a·g and ORs it with the fixed flag. Every edge is positive. On physical inputs this is the OR of one disjunction and one parity on disjoint essential sets. It uses |S|−1 = τ−1 gates, optimal by the essential-input bound.
 
-For a k-dimensional subspace U, query the input consisting of original (g,0) vertices for a basis of U. The disjunction on $S_{a}$ returns zero exactly when a is orthogonal to U. Distinct U give distinct profiles over the m decoders, forcing distinct common addresses even on weight-k inputs. The graphs of linear maps from k fixed coordinates to the other d−k give $2^{k(d-k)}$ such U. At k = ⌊d/2⌋ this proves the quasipolynomial lower bound with M ≤ 4m. The construction allows any individual minimum cover to be recovered directly.
+For a k-dimensional subspace U, query the input consisting of original (g,0) vertices for a basis of U. The disjunction on $`S_{a}`$ returns zero exactly when a is orthogonal to U. Distinct U give distinct profiles over the m decoders, forcing distinct common addresses even on weight-k inputs. The graphs of linear maps from k fixed coordinates to the other d−k give $2^{k(d-k)}$ such U. At k = ⌊d/2⌋ this proves the quasipolynomial lower bound with M ≤ 4m. The construction allows any individual minimum cover to be recovered directly.
 
 <a id="supplement-14-page-13"></a>
 <a id="supplement-14-section-13"></a>
@@ -338,23 +338,23 @@ For a k-dimensional subspace U, query the input consisting of original (g,0) ver
 
 *Counting all disjunction profiles*
 
-Fix the m hidden parameters in the preceding cubic example. Two physical inputs can share an address in a common disjunction encoder precisely when all m support disjunctions give them the same output. The smallest possible range is therefore the exact number of distinct output profiles. For these witnesses the profiles are indexed by all affine subspaces of GF$(2)^{d}$ and one additional empty set.
+Fix the m hidden parameters in the preceding cubic example. Two physical inputs can share an address in a common disjunction encoder precisely when all m support disjunctions give them the same output. The smallest possible range is therefore the exact number of distinct output profiles. For these witnesses the profiles are indexed by all affine subspaces of GF$`(2)^{d}`$ and one additional empty set.
 
 An input that includes a fixed essential vertex has no parameter on which the disjunction returns zero. Otherwise, each selected variable with label (g,t) imposes the equation a·g = t for that disjunction to be zero. The simultaneous solution set is empty or affine. Conversely, for any affine subspace, choose a basis of its normal space and the corresponding right-hand sides. The original endpoint with each of those labels is present. The selected endpoints realize exactly that subspace. A fixed essential vertex realizes the empty set of parameters.
 
-Let [d choose k]<sub>2</sub> denote the Gaussian binomial coefficient, the number of k-dimensional linear subspaces in GF$(2)^{d}$. Each has $2^{d-k}$ affine translates. Thus the exact minimum common range for the displayed m functions is
+Let [d choose k]<sub>2</sub> denote the Gaussian binomial coefficient, the number of k-dimensional linear subspaces in GF$`(2)^{d}`$. Each has $2^{d-k}$ affine translates. Thus the exact minimum common range for the displayed m functions is
 
-$$
+```math
 1+\sum_{k=0}^d 2^{d-k}\genfrac{[}{]}{0pt}{}{d}{k}_{2}=2^{\lfloor(d+1)^2/4\rfloor+O(1)}.
-$$
+```
 
-The product formula for [d choose k]<sub>2</sub> bounds it between $2^{k(d-k)}$ and a constant times that quantity, since the product of (1−$2^{-j}$) over positive integers j is positive. The maximum exponent in the displayed sum is (k+1)(d−k) at a middle dimension. The other terms decay quadratically in the displacement in their exponents, so their total is within a constant multiple of the maximum. Storing a reduced system of equations or a single inconsistency code attains the exact range. All 4m addresses of the original encoder are reachable.
+The product formula for [d choose k]<sub>2</sub> bounds it between $2^{k(d-k)}$ and a constant times that quantity, since the product of (1−$`2^{-j}`$) over positive integers j is positive. The maximum exponent in the displayed sum is (k+1)(d−k) at a middle dimension. The other terms decay quadratically in the displacement in their exponents, so their total is within a constant multiple of the maximum. Storing a reduced system of equations or a single inconsistency code attains the exact range. All 4m addresses of the original encoder are reachable.
 
 For d = 6, the original graph has 3,584 vertices and the encoder has 256 addresses. Across 64 minimum-support witnesses the replay obtains exactly 26,388 disjunction profiles. Listing the 64 witnesses or returning one minimum cover has a different output requirement.
 
 ##### Placing the examples exactly at the square-root cover budget
 
-The core excess n/2−α is B = 3m/2. Insert copies of $K_{3,3}$ with one edge removed in series along a fixed spine edge, using the missing edge’s endpoints as ports. Its independent optimum is three if at most one port is forbidden and two if both are forbidden. The edge-replacement argument from the companion report therefore adds six core vertices and three independent vertices per copy. Choose one entire side as fixed ignored, oriented to avoid the old ignored endpoint. All new statuses are fixed. Double subdivision adds 24 vertices per copy and preserves excess. For all d ≥ 5 take the first order N′ ≥ B². Then B² ≤ N′ < B²+24 and τ(H′) = N′/2 + ⌊√N′⌋. The disjunction profiles still include every original system and no additional types. At d = 6 this gives N′ = 9,224, τ = 4,708 and the same 26,388 profiles. Since log N′ = Θ(d), the exponent-order obstruction also holds at this exact budget.
+The core excess n/2−α is B = 3m/2. Insert copies of $`K_{3,3}`$ with one edge removed in series along a fixed spine edge, using the missing edge’s endpoints as ports. Its independent optimum is three if at most one port is forbidden and two if both are forbidden. The edge-replacement argument from the companion report therefore adds six core vertices and three independent vertices per copy. Choose one entire side as fixed ignored, oriented to avoid the old ignored endpoint. All new statuses are fixed. Double subdivision adds 24 vertices per copy and preserves excess. For all d ≥ 5 take the first order N′ ≥ B². Then B² ≤ N′ < B²+24 and τ(H′) = N′/2 + ⌊√N′⌋. The disjunction profiles still include every original system and no additional types. At d = 6 this gives N′ = 9,224, τ = 4,708 and the same 26,388 profiles. Since log N′ = Θ(d), the exponent-order obstruction also holds at this exact budget.
 
 <a id="supplement-14-page-14"></a>
 <a id="supplement-14-section-14"></a>
@@ -363,7 +363,7 @@ The core excess n/2−α is B = 3m/2. Insert copies of $K_{3,3}$ with one edge r
 
 *Reading the guarantees*
 
-A shift z is a period of F precisely when it is orthogonal to each nonzero frequency vector of F. Indeed translation multiplies a term by $χ_{u}$(z) and the character basis is independent over GF(3). The essential coordinates are the union of the supports of those vectors. If their binary span has dimension at most t, some t of the listed vectors, allowing repeats or zero, already give that union. Enumerate these choices and return the smallest verified cover. The empty support is also tested. Running time after the list is built is $(1+Mq^{2})^{O(t)}$poly(N). Taking s = $2^{t}$ suffices for any function of t physical parities.
+A shift z is a period of F precisely when it is orthogonal to each nonzero frequency vector of F. Indeed translation multiplies a term by $`χ_{u}`$(z) and the character basis is independent over GF(3). The essential coordinates are the union of the supports of those vectors. If their binary span has dimension at most t, some t of the listed vectors, allowing repeats or zero, already give that union. Enumerate these choices and return the smallest verified cover. The empty support is also tested. Running time after the list is built is $`(1+Mq^{2})^{O(t)}`$poly(N). Taking s = $2^{t}$ suffices for any function of t physical parities.
 
 An earlier archive already proved recovery for a fixed number of physical parities using vectors of many translated addresses. The present construction tests individual translated indicators in one shared linear span. It also supplies a single public linear map for all compatible sparse functions. It allows nonlinear evaluators and does not assume that Walsh coefficients over the reals coincide with those over GF(3).
 

@@ -22,13 +22,13 @@ The exceptional singleton fibers are deliberately small. Sections 14–16 give a
 
 The encoder itself can be nonlinear while every one of its fibers is an affine flat. It may use a different flat for every output. Suppose only forward evaluation is available. Fix a key $K$ in a fiber $K+V$ of codimension $h$, and let $\rho$ be the logarithm of its exact list number from Section 3.
 
-If $h+\rho \le L\tau +s$, probing all changes to at most $s+1$ key bits suffices to recover a cover of size at most $\lfloor (h+\rho)/L\rfloor$. For constant $s$, polynomial list length and $L>s$ this is a deterministic polynomial-time minimum-cover algorithm on that fiber.
+If $h+\rho \le L\tau +s$, probing all changes to at most $s+1$ key bits suffices to recover a cover of size at most $\lfloor (h+\rho)/L\rfloor$. For constant $s$, polynomial list length and $`L\gt s`$ this is a deterministic polynomial-time minimum-cover algorithm on that fiber.
 
-Choose covers $W$ realizing $\rho$. Inside $V$ let $V_{0}$ consist of vectors zero on $W$. Its dimension is $d-h-\rho$. In the coordinates outside $W$, this binary code therefore has at most $h+\rho -\vert W\vert \le s$ independent parity checks. The kernel of an $s$-row matrix has a basis of words of weight at most $s+1$. Choose independent pivot columns and express each nonpivot as a sum of them. Its single nonpivot coordinate distinguishes the resulting kernel basis word.
+Choose covers $W$ realizing $\rho$. Inside $V$ let $`V_{0}`$ consist of vectors zero on $W$. Its dimension is $d-h-\rho$. In the coordinates outside $W$, this binary code therefore has at most $h+\rho -\vert W\vert \le s$ independent parity checks. The kernel of an $`s`$-row matrix has a basis of words of weight at most $s+1$. Choose independent pivot columns and express each nonpivot as a sum of them. Its single nonpivot coordinate distinguishes the resulting kernel basis word.
 
-Compute $U$ as the span of every probed direction that keeps $E(K)$ unchanged. The fiber hypothesis gives $V_{0}\subseteq U\subseteq V$. Write $t=\dim U-\dim V_{0}$. The computable orthogonal space $U^{\perp}$ has $\operatorname{rank} h+\rho -t$. Adding the units in $W$ raises this rank by $t$, since the vectors in $U$ zero on $W$ are exactly $V_{0}$. The branching algorithm of Section 3 finds a covering extension of rank at most $h+\rho$ in $O(2^{\rho})$ polynomial-time steps. Its smallest covered layer gives the result.
+Compute $U$ as the span of every probed direction that keeps $E(K)$ unchanged. The fiber hypothesis gives $`V_{0}\subseteq U\subseteq V`$. Write $`t=\dim U-\dim V_{0}`$. The computable orthogonal space $U^{\perp}$ has $`\mathrm{rank}\,h+\rho -t`$. Adding the units in $W$ raises this rank by $t$, since the vectors in $U$ zero on $W$ are exactly $`V_{0}`$. The branching algorithm of Section 3 finds a covering extension of rank at most $h+\rho$ in $O(2^{\rho})$ polynomial-time steps. Its smallest covered layer gives the result.
 
-If an encoder has at most $2^{b}$ output values and every fiber has list number at most $p$, a uniform key lies in a fiber of codimension exceeding $b+j$ with probability at most $2^{-j-1}$ for nonnegative integer $j$. This follows by adding the sizes of those small fibers. When $b+\lfloor \log_{2} p\rfloor \le L\tau +s$, use probe radius $s+j+1$ to obtain the bound with high probability even for unequal affine fibers. For balanced fibers the deterministic bound applies at every key.
+If an encoder has at most $2^{b}$ output values and every fiber has list number at most $p$, a uniform key lies in a fiber of codimension exceeding $b+j$ with probability at most $2^{-j-1}$ for nonnegative integer $j$. This follows by adding the sizes of those small fibers. When $`b+\lfloor \log_{2} p\rfloor \le L\tau +s`$, use probe radius $s+j+1$ to obtain the bound with high probability even for unequal affine fibers. For balanced fibers the deterministic bound applies at every key.
 
 The replay recovered exact covers in 1,728 searches using only the evaluators of hidden affine fibers. It also checked all pairwise constraints in 88 fibers from the exceptional-output construction in Section 9. The balanced lower bound in Section 16 allows nonlinear fibers.
 
@@ -36,13 +36,13 @@ The replay recovered exact covers in 1,728 searches using only the evaluators of
 
 #### 11. Why two flips suffice at one spare bit
 
-Suppose the encoder $E$ has at most $M$ outputs and one completion works for every key with a given output. Let $s=\log_{2} M-L\tau$ be its surplus. Draw a uniform key $K$. For a positive integer $t$, query $E$ on every key within Hamming distance $2t$ of $K$. Put a coordinate in $P$ if it takes the same value on every probed key with observation $E(K)$. Return the smallest layer of $P$ that covers the graph.
+Suppose the encoder $E$ has at most $M$ outputs and one completion works for every key with a given output. Let $`s=\log_{2} M-L\tau`$ be its surplus. Draw a uniform key $K$. For a positive integer $t$, query $E$ on every key within Hamming distance $2t$ of $K$. Put a coordinate in $P$ if it takes the same value on every probed key with observation $E(K)$. Return the smallest layer of $P$ that covers the graph.
 
 Every trial returns a verified cover. The chance that it is larger than a minimum cover is at most
 
-$$
+```math
 [s+t(2^{s}-1)^{1/t}]/L.
-$$
+```
 
 With one spare bit, $t=1$ gives failure probability at most $2/L$. The conclusion applies to arbitrary nonlinear encoders and unequal fiber sizes.
 
@@ -52,9 +52,9 @@ Fix a fiber $S$ and one compatible box $B$. Let $W$ be its pinned coordinates. T
 
 All charges in this box reach distinct points. In a collision, the two centers lie at distance at most $2t$. They must therefore agree on every coordinate chosen at either center. They differ exactly on the symmetric difference of the two chosen sets. Hence the centers and chosen sets are identical.
 
-Every box has size at most $2^{d-L\tau}$. Summing the distinct-point bound over all fibers gives $E[\sum_{0\le j\le t} \binom{m}{j}]\le 2^{s}$. For $m\ge 1$, the sum over $1\le j\le t$ is at least $(m/t)^{t}$. Use its $j=t$ term for $m\ge t$ and its $j=1$ term for $m<t$. Convexity yields $E[m]\le t(2^{s}-1)^{1/t}$.
+Every box has size at most $2^{d-L\tau}$. Summing the distinct-point bound over all fibers gives $`E[\sum_{0\le j\le t} \binom{m}{j}]\le 2^{s}`$. For $m\ge 1$, the sum over $1\le j\le t$ is at least $(m/t)^{t}$. Use its $j=t$ term for $m\ge t$ and its $j=1$ term for $m\lt t$. Convexity yields $`E[m]\le t(2^{s}-1)^{1/t}`$.
 
-On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\vert$. Thus $E\vert W\vert \le H(E(K))\le \log_{2} M$. The observed $P$ consists of $W$ and the $m$ missed free coordinates. If all $L$ layers are larger than minimum, $\vert P\vert -L\tau \ge L$. Markov’s inequality proves the bound. More generally, $s\le C \log_{2} L$ and a fixed integer $t>C$ give polynomial time and success tending to one.
+On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\vert$. Thus $`E\vert W\vert \le H(E(K))\le \log_{2} M`$. The observed $P$ consists of $W$ and the $m$ missed free coordinates. If all $L$ layers are larger than minimum, $\vert P\vert -L\tau \ge L$. Markov’s inequality proves the bound. More generally, $`s\le C \log_{2} L`$ and a fixed integer $`t\gt C`$ give polynomial time and success tending to one.
 
 <a id="supplement-09-section-12"></a>
 
@@ -62,15 +62,15 @@ On a uniform input, each observed fiber fits in a box of dimension $d-\vert W\ve
 
 Suppose each observation has a list of at most $p$ completions. Assign each key to its first successful table in some witnessing list for its observation. These hidden cells $S$ form a partition with at most $Mp$ parts. Each cell fits in its own compatible box $B$. The algorithm still sees only the public observation, and it tests every layer of its computed set $P$ directly against the graph.
 
-Write $d=vL$ and $s=\log_{2}(Mp)-L\tau$. Assume $s\le C \log_{2} L$ and $d\le L^{b}$ for constants $C,b$, and $p \log_{2} d=o(L)$. Fix an integer $t>C$. Querying a radius-$2t$ ball about a uniform key recovers a minimum cover with probability tending to one.
+Write $d=vL$ and $`s=\log_{2}(Mp)-L\tau`$. Assume $`s\le C \log_{2} L`$ and $d\le L^{b}$ for constants $C,b$, and $`p \log_{2} d=o(L)`$. Fix an integer $`t\gt C`$. Querying a radius-$`2t`$ ball about a uniform key recovers a minimum cover with probability tending to one.
 
-The previous section’s argument on the hidden partition gives $E[\vert W\vert -L\tau +m]\le s+t(2^{s}-1)^{1/t}=o(L)$. A public fiber can have points from another cell nearby. These may cause the algorithm to omit a coordinate pinned in its own cell. We count the layers on which that can happen.
+The previous section’s argument on the hidden partition gives $`E[\vert W\vert -L\tau +m]\le s+t(2^{s}-1)^{1/t}=o(L)`$. A public fiber can have points from another cell nearby. These may cause the algorithm to omit a coordinate pinned in its own cell. We count the layers on which that can happen.
 
 ##### 12.1 Counting boxes that disagree near the sampled key
 
-Write $R=2t$ and $V(d,R)=\sum_{0\le j\le R} \binom{d}{j}$. For two boxes $B$ and $B'$ for the same observation put $a=\vert W(B)$ minus $W(B')\vert$. A point of $B$ within distance $R$ of $B'$ violates at most $R$ prescribed bits of $B'$. Once the violations have been chosen, every bit on the union of the two pinned sets is fixed. The number of such points is at most $V(d,R)\cdot 2^{d-L\tau -a}$.
+Write $R=2t$ and $`V(d,R)=\sum_{0\le j\le R} \binom{d}{j}`$. For two boxes $B$ and $B'$ for the same observation put $a=\vert W(B)$ minus $W(B')\vert$. A point of $B$ within distance $R$ of $B'$ violates at most $R$ prescribed bits of $B'$. Once the violations have been chosen, every bit on the union of the two pinned sets is fixed. The number of such points is at most $V(d,R)\cdot 2^{d-L\tau -a}$.
 
-There are at most $Mp^{2}$ ordered pairs. The probability of encountering a pair with $a\ge u$ is at most $p\cdot 2^{s-u}V(d,R)$. Choose $u=\lceil s+\log_{2} p+\log_{2} V(d,R)+2 \log_{2} L+1\rceil$. Outside an event of probability at most $L^{-2}$, a nearby box omits fewer than $u$ pins of the original box. At most $R$ shared pins have opposing values. All nearby boxes together can therefore erase at most $p(u+R)=o(L)$ true pins.
+There are at most $Mp^{2}$ ordered pairs. The probability of encountering a pair with $a\ge u$ is at most $p\cdot 2^{s-u}V(d,R)$. Choose $`u=\lceil s+\log_{2} p+\log_{2} V(d,R)+2 \log_{2} L+1\rceil`$. Outside an event of probability at most $L^{-2}$, a nearby box omits fewer than $u$ pins of the original box. At most $R$ shared pins have opposing values. All nearby boxes together can therefore erase at most $p(u+R)=o(L)$ true pins.
 
 A layer can fail to reveal its minimum cover if its true cover is larger than minimum, a free coordinate never changes in its hidden cell, or a true pin appears to vary. With probability tending to one, these three causes affect fewer than $L$ layers in total. At least one layer of the observed $P$ then equals its true minimum cover. Retaining the smallest verified cover finds it.
 
@@ -102,15 +102,15 @@ The next three sections show what changes when the graph can have several minimu
 
 #### 14. Equal-size fibers with prescribed answers
 
-To give an arbitrary sequence of forward queries distinct answers, Section 9 used tiny exceptional fibers. Here every output must occur equally often. Append a disjoint edge $AB$ to the graph. On $m$ selected positions of this edge the two endpoint bit strings form a grid point $(a,b)$ in $[N]^{2}$, with $N=2^{m}$. A row fixes A everywhere, a column fixes $B$ everywhere, and a mixed box chooses a side separately at each position. Every such box admits one common completion.
+To give an arbitrary sequence of forward queries distinct answers, Section 9 used tiny exceptional fibers. Here every output must occur equally often. Append a disjoint edge $AB$ to the graph. On $m$ selected positions of this edge the two endpoint bit strings form a grid point $(a,b)$ in $`[N]^{2}`$, with $N=2^{m}$. A row fixes A everywhere, a column fixes $B$ everywhere, and a mixed box chooses a side separately at each position. Every such box admits one common completion.
 
 For $q$ prescribed grid points, choose $N$ polynomial in $q$. There are $2N$ labeled boxes including a distinct compatible label for each prescription. For any subset of prescriptions with distinct points, partition the grid among those same labels, respecting that subset and giving exactly $N/2$ points to every label.
 
 ##### 14.1 Constructing mixed boxes with room for a whole fiber
 
-There may be $u\le q$ prescriptions in a given group. Set $B=\lceil \log_{2}(2q+2)\rceil, k=16B, m=2k$. Choose $u$ binary words of length $k$ at mutual Hamming distance at least $k/4$. Greedily deleting balls of radius $k/4-1$ gives a code of size at least $2^{(1-h_{2}(1/4))k}>q$, where $h_{2}$ is binary entropy.
+There may be $u\le q$ prescriptions in a given group. Set $`B=\lceil \log_{2}(2q+2)\rceil, k=16B, m=2k`$. Choose $u$ binary words of length $k$ at mutual Hamming distance at least $k/4$. Greedily deleting balls of radius $k/4-1$ gives a code of size at least $`2^{(1-h_{2}(1/4))k}\gt q`$, where $`h_{2}`$ is binary entropy.
 
-Pair the $m$ positions. For each codeword select one position per pair according to its bit. This gives sets $S_{i}$ of size $m/2$ with $\vert S_{i}\triangle S_{j}\vert \ge k/2$. A mixed box through prescribed point $(a_{i},b_{i})$ fixes its A-bits on $S_{i}$ and its $B$-bits elsewhere. Its size is $N$. It meets a single row or column in at most $\sqrt{N}$ points. Two mixed boxes meet in at most $N\cdot 2^{-k/2}$ points because both sides are fixed wherever the two orientations differ.
+Pair the $m$ positions. For each codeword select one position per pair according to its bit. This gives sets $`S_{i}`$ of size $m/2$ with $`\vert S_{i}\triangle S_{j}\vert \ge k/2`$. A mixed box through prescribed point $`(a_{i},b_{i})`$ fixes its A-bits on $`S_{i}`$ and its $`B`$-bits elsewhere. Its size is $N$. It meets a single row or column in at most $\sqrt{N}$ points. Two mixed boxes meet in at most $N\cdot 2^{-k/2}$ points because both sides are fixed wherever the two orientations differ.
 
 Begin with all $N$ row labels and $N$ column labels. Remove $u$ row labels outside the prescribed rows and replace them with the $u$ mixed boxes. Each mixed box has more than $N/2$ points outside the removed rows and outside every other mixed box. The count lost is at most $u\sqrt{N}+uN\cdot 2^{-k/2}$.
 
@@ -122,21 +122,21 @@ Give each mixed label its prescribed point if required in this context. Fill its
 
 The mixed labels have taken $uN/2$ cells, all in the active $N-u$ rows. Their occupied cells meet any row or column at most $\Delta =u\sqrt{N}$ times. Give every cell of the $u$ removed rows to its column. We now assign each unclaimed active cell to either its row label or its column label.
 
-Select $N/2$ unclaimed cells in each active row for its row label. Column $j$ must have exactly $c_{j}=N/2-D_{j}$ such selections, where $D_{j}$ is the number already occupied by mixed labels in that column. Every other cell goes to its column label. Both row and column labels then contain exactly $N/2$ points.
+Select $N/2$ unclaimed cells in each active row for its row label. Column $j$ must have exactly $`c_{j}=N/2-D_{j}`$ such selections, where $`D_{j}`$ is the number already occupied by mixed labels in that column. Every other cell goes to its column label. Both row and column labels then contain exactly $N/2$ points.
 
-The total row demand and the sum of the column quotas both equal $(N-u)N/2$. An integral bipartite flow exists if every set of $z$ active rows satisfies $\sum_{j} \min (c_{j},\deg_{z}(j))\ge zN/2$. Here $\deg_{z}(j)$ is the number of unclaimed cells in column $j$ on those $z$ rows. This is the cut condition for a network with unit capacity on each cell.
+The total row demand and the sum of the column quotas both equal $(N-u)N/2$. An integral bipartite flow exists if every set of $z$ active rows satisfies $`\sum_{j} \min (c_{j},\deg_{z}(j))\ge zN/2`$. Here $`\deg_{z}(j)`$ is the number of unclaimed cells in column $j$ on those $z$ rows. This is the cut condition for a network with unit capacity on each cell.
 
 ##### 15.1 All three possible sizes of a row set
 
-If $z\ge N/2$, then $\deg_{z}(j)\ge z-D_{j}\ge c_{j}$. The sum is the full demand $(N-u)N/2$, enough for these rows.
+If $z\ge N/2$, then $`\deg_{z}(j)\ge z-D_{j}\ge c_{j}`$. The sum is the full demand $(N-u)N/2$, enough for these rows.
 
-If $u\le z\le N/2$, every term is at least $z-D_{j}$. The sum is at least Nz$-uN/2$, which is at least $zN/2$ by $z\ge u$.
+If $u\le z\le N/2$, every term is at least $`z-D_{j}`$. The sum is at least Nz$`-uN/2`$, which is at least $zN/2$ by $z\ge u$.
 
-If $z<u$, every $c_{j}\ge N/2-\Delta \ge u$. The sum counts all available cells on the chosen rows. Each active row has at least $N-\Delta \ge N/2$ such cells.
+If $z\lt u$, every $`c_{j}\ge N/2-\Delta \ge u`$. The sum counts all available cells on the chosen rows. Each active row has at least $N-\Delta \ge N/2$ such cells.
 
 The cut conditions give an integral assignment. A finite flow algorithm also constructs it in time polynomial in $N$. The box labels and their fixed coordinates depend only on the list of points, while the allocation of cells inside those boxes can vary with a context.
 
-The archived program built 58 balanced partitions of a $64$-by-64 grid, checked all 237,568 cell assignments and 82 required labels, and confirmed that each of the 128 labels receives 32 cells. The tests include the same grid point prescribed several different labels in separate contexts.
+The archived program built 58 balanced partitions of a $`64`$-by-64 grid, checked all 237,568 cell assignments and 82 required labels, and confirmed that each of the 128 labels receives 32 cells. The tests include the same grid point prescribed several different labels in separate contexts.
 
 <a id="supplement-09-section-16"></a>
 
@@ -148,7 +148,7 @@ Even for equally frequent outputs, one completion per output and exactly one spa
 
 Fix a minimum cover of $G$. A header $h$ consists of all $L$ bits of each chosen vertex and the A-bits at the $L-m$ ordinary positions of the new edge. Its remaining $2m$ bits are the grid point. The other key bits form a context. For each queried header, designate a different mixed label for each distinct queried key with that header. Within one context, distinct full keys give distinct grid points. Section 15 therefore supplies a balanced partition meeting every prescription in that context.
 
-For other contexts with the same header, use a partition with no prescribed labels. For unqueried headers simply publish the grid row and the first $B$-bit. Every (header,label) has the same number of preimages because it receives $N/2$ cells in each context. One completion works for each pair using the fixed cover of $G$, side A on the ordinary positions, and the fixed box orientation on the grid positions.
+For other contexts with the same header, use a partition with no prescribed labels. For unqueried headers simply publish the grid row and the first $`B`$-bit. Every (header,label) has the same number of preimages because it receives $N/2$ cells in each context. One completion works for each pair using the fixed cover of $G$, side A on the ordinary positions, and the fixed box orientation on the grid positions.
 
 The output uses $L\tau +L-m+(m+1)=L(\tau +1)+1$ bits. The queried keys have distinct outputs. A permutation supported on at most $2q$ output names makes those outputs agree with the simulated answers. The evaluator stores its chosen cover and polynomially many headers, contexts and grid tables. Their total size is polynomial because $N$ is polynomial in $q$.
 
@@ -180,13 +180,13 @@ A rank-two equation tests a few parities of the input. If many equations reuse t
 
 **One polynomial-time bit gives each color on at least 30% of every qualifying solution set.** For systems on $n$ bits with $e = o(n)$ independent consistency checks among the distinct parity directions, the required support is $2^{o(n)}$. The bit receives only the input $x$.
 
-Write $V = A^{-1}(\operatorname{sat} F)$, where $A$ records $m$ distinct affine parity atoms and $F$ is a conjunction of clauses of width at most two. Set $e = m - \operatorname{rank} A$. Let $k = \lceil C \log_{2} n\rceil$ be the affine dimension for Xin Li’s explicit one-bit extractor at error 0.1, and write $s = k + e$. Entropy here means $\log_{2} \vert V\vert$. [Li, Theorem 1.7](https://arxiv.org/html/2303.06802v2#S1.SS1).
+Write $`V = A^{-1}(\mathrm{sat}\,F)`$, where $A$ records $m$ distinct affine parity atoms and $F$ is a conjunction of clauses of width at most two. Set $`e = m - \mathrm{rank}\,A`$. Let $`k = \lceil C \log_{2} n\rceil`$ be the affine dimension for Xin Li’s explicit one-bit extractor at error 0.1, and write $s = k + e$. Entropy here means $`\log_{2} \vert V\vert`$. [Li, Theorem 1.7](https://arxiv.org/html/2303.06802v2#S1.SS1).
 
 | Presentation | Sufficient support entropy for 30% |
 | --- | --- |
-| Arbitrary clause graph | $O(k + \sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))$ |
-| $O(n)$ distinct clause edges | $O(k + \sqrt{ns \log_{2}(2 + n/s)})$ |
-| Bounded degree after merging equal variables | $O(k + s \log_{2}(2 + n/s))$ |
+| Arbitrary clause graph | $`O(k + \sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))`$ |
+| $O(n)$ distinct clause edges | $`O(k + \sqrt{ns \log_{2}(2 + n/s)})`$ |
+| Bounded degree after merging equal variables | $`O(k + s \log_{2}(2 + n/s))`$ |
 
 The estimates hold for $s = o(n)$. Their constants can depend on the fixed edge density or degree. In particular, independent atoms and bounded degree need only $O(\log^{2} n)$ entropy. The estimates in Sections 3–4 give finite constants and include the case of very small support.
 
@@ -196,25 +196,25 @@ The monograph’s full allowance of $\lceil (102n + 50)/50\rceil$ rank-two equat
 
 #### 2. A flat through a consistent solution
 
-Each rank-two test $ab = c$ of affine bits is equivalent to the two forbidden-pair tests $(1 + a)c = 0$ and $a(b + c) = 0$ over the binary field. A pure product $ab = 0$ needs one test. Merge literals with the same linear direction, absorbing constants into their signs. Gaussian elimination gives $a = n - \operatorname{rank} A$, the kernel dimension, and $e = m - \operatorname{rank} A$, the codimension of the affine image. Each realized signature has $2^{a}$ original inputs. [Arvind and Guruswami, Sections 1.3 and 2.4](https://doi.org/10.4230/LIPIcs.IPEC.2021.5).
+Each rank-two test $ab = c$ of affine bits is equivalent to the two forbidden-pair tests $(1 + a)c = 0$ and $a(b + c) = 0$ over the binary field. A pure product $ab = 0$ needs one test. Merge literals with the same linear direction, absorbing constants into their signs. Gaussian elimination gives $`a = n - \mathrm{rank}\,A`$, the kernel dimension, and $`e = m - \mathrm{rank}\,A`$, the codimension of the affine image. Each realized signature has $2^{a}$ original inputs. [Arvind and Guruswami, Sections 1.3 and 2.4](https://doi.org/10.4230/LIPIcs.IPEC.2021.5).
 
 ##### 2.1 Order the variables from one satisfying signature
 
 Complement the coordinates of a satisfying signature that equal one. The zero signature now satisfies the 2-CNF. Each binary clause is an implication or forbids a pair of ones. A unit forces zero. In the positive implication digraph, identify the variables in every strongly connected component. Delete any component whose upward closure contains a forced zero or a forbidden pair. The $v$ remaining component coordinates map injectively and affinely to the original signatures.
 
-A legal active set $U$ is closed upward under implication. Its minimal components $M$ determine $U$, since their upward closure is $U$. Removing any subset of $M$ preserves upward closure and creates no forbidden pair. This gives a full $\vert M\vert$-dimensional affine cube through the chosen solution. Intersect it with the signature consistency conditions. The starting point survives and dimension drops by at most $e$. Lifting back to the input adds $a$ dimensions.
+A legal active set $U$ is closed upward under implication. Its minimal components $M$ determine $U$, since their upward closure is $U$. Removing any subset of $M$ preserves upward closure and creates no forbidden pair. This gives a full $`\vert M\vert`$-dimensional affine cube through the chosen solution. Intersect it with the signature consistency conditions. The starting point survives and dimension drops by at most $e$. Lifting back to the input adds $a$ dimensions.
 
 ##### 2.2 An absolute minority count
 
-Let $B(v,j)$ be the sum of the binomial coefficients $(\binom{v}{i})$ for $0 \le i \le \min (v,j)$, with $B(v,j) = 0$ for $j < 0$. At most $2^{a}B(v,t-1)$ inputs have fewer than $t$ minimal active components, because each such component set specifies at most one signature.
+Let $B(v,j)$ be the sum of the binomial coefficients $(\binom{v}{i})$ for $0 \le i \le \min (v,j)$, with $B(v,j) = 0$ for $j \lt 0$. At most $2^{a}B(v,t-1)$ inputs have fewer than $t$ minimal active components, because each such component set specifies at most one signature.
 
-If $a \ge k$, both colors occupy at least $0.4\vert V\vert$. If $a < k$ and
+If $a \ge k$, both colors occupy at least $0.4\vert V\vert$. If $a \lt k$ and
 
-$$
-\vert V\vert > 2^{a}B(v, k - a + e - 1),
-$$
+```math
+\vert V\vert \gt 2^{a}B(v, k - a + e - 1),
+```
 
-then $V$ contains a $k$-flat and each color occurs at least $\lceil 0.4 \cdot 2^{k}\rceil$ times.
+then $V$ contains a $`k`$-flat and each color occurs at least $\lceil 0.4 \cdot 2^{k}\rceil$ times.
 
 For ordinary 2-CNF without extra parity equations, the sharp maximum size at bounded flat dimension follows from the equality of the affine, projection and VC dimensions. Starting a flat at a consistent solution gives the intersection guarantee used here. [Frankl, Gryaznov and Talebanfard, Theorems 7 and 19](https://doi.org/10.4230/LIPIcs.ITCS.2022.72).
 
@@ -222,13 +222,13 @@ For ordinary 2-CNF without extra parity equations, the sharp maximum size at bou
 
 #### 3. A random restriction with affine fibers
 
-Assume $a < k$ and write $\tau = k - a + e$. An affine extractor with fraction $\gamma$ for each color on $k$-flats has the same guarantee on every larger flat by partition. In Li’s application $\gamma = 0.4$. This section treats a normalized clause graph of maximum degree at most $D$, with $D \ge 1$.
+Assume $a \lt k$ and write $\tau = k - a + e$. An affine extractor with fraction $\gamma$ for each color on $`k`$-flats has the same guarantee on every larger flat by partition. In Li’s application $\gamma = 0.4$. This section treats a normalized clause graph of maximum degree at most $D$, with $D \ge 1$.
 
-Choose $0 < \delta < 1/2$ and set $p = \delta /(4D)$. Write
+Choose $0 \lt \delta \lt 1/2$ and set $p = \delta /(4D)$. Write
 
-$$
+```math
 t = \lceil \max (4\tau, 8 \ln (1/\delta))/p\rceil.
-$$
+```
 
 Each color occurs at least $\gamma (1 - 2\delta) \max {0, \vert V\vert - 2^{a}B(v,t-1)}$ times.
 
@@ -240,7 +240,7 @@ Take one solution with at least $t$ minimal active components, forming a set $M$
 
 The expected number of marks in $M$ with a marked neighbor is at most $\vert M\vert p^{2}D = \mu \delta /4$, by a union bound over neighbors. Markov’s inequality bounds the probability of more than $\mu /4$ such losses by $\delta$. With probability at least $1 - 2\delta$, at least $\mu /4 \ge \tau$ minimal components belong to $I$.
 
-At the chosen point these $\tau$ directions can toggle independently before imposing the parity checks. Inside its cell they give a flat of dimension at least $a + \tau - e = k$. At most $2^{a}B(v,t-1)$ points have fewer than $t$ minimal components. Averaging over $I$ bounds the total mass in $k$-dimensional or larger cells. Applying the extractor separately on each cell gives the displayed count.
+At the chosen point these $\tau$ directions can toggle independently before imposing the parity checks. Inside its cell they give a flat of dimension at least $a + \tau - e = k$. At most $2^{a}B(v,t-1)$ points have fewer than $t$ minimal components. Averaging over $I$ bounds the total mass in $`k`$-dimensional or larger cells. Applying the extractor separately on each cell gives the displayed count.
 
 Only the proof samples the independent set. Evaluation of the bit uses the original input and Li’s uniform algorithm.
 
@@ -253,7 +253,7 @@ Use $\tau, p$ and $t$ from Section 3 with any integer $D \ge 1$. For each color,
 | Clause graph | Admissible exceptional count $Q$ |
 | --- | --- |
 | Any graph, $m$ original atoms | $B(m, \lfloor 2m/D\rfloor) B(m,t-1)$ |
-| $v$ normalized vertices, $h$ of degree $> D$ | $2^{h}B(v-h,t-1)$, with $h \le 2E/(D+1)$ for $E$ edges |
+| $v$ normalized vertices, $h$ of degree $`\gt D`$ | $2^{h}B(v-h,t-1)$, with $h \le 2E/(D+1)$ for $E$ edges |
 | Maximum degree at most $D$ | $B(v,t-1)$ |
 
 ##### 4.1 Arbitrary graph density
@@ -272,23 +272,23 @@ Setting $\delta = 1/20$ gives a leading fraction 0.36 when $\gamma = 0.4$. A sup
 
 #### 5. Entropy and shared parities
 
-Take $s = k + e = o(n)$, so $m \le n + e$. If $a \ge k$ there is no exceptional mass. Otherwise $a < k$, and the entropy cost of $2^{a}$ is at most $k$. To estimate the binomial sums one may use $B(m,j) \le 2^{m h_{2}(j/m)}$ for $0 \le j \le m/2$, where $h_{2}$ is binary entropy.
+Take $s = k + e = o(n)$, so $m \le n + e$. If $a \ge k$ there is no exceptional mass. Otherwise $a \lt k$, and the entropy cost of $2^{a}$ is at most $k$. To estimate the binomial sums one may use $`B(m,j) \le 2^{m h_{2}(j/m)}`$ for $0 \le j \le m/2$, where $`h_{2}`$ is binary entropy.
 
 ##### 5.1 Optimizing the finite estimates
 
-**Any number of clauses.** Take $D = \lceil \sqrt{(n + e)/s}\rceil$. Both $2m/D$ and the threshold $t$ from Section 3 are $O(\sqrt{(n + e)s})$ for fixed $\delta$. The sum of the logarithms of the two binomial sums is $O(\sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))$. This is $o(n)$ whenever $s = o(n)$.
+**Any number of clauses.** Take $D = \lceil \sqrt{(n + e)/s}\rceil$. Both $2m/D$ and the threshold $t$ from Section 3 are $O(\sqrt{(n + e)s})$ for fixed $\delta$. The sum of the logarithms of the two binomial sums is $`O(\sqrt{(n + e)s} \log_{2}(2 + (n + e)/s))`$. This is $o(n)$ whenever $s = o(n)$.
 
-**Linearly many edges.** For $E = O(n)$, take $D$ to be the larger of 1 and the ceiling of $\sqrt{n/[s \log_{2}(2 + n/s)]}$. The $h$ bits describing high-degree coordinates cost $O(n/D)$. The logarithm of $B(v-h,t-1)$ costs $O(Ds \log_{2}(2 + n/s))$. Both are $O(\sqrt{ns \log_{2}(2 + n/s)})$.
+**Linearly many edges.** For $E = O(n)$, take $D$ to be the larger of 1 and the ceiling of $`\sqrt{n/[s \log_{2}(2 + n/s)]}`$. The $h$ bits describing high-degree coordinates cost $O(n/D)$. The logarithm of $B(v-h,t-1)$ costs $`O(Ds \log_{2}(2 + n/s))`$. Both are $`O(\sqrt{ns \log_{2}(2 + n/s)})`$.
 
-**Bounded degree.** For constant $D$ the only binomial sum has upper index $O(s)$. The exceptional entropy is $O(k + s \log_{2}(2 + n/s))$. For $k = O(\log n)$ and $e = O(\log n)$ this is $O(\log^{2} n)$.
+**Bounded degree.** For constant $D$ the only binomial sum has upper index $O(s)$. The exceptional entropy is $`O(k + s \log_{2}(2 + n/s))`$. For $k = O(\log n)$ and $e = O(\log n)$ this is $O(\log^{2} n)$.
 
 ##### 5.2 Conditioning common masks
 
-Let $W$ be any $u$-dimensional space of input parities. Fix its values and reduce all atom directions modulo $W$, dropping constants and merging coincidences. Gaussian elimination gives the rank and number of surviving distinct directions. Each nonempty slice is an affine chart in the original input space, so the same $H_{n}$ applies with its original dimension threshold.
+Let $W$ be any $`u`$-dimensional space of input parities. Fix its values and reduce all atom directions modulo $W$, dropping constants and merging coincidences. Gaussian elimination gives the rank and number of surviving distinct directions. Each nonempty slice is an affine chart in the original input space, so the same $`H_{n}`$ applies with its original dimension threshold.
 
-If every slice guarantees at least $\gamma '(\vert V_{\mathrm{slice}}\vert - B_{*})$ points of each color, then each color on $V$ has at least $\gamma ' \max {0, \vert V\vert - 2^{u}B_{*}}$ points.
+If every slice guarantees at least $`\gamma '(\vert V_{\mathrm{slice}}\vert - B_{*})`$ points of each color, then each color on $V$ has at least $`\gamma ' \max {0, \vert V\vert - 2^{u}B_{*}}`$ points.
 
-For example, occurrences of each independent $x_{i}$ may appear either as $x_{i}$ or as $x_{i} + z$ for one common independent coordinate $z$. The original atom list can have linear excess. Fixing $z$ recovers independent directions on the other coordinates. More generally $u = o(n)$ still permits a sublinear overall entropy threshold when all residual defects are $o(n)$ uniformly.
+For example, occurrences of each independent $`x_{i}`$ may appear either as $`x_{i}`$ or as $`x_{i} + z`$ for one common independent coordinate $z$. The original atom list can have linear excess. Fixing $z$ recovers independent directions on the other coordinates. More generally $u = o(n)$ still permits a sublinear overall entropy threshold when all residual defects are $o(n)$ uniformly.
 
 <a id="supplement-10-section-6"></a>
 
@@ -312,15 +312,15 @@ In every order of the presented equations, take the first prefix to see at least
 
 #### 7. A quantitative limit on representation
 
-Suppose a nonempty set $V$ has no $k$-dimensional affine flat, where $k = o(n)$. In any parity-clause presentation $a < k$. The pointwise counting argument in Section 2 uses no extractor and gives $\vert V\vert \le 2^{a}B(n + e, k - a + e - 1)$. If $\log_{2} \vert V\vert \ge (\rho - o(1))n$ and $e/n$ tends along a subsequence to $\lambda < 1$, the binary entropy bound gives
+Suppose a nonempty set $V$ has no $`k`$-dimensional affine flat, where $k = o(n)$. In any parity-clause presentation $a \lt k$. The pointwise counting argument in Section 2 uses no extractor and gives $\vert V\vert \le 2^{a}B(n + e, k - a + e - 1)$. If $`\log_{2} \vert V\vert \ge (\rho - o(1))n`$ and $e/n$ tends along a subsequence to $\lambda \lt 1$, the binary entropy bound gives
 
-$$
+```math
 \rho \le (1 + \lambda) \log_{2}(1 + \lambda) - \lambda \log_{2} \lambda,
-$$
+```
 
-where $0 \log_{2} 0 = 0$.
+where $`0 \log_{2} 0 = 0`$.
 
-The right side increases strictly with $\lambda$. Section 6.13 of the supplied monograph constructs full-budget product systems with no $\lceil \sqrt{\log_{2} n}\rceil$-flat and entropy at least $(\log_{2}(3/2) - o(1))n$. At $\rho = \log_{2}(3/2)$ the equality has root $0.1309867472315\ldots$. These systems require $e \ge (0.1309867472315\ldots - o(1))n$ in every representation.
+The right side increases strictly with $\lambda$. Section 6.13 of the supplied monograph constructs full-budget product systems with no $`\lceil \sqrt{\log_{2} n}\rceil`$-flat and entropy at least $`(\log_{2}(3/2) - o(1))n`$. At $`\rho = \log_{2}(3/2)`$ the equality has root $0.1309867472315\ldots$. These systems require $e \ge (0.1309867472315\ldots - o(1))n$ in every representation.
 
 Fixing $u = o(n)$ input parities leaves some slice with at least $\vert V\vert /2^{u}$ points. This slice still avoids the same flat and lives in $n - u$ dimensions. It retains the same asymptotic lower bound on its parity dependency count. The all-system sublinear-entropy problem therefore still needs an argument beyond reducing the number of parity directions in every large slice.
 
@@ -334,7 +334,7 @@ A standard-library Python checker enumerates all 165 nonempty three-variable 2-C
 | Pointwise cube intersections $/$ affine fibers | $38,073 / 149,455$ |
 | Terminal cells in the degree-reduction trees | 266 |
 
-Run python -$B$ `check_parity_clause_extraction.py` from the checker directory. The finite checks concern the combinatorial steps. Li’s extractor guarantee and the asymptotic estimates enter through the proofs.
+From `research/replays/masked-keys/parity_clauses`, run `python -B check_parity_clause_extraction.py`. The finite checks concern the combinatorial steps. Li’s extractor guarantee and the asymptotic estimates enter through the proofs.
 
 <a id="supplement-11"></a>
 
@@ -413,13 +413,13 @@ Let H have maximum degree Δ, an edge and vertex-cover number τ. Prescribe F(�
 
 *Starting the induction*
 
-For nonempty T put c(T) = $\sum_{A\subseteq T}$ $(-1)^{|T|-|A|}$ F(A). These integers are the coefficients of the unique multilinear polynomial for F on the Boolean cube. Write μ(T) = c(T)² in the field $F_{3}$, and put μ(∅) = 1. For a fixed public T, μ(T) is a known polynomial of degree at most two in the unknown bits d(a). Group the $2^{|T|}$ terms by their observed addresses, then square.
+For nonempty T put c(T) = $`\sum_{A\subseteq T}`$ $(-1)^{|T|-|A|}$ F(A). These integers are the coefficients of the unique multilinear polynomial for F on the Boolean cube. Write μ(T) = c(T)² in the field $`F_{3}`$, and put μ(∅) = 1. For a fixed public T, μ(T) is a known polynomial of degree at most two in the unknown bits d(a). Group the $2^{|T|}$ terms by their observed addresses, then square.
 
 If the circuit has surplus zero, prune it and remove inessential inputs by setting them to constants. For g gates and s essential inputs its connected input–gate graph has 2g edges and g+s vertices, giving cycle rank g−s+1. Equality at g=s−1 makes it a tree. Unary functions may be absorbed into the next gate or output sign. Normalize every wire so it is zero on the all-zero input, absorbing each flip into adjacent truth tables.
 
 Every leaf singleton must change each intermediate wire on its unique path to the output. A binary gate therefore has outputs 0,1,1 at 00,10,01. Its two possibilities are OR and XOR, with polynomials x+y−λxy, where λ is 1 or 2. To compute c(T), fix all inputs outside T to zero. The surviving tree on T has full coefficient equal to the product of −λ over its binary nodes. If T is a subset of S, that coefficient is a signed power of two. An input outside S gives coefficient zero.
 
-> Write $U_S(T)=\mathbf{1}[T\subseteq S]$. For a normalized read-once tree, μ = $U_{S}$ on every subset, including the empty set.
+> Write $`U_S(T)=\mathbf{1}[T\subseteq S]`$. For a normalized read-once tree, μ = $`U_{S}`$ on every subset, including the empty set.
 
 ##### Cutting at the earliest reused signal
 
@@ -432,13 +432,13 @@ An unused input can be fixed to zero without changing F. In a live normalized ci
 
 *Counting before reconstruction*
 
-Let X = S ∖ W. Pin s to 0 or 1 in the rest of the circuit, obtaining $F_{0}$ and $F_{1}$. On the cube, F = $F_{0}$ + R($F_{1}$−$F_{0}$), with the two factors on disjoint coordinates. Write ΔF = $F_{1}$−$F_{0}$. At the origin $F_{0}$(∅)=0 and ΔF(∅)=1. Every member of X stays singleton-positive in $F_{0}$. Ignored coordinates are carried along with zero coefficients.
+Let X = S ∖ W. Pin s to 0 or 1 in the rest of the circuit, obtaining $`F_{0}`$ and $`F_{1}`$. On the cube, F = $`F_{0}`$ + R($`F_{1}`$−$`F_{0}`$), with the two factors on disjoint coordinates. Write ΔF = $`F_{1}`$−$`F_{0}`$. At the origin $`F_{0}`$(∅)=0 and ΔF(∅)=1. Every member of X stays singleton-positive in $`F_{0}`$. Ignored coordinates are carried along with zero coefficients.
 
-Setting W to zero removes |W|−1 gates in the tree and makes at least two distinct consumers of s unary or constant. If X is nonempty, the resulting circuit on X has surplus at most e−1. If X is empty, F=R on its support. Recursion partitions S into at most e+1 disjoint blocks. On any one block with other inputs fixed to zero the function is a normalized read-once function. Indeed on W alone F=R, and on X alone F=$F_{0}$.
+Setting W to zero removes |W|−1 gates in the tree and makes at least two distinct consumers of s unary or constant. If X is nonempty, the resulting circuit on X has surplus at most e−1. If X is empty, F=R on its support. Recursion partitions S into at most e+1 disjoint blocks. On any one block with other inputs fixed to zero the function is a normalized read-once function. Indeed on W alone F=R, and on X alone F=$`F_{0}`$.
 
 ##### A different row polynomial for each support
 
-Choose one realization $d_{i}$ for each distinct support $S_{i}$ and order by increasing cardinality. For this realization choose its structural partition above. Let $p_{i}$(d) be the product of the unsquared multilinear coefficients $c_{B}$(d) on its nonempty blocks B, as a polynomial in a variable decoder d over $F_{3}$. The empty partition gives one. Each block is read-once on its own, so $p_{i}$($d_{i}$) is nonzero. If $S_{i}$ contains a coordinate absent from $S_{j}$, the block containing it has coefficient zero at $d_{j}$. Thus the matrix of $p_{i}$($d_{j}$) is upper triangular with nonzero diagonal. Its other entries may vanish freely.
+Choose one realization $`d_{i}`$ for each distinct support $`S_{i}`$ and order by increasing cardinality. For this realization choose its structural partition above. Let $`p_{i}`$(d) be the product of the unsquared multilinear coefficients $`c_{B}`$(d) on its nonempty blocks B, as a polynomial in a variable decoder d over $`F_{3}`$. The empty partition gives one. Each block is read-once on its own, so $`p_{i}`$($`d_{i}`$) is nonzero. If $`S_{i}`$ contains a coordinate absent from $`S_{j}`$, the block containing it has coefficient zero at $`d_{j}`$. Thus the matrix of $`p_{i}`$($`d_{j}`$) is upper triangular with nonzero diagonal. Its other entries may vanish freely.
 
 The row degree is at most e+1, powers of Boolean labels reduce to the first power, and the label at E(∅) is fixed to zero. The matrix factors through the squarefree monomials of degree at most e+1 in M−1 labels. This proves the count on page [2](#supplement-11-page-2). At e=0 it is exactly M in the worst case. Use the least selected index among M−1 coordinates as address, with one extra address for the empty set. Threshold decoders give the M different prefix supports, each realized by an OR tree or zero.
 
@@ -451,13 +451,13 @@ Building these rows could require the unknown partition and exponentially many p
 
 *The first non-tree case*
 
-Use the commutative algebra $F_{3}$[$x_{v}$ : v ∈ V]/($x_{v}$²). An array is a polynomial whose T-coefficient is the array entry at T. Multiplication, written \*, sums A(P)B(T ∖ P) over P ⊆ T. The Hadamard product ∘ multiplies matching coefficients. The unit 1 is supported at the empty set. $U_{Y}$ equals the product of (1+$x_{v}$) over v ∈ Y. Every element A satisfies A³=A(∅) by Frobenius. An element with nonzero constant has inverse A(∅)A². Powers and division without a ∘ use \*.
+Use the commutative algebra $`F_{3}`$[$`x_{v}`$ : v ∈ V]/($`x_{v}`$²). An array is a polynomial whose T-coefficient is the array entry at T. Multiplication, written \*, sums A(P)B(T ∖ P) over P ⊆ T. The Hadamard product ∘ multiplies matching coefficients. The unit 1 is supported at the empty set. $`U_{Y}`$ equals the product of (1+$`x_{v}`$) over v ∈ Y. Every element A satisfies A³=A(∅) by Frobenius. An element with nonzero constant has inverse A(∅)A². Powers and division without a ∘ use \*.
 
-Here $F_{0}$ is read-once. Choose w ∈ W and put h(B)=$c_{\Delta F}$(B)² modulo three, including h(∅)=1. On T ⊆ S meeting W, μ(T)=h(T ∩ X) by the separated product on page [4](#supplement-11-page-4). On T ⊆ X, μ(T)=1. If h is always one on X, μ already equals $U_{S}$.
+Here $`F_{0}`$ is read-once. Choose w ∈ W and put h(B)=$`c_{\Delta F}`$(B)² modulo three, including h(∅)=1. On T ⊆ S meeting W, μ(T)=h(T ∩ X) by the separated product on page [4](#supplement-11-page-4). On T ⊆ X, μ(T)=1. If h is always one on X, μ already equals $`U_{S}`$.
 
-Otherwise choose B ⊆ X with h(B)=0. Omit w and B from the remaining universe. Put Z=$U_{W \setminus  \{w\}}$ and Y=X ∖ B. For C equal to ∅ or B define $a_{C}$(T)=μ(T ∪ C ∪ {w}) and $b_{C}$(T)=μ(T ∪ C)−$a_{C}$(T). Then $a_{C}$=Z\*$h_{C}$, where $h_{C}$(T)=h(T ∪ C) on subsets of Y and vanishes elsewhere. Also $b_{C}$=$U_{Y}$−$h_{C}$. Thus $a_{B}$−$a_{\varnothing}$=Z\*($b_{\varnothing}$−$b_{B}$). The latter parenthesis has constant −1, so its inverse is minus its square.
+Otherwise choose B ⊆ X with h(B)=0. Omit w and B from the remaining universe. Put Z=$`U_{W \setminus  \{w\}}`$ and Y=X ∖ B. For C equal to ∅ or B define $`a_{C}`$(T)=μ(T ∪ C ∪ {w}) and $`b_{C}`$(T)=μ(T ∪ C)−$`a_{C}`$(T). Then $`a_{C}`$=Z\*$`h_{C}`$, where $`h_{C}`$(T)=h(T ∪ C) on subsets of Y and vanishes elsewhere. Also $`b_{C}`$=$`U_{Y}`$−$`h_{C}`$. Thus $`a_{B}`$−$`a_{\varnothing}`$=Z\*($`b_{\varnothing}`$−$`b_{B}`$). The latter parenthesis has constant −1, so its inverse is minus its square.
 
-> On the remaining coordinates the exact support signature is $a_{\varnothing}$ − $b_{\varnothing}$ \* ($a_{B}$−$a_{\varnothing}$) \* ($b_{\varnothing}$−$b_{B}$)². Its degree in public address labels is at most eight.
+> On the remaining coordinates the exact support signature is $`a_{\varnothing}`$ − $`b_{\varnothing}`$ \* ($`a_{B}`$−$`a_{\varnothing}`$) \* ($`b_{\varnothing}`$−$`b_{B}`$)². Its degree in public address labels is at most eight.
 
 To find small candidate anchors, first run the read-once list algorithm on page [12](supplements-08.md#supplement-11-page-12) and log every test. If it discards the true support, some logged test T has μ(T) different from 1[T ⊆ S] for the true decoder. Such T lies in S, meets W and has h(T ∩ X)=0. Try each w ∈ T and every nonempty B ⊆ T ∖ {w}. One choice gives the identity above. Each logged T has logarithmic size. Restore w and B to each resulting support, and check covers in the original graph.
 
@@ -468,15 +468,15 @@ To find small candidate anchors, first run the read-once list algorithm on page 
 
 *A bounded expression in public rows*
 
-An anchor is an essential coordinate chosen during the proof. Arrays on a remaining universe are evaluated with all removed coordinates absent unless a specified slice forces them in. Write $\partial_{B}$A(T)=A(T ∪ B) on T disjoint from B. Restriction to B=0 uses A(T) on the same reduced universe. Coefficient slicing is linear. A factor on variables disjoint from B passes through the slice in a separated product.
+An anchor is an essential coordinate chosen during the proof. Arrays on a remaining universe are evaluated with all removed coordinates absent unless a specified slice forces them in. Write $`\partial_{B}`$A(T)=A(T ∪ B) on T disjoint from B. Restriction to B=0 uses A(T) on the same reduced universe. Coefficient slicing is linear. A factor on variables disjoint from B passes through the slice in a separated product.
 
-We prove by induction that computable bounds L(e), K(e) suffice for the following assertion. There exist at most L(e) anchors and a formula of size at most K(e) that gives $U_{S \setminus  \operatorname{anchors}}$ from μ on the unanchored universe. Allowed operations are addition, subtraction, \*, ∘, slices and zero restrictions at named anchors, scalar constant extraction A ↦ A(∅)·1, and field constants times the ring unit. Bound the formula as a tree, allowing recomputation of a shared subexpression. This convention also bounds its degree in decoder labels. A folded inverse of a unit stands for A(∅)A².
+We prove by induction that computable bounds L(e), K(e) suffice for the following assertion. There exist at most L(e) anchors and a formula of size at most K(e) that gives $`U_{S \setminus  \mathrm{anchors}}`$ from μ on the unanchored universe. Allowed operations are addition, subtraction, \*, ∘, slices and zero restrictions at named anchors, scalar constant extraction A ↦ A(∅)·1, and field constants times the ring unit. Bound the formula as a tree, allowing recomputation of a shared subexpression. This convention also bounds its degree in decoder labels. A folded inverse of a unit stands for A(∅)A².
 
-If the function is constant zero, μ is already $U_{\varnothing}$. If it is read-once, page [3](#supplement-11-page-3) applies. Otherwise make the cut on page [4](#supplement-11-page-4), take w ∈ W, and put Z=$U_{W \setminus  \{w\}}$. The inner induction for $F_{0}$ supplies essential anchors in X and a formula for the support on the rest of X. The inner formula takes $\mu_{0}$ as input. The public evaluator supplies only μ for the original function, so the inner formula must be simulated.
+If the function is constant zero, μ is already $`U_{\varnothing}`$. If it is read-once, page [3](#supplement-11-page-3) applies. Otherwise make the cut on page [4](#supplement-11-page-4), take w ∈ W, and put Z=$`U_{W \setminus  \{w\}}`$. The inner induction for $`F_{0}`$ supplies essential anchors in X and a formula for the support on the rest of X. The inner formula takes $`\mu_{0}`$ as input. The public evaluator supplies only μ for the original function, so the inner formula must be simulated.
 
-On the universe omitting w, start with $C_{0}$=μ−$\partial_{\{w\}}$μ, $C_{1}$=$\partial_{\{w\}}$μ, $C_{2}$=0. Every component has the form $Z^{j}$\*$H_{j}$ with $H_{j}$ supported on subsets of X. The sum of the three $H_{j}$ equals $\mu_{0}$. Indeed $C_{1}$=Z\*h with h(T)=$c_{\Delta F}$(T)² on X, h(∅)=1. $C_{0}$ vanishes on sets meeting W ∖ {w} and equals $\mu_{0}$−h on X. Save the original $C_{1}$ as an auxiliary A=Z\*h, restricting it to future unanchored universes as needed.
+On the universe omitting w, start with $`C_{0}`$=μ−$`\partial_{\{w\}}`$μ, $`C_{1}`$=$`\partial_{\{w\}}`$μ, $`C_{2}`$=0. Every component has the form $`Z^{j}`$\*$`H_{j}`$ with $`H_{j}`$ supported on subsets of X. The sum of the three $`H_{j}`$ equals $`\mu_{0}`$. Indeed $`C_{1}`$=Z\*h with h(T)=$`c_{\Delta F}`$(T)² on X, h(∅)=1. $`C_{0}`$ vanishes on sets meeting W ∖ {w} and equals $`\mu_{0}`$−h on X. Save the original $`C_{1}`$ as an auxiliary A=Z\*h, restricting it to future unanchored universes as needed.
 
-> We can compute with the components $C_{j}$ using public operations. The hidden factors $H_{j}$ appear only in the proof of the identities.
+> We can compute with the components $`C_{j}`$ using public operations. The hidden factors $`H_{j}`$ appear only in the proof of the identities.
 
 <a id="supplement-11-page-7"></a>
 <a id="supplement-11-section-7"></a>
@@ -485,18 +485,18 @@ On the universe omitting w, start with $C_{0}$=μ−$\partial_{\{w\}}$μ, $C_{1}
 
 *Three components over the field of three elements*
 
-For any partial result keep an ordered triple with component j equal to $Z^{j}$\*$H_{j}$. Its represented inner result is $\sum_{j}$ $H_{j}$. Restricting any old anchors to zero commutes with this representation. The identities Z³=1 and $Z^{j}$(T)=$j^{|T|}$ on the variables of Z, with $0^{0}$=1, give the operation rules below.
+For any partial result keep an ordered triple with component j equal to $`Z^{j}`$\*$`H_{j}`$. Its represented inner result is $`\sum_{j}`$ $`H_{j}`$. Restricting any old anchors to zero commutes with this representation. The identities Z³=1 and $`Z^{j}`$(T)=$`j^{|T|}`$ on the variables of Z, with $`0^{0}`$=1, give the operation rules below.
 
 ##### Disjoint convolution and coefficientwise multiplication
 
-For \*, multiply each pair of components j,k by \* and add the result to component j+k modulo three. For ∘, take their coefficientwise product and add it to component jk modulo three. In fact a coefficient splits into the product of a W-part and an X-part. On a W-mask of size t the pointwise product of the W-factors is $j^{t} k^{t}$=$(jk)^{t}$. Ignored coordinates contribute zero throughout.
+For \*, multiply each pair of components j,k by \* and add the result to component j+k modulo three. For ∘, take their coefficientwise product and add it to component jk modulo three. In fact a coefficient splits into the product of a W-part and an X-part. On a W-mask of size t the pointwise product of the W-factors is $`j^{t} k^{t}`$=$`(jk)^{t}`$. Ignored coordinates contribute zero throughout.
 
 Addition and subtraction act componentwise. Put a scalar ring unit in component 0. To extract the coefficient of the empty set as a scalar unit, sum the constants of all three components and put the resulting scalar in component 0. Slicing a set of inner anchors acts on each component separately, since all inner anchors lie in X. These rules turn a bounded inner formula into three bounded public formulas.
 
-At the end write X′ for X with the inner anchors removed and W′=W ∖ {w}. The components are $C_{j}$=$Z^{j}$\*$H_{j}$, where Σ $H_{j}$=$U_{X′}$. Put h(B)=($H_{0}$(B),$H_{1}$(B),$H_{2}$(B)) for B ⊆ X′. The sum of its coordinates is one. Differences from h(∅) therefore lie in the two-dimensional plane of vectors with sum zero. Their span has rank 0, 1 or 2.
+At the end write X′ for X with the inner anchors removed and W′=W ∖ {w}. The components are $`C_{j}`$=$`Z^{j}`$\*$`H_{j}`$, where Σ $`H_{j}`$=$`U_{X′}`$. Put h(B)=($`H_{0}`$(B),$`H_{1}`$(B),$`H_{2}`$(B)) for B ⊆ X′. The sum of its coordinates is one. Differences from h(∅) therefore lie in the two-dimensional plane of vectors with sum zero. Their span has rank 0, 1 or 2.
 
 ##### Rank zero
 
-Here $H_{j}$=$\lambda_{j} U_{X′}$. If $\lambda_{1}$ or $\lambda_{2}$ is nonzero, the corresponding $C_{j}$ ∘ $C_{j}$ is $U_{W′ \cup  X′}$. All nonzero field elements square to one. Otherwise $U_{X′}$=$C_{0}$ ∘ $C_{0}$. The array A ∘ $U_{X′}$ is the X′-factor of the saved A. Its constant is one, so Z=A\*(A ∘ $U_{X′}$)<sup>−1</sup>. Return Z\*$U_{X′}$. These identities still hold when W′ or X′ is empty.
+Here $`H_{j}`$=$`\lambda_{j} U_{X′}`$. If $`\lambda_{1}`$ or $`\lambda_{2}`$ is nonzero, the corresponding $`C_{j}`$ ∘ $`C_{j}`$ is $`U_{W′ \cup  X′}`$. All nonzero field elements square to one. Otherwise $`U_{X′}`$=$`C_{0}`$ ∘ $`C_{0}`$. The array A ∘ $`U_{X′}`$ is the X′-factor of the saved A. Its constant is one, so Z=A\*(A ∘ $`U_{X′}`$)<sup>−1</sup>. Return Z\*$`U_{X′}`$. These identities still hold when W′ or X′ is empty.
 
 <a id="supplement-11-page-8"></a>

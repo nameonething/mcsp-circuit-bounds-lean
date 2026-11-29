@@ -8,16 +8,16 @@ There are 70 choices of four free addresses and 16 assignments to the other four
 
 | Low selector bits | One free face, high selector 0 | One free face, high selector 1 | Two free parallel edges, high selector 0 | Two free parallel edges, high selector 1 |
 | --- | --- | --- | --- | --- |
-| $00_2$ | $0 \mapsto x_{0}$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $4 \mapsto x_{4}$ |
-| $01_2$ | $1 \mapsto x_{1}$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $5 \mapsto x_{5}$ |
-| $10_2$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ |
-| $11_2$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ |
+| $`00_2`$ | $`0 \mapsto x_{0}`$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $`4 \mapsto x_{4}`$ |
+| $`01_2`$ | $`1 \mapsto x_{1}`$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $`5 \mapsto x_{5}`$ |
+| $`10_2`$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ |
+| $`11_2`$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ |
 
-Each entry gives an address and its value. The variable $x_{i}$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
+Each entry gives an address and its value. The variable $`x_{i}`$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
 
 ##### 6.1 Run the finite proof
 
-From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $C$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
+From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $`C`$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
 
 The three-free census checks 1,720,320 six-variable target words in 30 classes. Its seven-gate layer visits 15,440 wirings and 2,187,440 final evaluations with no matches. The complete derivation of the six-free minimum floor and the earlier seven-free lower bound is reproduced separately by `python -B verify_exact.py`.
 
@@ -64,15 +64,15 @@ Fifteen ordinary circuits attain the lower bounds for every symmetry class with 
 
 Let $a, b$ and $c$ be the low, middle and high selector bits. Computing $\neg b \land \neg c$ once and reusing its output gives 14-gate circuits for two five-free representatives. One fixes addresses 5 and 6 to one and address 7 to zero. The other fixes addresses 2, 4 and 7 to zero. Their free-address and fixed-one masks are **(31, 96)** and **(107, 0)**, with 48 and 16 functions in their respective classes.
 
-The same shared conjunction yields a $16$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
+The same shared conjunction yields a $`16`$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
 
 ##### 8.2 A sixteen-gate formula with unequal fixed values
 
 Fix address 4 at one and address 7 at zero. When $c = 1$, four gates select the required value for the high addresses.
 
-$$
+```math
 (\neg a \land (\neg b \lor x_{6})) \lor (\neg b \land x_{5})
-$$
+```
 
 A nine-gate four-data multiplexer supplies the low addresses. Choosing between the two branch results on $c$ takes three more gates.
 
@@ -135,26 +135,26 @@ Let $F$ mark the free addresses and $B$ the addresses fixed to one. Address zero
 
 ##### 2.1 The hardest four-free case
 
-Choose $F=23$ and $B=104$. Addresses 0, 1, 2 and 4 are free. Addresses 3, 5 and 6 contain one, and address 7 contains zero. The following circuit has thirteen gates. The lower bound in Section 4 proves that it is minimum. Here $s_{0}$ is the low selector bit and $x_{i}$ is the datum at address $i$.
+Choose $F=23$ and $B=104$. Addresses 0, 1, 2 and 4 are free. Addresses 3, 5 and 6 contain one, and address 7 contains zero. The following circuit has thirteen gates. The lower bound in Section 4 proves that it is minimum. Here $`s_{0}`$ is the low selector bit and $`x_{i}`$ is the datum at address $i$.
 
-$$
+```math
 \begin{aligned}
-g_{1} &= \neg s_1 \land \neg s_2 \\
-g_{2} &= \neg s_1 \land \neg x_4 \\
-g_{3} &= s_2 \land \neg g_{2} \\
-g_{4} &= s_1 \land x_2 \\
-g_{5} &= \neg g_{3} \land \neg g_{4} \\
-g_{6} &= x_0 \land g_{1} \\
-g_{7} &= g_{5} \land \neg g_{6} \\
-g_{8} &= \neg s_0 \land g_{7} \\
-g_{9} &= \neg x_1 \land g_{1} \\
-g_{10} &= s_1 \land s_2 \\
-g_{11} &= \neg g_{9} \land \neg g_{10} \\
-g_{12} &= s_0 \land \neg g_{11} \\
-g_{13} &= \neg g_{8} \land \neg g_{12} \\
+g_{1} &= \neg s_1 \land \neg s_2 \cr
+g_{2} &= \neg s_1 \land \neg x_4 \cr
+g_{3} &= s_2 \land \neg g_{2} \cr
+g_{4} &= s_1 \land x_2 \cr
+g_{5} &= \neg g_{3} \land \neg g_{4} \cr
+g_{6} &= x_0 \land g_{1} \cr
+g_{7} &= g_{5} \land \neg g_{6} \cr
+g_{8} &= \neg s_0 \land g_{7} \cr
+g_{9} &= \neg x_1 \land g_{1} \cr
+g_{10} &= s_1 \land s_2 \cr
+g_{11} &= \neg g_{9} \land \neg g_{10} \cr
+g_{12} &= s_0 \land \neg g_{11} \cr
+g_{13} &= \neg g_{8} \land \neg g_{12} \cr
 \mathrm{output} &= g_{13}
 \end{aligned}
-$$
+```
 
 Permuting or complementing selector coordinates moves this pattern to a new address. Complementing the output and every free datum swaps its fixed zeros and ones. These operations preserve circuit size and give exactly the 16 hardest four-free choices.
 
@@ -210,7 +210,7 @@ At seven free data, a hypothetical eighteen-gate circuit must reduce to one of t
 
 If a datum has several direct readers, fixing it eliminates at least two gates. If it has just one reader, its absorbing setting eliminates both the reader and a successor. The reader cannot itself be the output because a seven-free restriction still selects other data. A full circuit must therefore have at least $19+2=21$ gates. The balanced tree of seven three-gate switches attains twenty-one.
 
-For $D$ a power of two at least eight, this base case yields $C(D)\ge 2D+\log_{2} D+2$. Fixing one half of the data removes at least $D$ gates, and fixing the selector that chooses that half removes one more. Iterating $C(D)\ge C(D/2)+D+1$ proves the formula. [Carmosino, Dang and Jackman, proof of Theorem 12](https://arxiv.org/pdf/2604.23958).
+For $D$ a power of two at least eight, this base case yields $`C(D)\ge 2D+\log_{2} D+2`$. Fixing one half of the data removes at least $D$ gates, and fixing the selector that chooses that half removes one more. Iterating $C(D)\ge C(D/2)+D+1$ proves the formula. [Carmosino, Dang and Jackman, proof of Theorem 12](https://arxiv.org/pdf/2604.23958).
 
 #### Appendix A. Proof for one fixed datum
 
@@ -238,7 +238,7 @@ The last step works backwards. Keep the wires of every possible four- and five-d
 
 ##### A.2. Finding a pair that loses five gates
 
-Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $G_{i} = y_{i} \land W_{i}$, where $y_{i} = x_{i} \oplus d_{i}$ and $d_{i}$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $G_{i}$, or a positive reading of $G_{i}$ would allow its removal to save at least three. Hence its unique successor reads $\neg G_{i}$. Distinct data have distinct direct readers because all are independently selectable.
+Represent gates as ANDs with signed inputs and output. The direct reader of datum $i$ is $`G_{i} = y_{i} \land W_{i}`$, where $`y_{i} = x_{i} \oplus d_{i}`$ and $`d_{i}`$ is the absorbing value. Every six-free cofactor needs 16 gates. Multiple readers, multiple successors of $`G_{i}`$, or a positive reading of $`G_{i}`$ would allow its removal to save at least three. Hence its unique successor reads $`\neg G_{i}`$. Distinct data have distinct direct readers because all are independently selectable.
 
 ###### A.2.1 Collect the private reader wires
 
@@ -250,7 +250,7 @@ A closed group can be reassociated into a sequence of singleton operations at th
 
 At least two groups stop. If each contains three or more data, the sizes must be 3 and 3 with one closed singleton, or 3 and 4. Absorb the optional singleton. Both patterns have six raw gates on the selectors and two activity flags. The 1,088 admissible seven-free baseline and address-mask pairs project to 142 distinct baseline vectors.
 
-Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $3$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $A = G_{i} \lor G_{j}$ costs three gates, and absorbing it removes at least two more.
+Of the 134 vectors in the earlier full-multiplexer proof, none yielded a $`3`$-and-4 circuit. Their 1,200 triple-pair wirings could not restore even one missing datum. The eight additional vectors give 16 preliminary triple-pair splits and zero completed wirings. A stopped group must therefore contain exactly two data. Its activation $`A = G_{i} \lor G_{j}`$ costs three gates, and absorbing it removes at least two more.
 
 <a id="supplement-08-section-a-3"></a>
 
@@ -302,7 +302,7 @@ The two-pair search can assign the zero-source sockets to the two distinct activ
 
 For a proposed wire and a nonempty set of receiving sockets, temporarily clamp that signal to either bit. For a two-branch restoration make both clamps at once. Let $\Delta$ be the bitwise change in the cofactor output table over every selector and data assignment.
 
-To restore address $i$, $\Delta\land W_i$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
+To restore address $i$, $`\Delta\land W_i`$ must equal its entire address slab. In the one-branch pattern, intersect $\Delta$ with the additional guard $U$ first. A slab contains every assignment of the existing data at address $i$ and no row at another address.
 
 A stopped pair has two member guards. Each one must isolate its own missing address under the same clamp choices and the same common guard. Both guards are earlier than the activity signal they create. Trace their original wires through the bypassed gates to enumerate every possible signed cofactor wire. Existing data primaries and constants are admitted.
 
@@ -325,16 +325,16 @@ There are 70 choices of four free addresses and 16 assignments to the other four
 
 | Low selector bits | One free face, high selector 0 | One free face, high selector 1 | Two free parallel edges, high selector 0 | Two free parallel edges, high selector 1 |
 | --- | --- | --- | --- | --- |
-| $00_2$ | $0 \mapsto x_{0}$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $4 \mapsto x_{4}$ |
-| $01_2$ | $1 \mapsto x_{1}$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $5 \mapsto x_{5}$ |
-| $10_2$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ | $2 \mapsto x_{2}$ | $6 \mapsto 0$ |
-| $11_2$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ | $3 \mapsto x_{3}$ | $7 \mapsto 0$ |
+| $`00_2`$ | $`0 \mapsto x_{0}`$ | $4 \mapsto 0$ | $0 \mapsto 1$ | $`4 \mapsto x_{4}`$ |
+| $`01_2`$ | $`1 \mapsto x_{1}`$ | $5 \mapsto 0$ | $1 \mapsto 1$ | $`5 \mapsto x_{5}`$ |
+| $`10_2`$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ | $`2 \mapsto x_{2}`$ | $6 \mapsto 0$ |
+| $`11_2`$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ | $`3 \mapsto x_{3}`$ | $7 \mapsto 0$ |
 
-Each entry gives an address and its value. The variable $x_{i}$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
+Each entry gives an address and its value. The variable $`x_{i}`$ denotes a free datum. In the first representative all four fixed data are zero. In the second representative addresses 0 and 1 are fixed to one, while 6 and 7 are fixed to zero. Every four-free cofactor outside the two orbits needs at least 11 gates.
 
 ###### A.6.1 Run the finite proof
 
-From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $C$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
+From the multiplexer directory in the companion archive, run `python -B verify_nineteen.py`. The driver compiles the $`C`$# programs using the .NET Framework compiler on Windows or mcs and Mono. It regenerates the two-free leaves and the independent three-free bound, reconstructs all four profile tables and the earlier 1,200 records, then checks each of the 381 new records and all four restoration controls.
 
 The three-free census checks 1,720,320 six-variable target words in 30 classes. Its seven-gate layer visits 15,440 wirings and 2,187,440 final evaluations with no matches. The complete derivation of the six-free minimum floor and the earlier seven-free lower bound is reproduced separately by `python -B verify_exact.py`.
 
@@ -381,15 +381,15 @@ Fifteen ordinary circuits attain the lower bounds for every symmetry class with 
 
 Let $a, b$ and $c$ be the low, middle and high selector bits. Computing $\neg b \land \neg c$ once and reusing its output gives 14-gate circuits for two five-free representatives. One fixes addresses 5 and 6 to one and address 7 to zero. The other fixes addresses 2, 4 and 7 to zero. Their free-address and fixed-one masks are **(31, 96)** and **(107, 0)**, with 48 and 16 functions in their respective classes.
 
-The same shared conjunction yields a $16$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
+The same shared conjunction yields a $`16`$-gate circuit when addresses 4 and 7 are both zero. When addresses 0 and 7 are both zero, a circuit of the same size reuses $a \land \neg c$. These are the equal-valued distance-two and antipodal cases. The sixteen-gate minimum holds for every choice of the two fixed addresses and both fixed bits.
 
 ###### A.8.2 A sixteen-gate formula with unequal fixed values
 
 Fix address 4 at one and address 7 at zero. When $c = 1$, four gates select the required value for the high addresses.
 
-$$
+```math
 (\neg a \land (\neg b \lor x_{6})) \lor (\neg b \land x_{5})
-$$
+```
 
 A nine-gate four-data multiplexer supplies the low addresses. Choosing between the two branch results on $c$ takes three more gates.
 
@@ -432,7 +432,7 @@ For arbitrary parity observations, a shortest list can be computed deterministic
 
 ##### 1.1 When an evaluator reveals a minimum cover
 
-Suppose that a public encoder has $M$ possible outputs, at most $p$ completions serve each output, and the graph has minimum cover size $\tau$. With $L$ independent key positions, counting forces $Mp \ge 2^{L\tau}$. At equality, if $L > \lfloor \log_{2} p\rfloor$, a deterministic algorithm with access to the forward encoder alone finds a minimum vertex cover using $O(pv)$ evaluations on a $v$-vertex graph.
+Suppose that a public encoder has $M$ possible outputs, at most $p$ completions serve each output, and the graph has minimum cover size $\tau$. With $L$ independent key positions, counting forces $Mp \ge 2^{L\tau}$. At equality, if $`L \gt \lfloor \log_{2} p\rfloor`$, a deterministic algorithm with access to the forward encoder alone finds a minimum vertex cover using $O(pv)$ evaluations on a $`v`$-vertex graph.
 
 With one spare bit and one table per observation, a random key and its single and double flips recover a minimum cover with probability at least $1-2/L$. Even when all outputs are equally likely, a general deterministic algorithm would imply $\mathrm{P}=\mathrm{NP}$. Sections 9–16 give these proofs and deterministic algorithms for hidden affine fibers and for balanced observations with a unique optimum.
 
@@ -462,7 +462,7 @@ For a desired graph $H$, represent each of its vertices by a key and each of its
 
 #### 3. The optimal list after parity observations
 
-Suppose the observation is $AK+b$ over the binary field. A row may mix key bits from all vertices and positions. Put $R=\operatorname{row}(A)$. For any choice $W$ of a cover in each position, write $E(W)$ for the span of the corresponding coordinate unit vectors, and set $\rho$ to the minimum of $\dim (R+E(W))-\dim R$ over all such choices.
+Suppose the observation is $AK+b$ over the binary field. A row may mix key bits from all vertices and positions. Put $R=\mathrm{row}(A)$. For any choice $W$ of a cover in each position, write $E(W)$ for the span of the corresponding coordinate unit vectors, and set $\rho$ to the minimum of $\dim (R+E(W))-\dim R$ over all such choices.
 
 Every nonempty fiber has a shortest list of exactly $2^{\rho}$ tables. For a uniform key in that fiber, a list of $p$ tables can succeed with probability at most $\min (1,p/2^{\rho})$, and this probability is attained.
 
@@ -470,11 +470,11 @@ The coordinate literals forced by a compatible table have incremental rank at le
 
 ##### 3.1 Search in time proportional to the optimum list length
 
-Start with the public $\operatorname{span} R$. If its coordinate units already give a cover in every layer, stop. Otherwise take an uncovered edge in some layer. Branch on adding its first or its second endpoint unit. Each increases dimension by one, and a feasible extension must contain at least one of them. Try depth bounds from zero until the first success. The search visits $O(2^{\rho})$ nodes in total. Gaussian elimination then enumerates all the coordinate assignments and their full tables in $2^{\rho}$ times polynomial input size.
+Start with the public $`\mathrm{span}\,R`$. If its coordinate units already give a cover in every layer, stop. Otherwise take an uncovered edge in some layer. Branch on adding its first or its second endpoint unit. Each increases dimension by one, and a feasible extension must contain at least one of them. Try depth bounds from zero until the first success. The search visits $O(2^{\rho})$ nodes in total. Gaussian elimination then enumerates all the coordinate assignments and their full tables in $2^{\rho}$ times polynomial input size.
 
 ##### 3.2 Recover a cover directly from the observed forms
 
-A faster procedure adjoins both endpoint units whenever an edge is uncovered. At least one belongs to any fixed optimal cover family, and lies outside the previous span. Hence there are at most $\rho$ iterations. The final dimension is at most $\operatorname{rank} (A)+2\rho$. Its coordinate units cover every layer. Choosing the smallest layer gives a verified cover of size at most $\lfloor (\operatorname{rank} (A)+2\rho)/L\rfloor$, using only the public matrix and graph.
+A faster procedure adjoins both endpoint units whenever an edge is uncovered. At least one belongs to any fixed optimal cover family, and lies outside the previous span. Hence there are at most $\rho$ iterations. The final dimension is at most $\mathrm{rank} (A)+2\rho$. Its coordinate units cover every layer. Choosing the smallest layer gives a verified cover of size at most $\lfloor (\mathrm{rank} (A)+2\rho)/L\rfloor$, using only the public matrix and graph.
 
 A public adaptive sequence of parity queries obeys the same decoding theorem on each feasible transcript. The queries along that transcript and their answers specify its affine fiber.
 
@@ -484,15 +484,15 @@ A public adaptive sequence of parity queries obeys the same decoding theorem on 
 
 Each compatible table admits at most $2^{d-L\tau}$ keys. If at most $p$ such tables cover each of at most $M$ observations, summing over all keys proves $Mp\ge 2^{L\tau}$. At equality, every table in a witnessing list attains the maximum volume. Every box lies wholly inside its fiber, the boxes are disjoint, and each pins a minimum cover at every position. Otherwise the sum would fall short of $2^{d}$.
 
-Choose any key $K$. At position $r$ compute the set $D_{r}(K)$ of vertices whose individual flip changes the public observation. A flip of an unpinned bit stays in the same box, hence in the same fiber. Thus $D_{r}(K)$ is contained in that box’s minimum cover. For $p=1$ the fiber is the whole box, so a single such test at each vertex recovers its minimum cover.
+Choose any key $K$. At position $r$ compute the set $`D_{r}(K)`$ of vertices whose individual flip changes the public observation. A flip of an unpinned bit stays in the same box, hence in the same fiber. Thus $`D_{r}(K)`$ is contained in that box’s minimum cover. For $p=1$ the fiber is the whole box, so a single such test at each vertex recovers its minimum cover.
 
-For general $p$, search breadth first. At a node with key $K$ inspect its next unused position. If $D_{r}(K)$ covers the graph, return it. Otherwise choose an uncovered edge $uv$. Create two children by flipping $u$ alone and $v$ alone at that position.
+For general $p$, search breadth first. At a node with key $K$ inspect its next unused position. If $`D_{r}(K)`$ covers the graph, return it. Otherwise choose an uncovered edge $uv$. Create two children by flipping $u$ alone and $v$ alone at that position.
 
-Both children keep the original observation. They differ at both endpoints of $uv$, and every descendant keeps those differences because later flips use fresh positions. Consequently all keys at the same search depth are pairwise conflicting. If $L>\lfloor \log_{2} p\rfloor$ and no cover appeared, depth $\lfloor \log_{2} p\rfloor +1$ would contain more than $p$ mutually conflicting keys in one fiber. The search therefore returns a minimum cover in $O(pv)$ forward evaluations.
+Both children keep the original observation. They differ at both endpoints of $uv$, and every descendant keeps those differences because later flips use fresh positions. Consequently all keys at the same search depth are pairwise conflicting. If $`L\gt \lfloor \log_{2} p\rfloor`$ and no cover appeared, depth $`\lfloor \log_{2} p\rfloor +1`$ would contain more than $p$ mutually conflicting keys in one fiber. The search therefore returns a minimum cover in $O(pv)$ forward evaluations.
 
 ##### 4.1 With slack, sensitivity is a separate sufficient condition
 
-Suppose the total number of sensitive individual key bits is at most $B$ on every input. At each node inspect all fresh positions and choose one whose set $D_{r}(K)$ is smallest. The same conflict argument returns a cover by depth $\lfloor \log_{2} p\rfloor$. At that depth at least $L-\lfloor \log_{2} p\rfloor$ positions remain before the next choice. The cover size is at most $\lfloor B/(L-\lfloor \log_{2} p\rfloor)\rfloor$, using $O(pvL)$ evaluations. This also applies when every observation has a certificate on its input fixing at most $B$ bits.
+Suppose the total number of sensitive individual key bits is at most $B$ on every input. At each node inspect all fresh positions and choose one whose set $`D_{r}(K)`$ is smallest. The same conflict argument returns a cover by depth $`\lfloor \log_{2} p\rfloor`$. At that depth at least $`L-\lfloor \log_{2} p\rfloor`$ positions remain before the next choice. The cover size is at most $`\lfloor B/(L-\lfloor \log_{2} p\rfloor)\rfloor`$, using $O(pvL)$ evaluations. This also applies when every observation has a certificate on its input fixing at most $B$ bits.
 
 One parity bit can be sensitive to every input coordinate. The affine rank theorem in Section 3 and the sensitivity theorem here therefore cover different encoders.
 
@@ -500,9 +500,9 @@ One parity bit can be sensitive to every input coordinate. The affine rank theor
 
 #### 5. A sharp inversion test
 
-Fix an efficiently evaluable permutation $f$ on $q$-bit words. The graph consists of one edge with endpoints A and $B$. Give it $q$ header positions and $q$ payload blocks of $R$ positions each. Write $L=q(1+R)$. Let $t$ be the $q A$-bits in the header. Publish $f(t)$. In block $i$ publish the A-bit at every position when $t_{i}=0$, and the $B$-bit when $t_{i}=1$.
+Fix an efficiently evaluable permutation $f$ on $`q`$-bit words. The graph consists of one edge with endpoints A and $B$. Give it $q$ header positions and $q$ payload blocks of $R$ positions each. Write $L=q(1+R)$. Let $t$ be the $`q A`$-bits in the header. Publish $f(t)$. In block $i$ publish the A-bit at every position when $`t_{i}=0`$, and the $`B`$-bit when $`t_{i}=1`$.
 
-The resulting $L$-bit word is uniform for uniform keys. Given $f(t)$ and the published payload, exactly $L$ independent bits are free: the $B$-header and the unselected payload bits. Thus a single completion works on the entire fiber. Someone who knows $t$ prints it by selecting A in the header and the indicated side in every block.
+The resulting $`L`$-bit word is uniform for uniform keys. Given $f(t)$ and the published payload, exactly $L$ independent bits are free: the $`B`$-header and the unselected payload bits. Thus a single completion works on the entire fiber. Someone who knows $t$ prints it by selecting A in the header and the indicated side in every block.
 
 If a decoder given just the observation prints at most $p$ tables and succeeds on a uniform input key with probability $\varepsilon$, one can invert $f$ on a uniform challenge with probability at least $\varepsilon -p\cdot 2^{-\lceil R/2\rceil}$.
 
@@ -516,7 +516,7 @@ Taking $R=q$, a polynomial list with inverse-polynomial success implies inversio
 
 #### 6. A worst-case list can reveal a SAT witness
 
-Use the same single edge, header and payload. For a supplied formula $\phi$ on $q$ variables, publish the $B$-header bits. In each payload block publish the side named by $t_{i}$ when $\phi (t)=1$, and publish the A side otherwise. The writer evaluates its input’s tag directly in polynomial time. Its output remains uniform on $L$ bits.
+Use the same single edge, header and payload. For a supplied formula $\phi$ on $q$ variables, publish the $`B`$-header bits. In each payload block publish the side named by $`t_{i}`$ when $\phi (t)=1$, and publish the A side otherwise. The writer evaluates its input’s tag directly in polynomial time. Its output remains uniform on $L$ bits.
 
 For every observation one default table serves all unsatisfying tags. There is also one table per satisfying assignment, selecting that assignment’s side in each block. The header always uses $B$. Hence at most two tables cover each entire fiber whenever $\phi$ has at most one satisfying assignment.
 
@@ -536,13 +536,13 @@ The archived checker compares optimal lists against exact graph coloring on 358 
 
 #### 7. Changing headers in the record reduction
 
-The monograph’s conditional record construction employs a certified $N$-bit raw key $f$ of bounded-time hardness rate $\delta$, an exponentially secure demi-bit of seed length $d$, and short witness-indistinguishable proofs. Take these three assumptions, called $H1, H3$ and $H4$ there. The independent hitting-word assumption $H2$ enters at a later step of the original construction.
+The monograph’s conditional record construction employs a certified $`N`$-bit raw key $f$ of bounded-time hardness rate $\delta$, an exponentially secure demi-bit of seed length $d$, and short witness-indistinguishable proofs. Take these three assumptions, called $H1, H3$ and $H4$ there. The independent hitting-word assumption $H2$ enters at a later step of the original construction.
 
-Fix a NO graph. An auxiliary word $z$ selects a complete scalar record table $F_{z}$. Bad syntax, a nonedge or a rejected proof gives zero. For a nonimage $z$, a verified proof guarantees that all endpoints of the encoded edge decrypt to the same bit. At endpoint $j$ the value is a public ciphertext bit plus the binary inner product of $f$ and a public vector $\ell_{j}$. The XOR amplifier reads a fixed number $w$ of raw bits, so $\ell_{j}$ has at most $w$ nonzero coordinates.
+Fix a NO graph. An auxiliary word $z$ selects a complete scalar record table $`F_{z}`$. Bad syntax, a nonedge or a rejected proof gives zero. For a nonimage $z$, a verified proof guarantees that all endpoints of the encoded edge decrypt to the same bit. At endpoint $j$ the value is a public ciphertext bit plus the binary inner product of $f$ and a public vector $`\ell_{j}`$. The XOR amplifier reads a fixed number $w$ of raw bits, so $`\ell_{j}`$ has at most $w$ nonzero coordinates.
 
-In §2.1 the fixed-coin tester rejects every image and accepts each nonimage $y$ whose complete $F_{y}$ has an addresswise program shorter than $\lfloor \delta N/3\rfloor$ at the protected clock. Demi-bit security therefore bounds their number by $K_{0}=\lfloor 2^{d+1-\alpha d}\rfloor$. We use this property of the original proof to constrain simulations that can change both headers and proofs. [Hirahara and Ilango, underlying record method](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf).
+In §2.1 the fixed-coin tester rejects every image and accepts each nonimage $y$ whose complete $`F_{y}`$ has an addresswise program shorter than $\lfloor \delta N/3\rfloor$ at the protected clock. Demi-bit security therefore bounds their number by $`K_{0}=\lfloor 2^{d+1-\alpha d}\rfloor`$. We use this property of the original proof to constrain simulations that can change both headers and proofs. [Hirahara and Ilango, underlying record method](https://www.rahulilango.com/papers/MCSP-Proceedings-2025.pdf).
 
-An interpreter may change headers, select templates after earlier answers and make polynomially many calls. Across all its actual accepted calls, choose one decryption form per call. If those forms together have binary $\operatorname{rank} r$, at most $wr$ raw key coordinates suffice to reproduce every one of its answers.
+An interpreter may change headers, select templates after earlier answers and make polynomially many calls. Across all its actual accepted calls, choose one decryption form per call. If those forms together have binary $`\mathrm{rank}\,r`$, at most $wr$ raw key coordinates suffice to reproduce every one of its answers.
 
 Every accepted actual call must use a nonimage template. Choose a basis among its selected forms. Their combined support $U$ has at most $wr$ coordinates, and every selected form vanishes outside $U$. To simulate an accepted query, inspect its public header and choose any endpoint whose form lies entirely on $U$. One exists on the actual path. All such endpoints decrypt to the same bit. Return its ciphertext XOR the parity of the stored raw key bits. Rejected queries need no key bits. Induction on the calls gives the entire adaptive transcript.
 
@@ -554,20 +554,20 @@ The support $U$ may depend on the NO graph, the key and the actual interpreter. 
 
 Let $a$ be the bit length of the interpreter, including every template name, lookup description and graph parameter it needs. Put $q=\min (N,wr)$. Store $U$ by its rank among the subsets of size at most $q$, and store $f$ on $U$. If the simulation has $t$ wrong source rows, supply their addresses and flip those answers. For addresses of $m$ bits the exact description length is at most
 
-$$
+```math
 a + \log_{2}(\sum_{j\le q} \binom{N}{j}) + q + tm + O(\log N),
-$$
+```
 
 with the logarithmic count rounded up.
 
-Subset unranking and raw-bit retrieval use fixed polynomial time. Fix the interpreter time exponent and the needed simulation clock before choosing the multiplier in $d=C \log_{2} N$, as permitted in §2.1. Scanning each compact proof and its $w$ coordinates per endpoint preserves this order of parameter choices.
+Subset unranking and raw-bit retrieval use fixed polynomial time. Fix the interpreter time exponent and the needed simulation clock before choosing the multiplier in $`d=C \log_{2} N`$, as permitted in §2.1. Scanning each compact proof and its $w$ coordinates per endpoint preserves this order of parameter choices.
 
-Choose any $0<c<1/2$ satisfying $h_{2}(c)+c<\delta /3$, where $h_{2}$ is binary entropy. If $a=o(N), t=o(N/\log N)$ and $r\le cN/w$, this program fits the tester’s cutoff. Hence at most $K_{0}$ nonimage words on a NO graph can admit any such simulation. The restriction allows arbitrary changes of header and polynomially many adaptive calls. The archive checks its simulation identity on 16,200 calls, including 4,326 for which a different endpoint supplies the answer.
+Choose any $0\lt c\lt 1/2$ satisfying $`h_{2}(c)+c\lt \delta /3`$, where $`h_{2}`$ is binary entropy. If $a=o(N), t=o(N/\log N)$ and $r\le cN/w$, this program fits the tester’s cutoff. Hence at most $`K_{0}`$ nonimage words on a NO graph can admit any such simulation. The restriction allows arbitrary changes of header and polynomially many adaptive calls. The archive checks its simulation identity on 16,200 calls, including 4,326 for which a different endpoint supplies the answer.
 
 ##### 8.1 What would suffice to remove the hitting word
 
-A deterministic graph-polynomial writer would suffice under $H1, H3$ and $H4$ if it printed an ordinary table $U$ of cost at most $S'$ on YES and, on every NO graph, more than $K_{0}$ distinct nonimage slices each admitted an exact circuit using one call to $U$ and $b$ further gates, with $hS'+b\le 2hS$. Here $S$ is the original record budget and $h$ its chosen gap.
+A deterministic graph-polynomial writer would suffice under $H1, H3$ and $H4$ if it printed an ordinary table $U$ of cost at most $S'$ on YES and, on every NO graph, more than $`K_{0}`$ distinct nonimage slices each admitted an exact circuit using one call to $U$ and $b$ further gates, with $hS'+b\le 2hS$. Here $S$ is the original record budget and $h$ its chosen gap.
 
-Indeed, if $U$ had cost at most $hS'$ on a NO graph, substituting its circuit once would make all those slices cost at most 2hS. The same density tester bounds them by $K_{0}$. This contradiction gives the NO direction at cutoff $S'$. For a writer built from nonimage record templates, the preceding theorem shows that covering so many slices requires a simulation that reaches linearly many independent raw decryption forms, or incurs one of the stated description or error costs.
+Indeed, if $U$ had cost at most $hS'$ on a NO graph, substituting its circuit once would make all those slices cost at most 2hS. The same density tester bounds them by $`K_{0}`$. This contradiction gives the NO direction at cutoff $S'$. For a writer built from nonimage record templates, the preceding theorem shows that covering so many slices requires a simulation that reaches linearly many independent raw decryption forms, or incurs one of the stated description or error costs.
 
 Constructing a writer with those properties remains open. The bound identifies a necessary property of this approach and provides a quantitative test for proposed simulations.

@@ -8,10 +8,10 @@ Direct Lean 4 kernel evaluation of the weight-27 six-variable Boolean function
 `0 / 1,953` (computed with `McspLean.isParity` and `McspLean.isOddWeight` over all `1,953`
 unordered pairs of distinct nonzero directions).
 
-**Scope:** only these three numerical values are verified here. That `12` is the MINIMUM parity
-deficit over all `2^64` six-input functions (equivalently, that no six-input function satisfies
-`R_0`) comes from an external exhaustive search and is NOT proved in Lean. It therefore enters
-`seven_remaining_of_no_six` (`R_t t f → t + 7 ≤ n`) as an explicit hypothesis `noSix`.
+The observed parity deficit gives an upper bound of 12 on the minimum over six-input functions.
+Restricted searches and this calculation leave that minimum and six-input `R_0` existence open.
+The separate theorem `seven_remaining_of_no_six` assumes the six-input exclusion `noSix`
+and concludes `t + 7 ≤ n` for every `R_t t f` with `2 ≤ n`.
 -/
 
 namespace McspLean.FiniteWitness

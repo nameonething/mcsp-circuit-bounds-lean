@@ -4,11 +4,11 @@
 
 ### 4.9  Arbitrary SAT answers within one canonical target orbit
 
-For every ordered pair of 3-CNFs $A_0,A_1$, there is a deterministic polynomial-time construction of two ternary formulas $D_0,D_1$ with these properties.
+For every ordered pair of 3-CNFs $`A_0,A_1`$, there is a deterministic polynomial-time construction of two ternary formulas $`D_0,D_1`$ with these properties.
 
 1. Both have exactly $M=2^w$ distinct variable labels and $2M$ clauses. Every label from $1$ to $M$ occurs. The normalization in `one_seed_bit.canonical_formula` fixes both formulas, including their clause order.
-2. $D_i$ is satisfiable exactly when $A_i$ is satisfiable. The physical encodings of $D_0,D_1$ differ in exactly one literal sign.
-3. The native tagged targets share a circuit-size tag. If $T_i$ is the ordinary truth-table body indexed by the native unsigned row address $r$, then $T_1[r]=T_0[r\mathbin{\mathrm{xor}}4]$ for every $r$. Their minimum unrestricted Boolean binary-gate circuit sizes agree at every cutoff.
+2. $`D_i`$ is satisfiable exactly when $`A_i`$ is satisfiable. The physical encodings of $`D_0,D_1`$ differ in exactly one literal sign.
+3. The native tagged targets share a circuit-size tag. If $`T_i`$ is the ordinary truth-table body indexed by the native unsigned row address $r$, then $`T_1[r]=T_0[r\mathbin{\mathrm{xor}}4]`$ for every $r$. Their minimum unrestricted Boolean binary-gate circuit sizes agree at every cutoff.
 
 In particular, one can prescribe any pair of source instances, including two of opposite SAT status, and retain the designated canonical target shape. A correct polynomial-time cutoff for this writer, even one that reads the entire formula, would decide 3-SAT in P. On a mixed pair the satisfiable source must receive the larger cutoff, giving the selector used in the SAT self-reduction. The converse follows by using a universal size upper bound on YES and zero on NO, since the two guard/mode inputs are always essential. The statement concerns this specific target writer. The complexity of MCSP under general many-one reductions remains open. [Cutoff comparison and SAT self-reduction](#selection-orbitcutoffs)
 
@@ -17,15 +17,15 @@ In particular, one can prescribe any pair of source instances, including two of 
 
 #### The native data layout
 
-The canonicalizer densely relabels variables, repeats the last literal of a short clause, and chooses the smallest power of two at least $\max(2,\text{number of names},\text{number of clauses}-\text{number of names})$. With our full ternary clauses, all $M$ names already present, and $2M$ clauses, every step leaves the serialization intact. [Canonicalizer and native target entry point](../../Levin-MCSP-Master-Monograph.md#src-round5-native-one-seed-bit-py)
+The canonicalizer densely relabels variables, repeats the last literal of a short clause, and chooses the smallest power of two at least $\max(2,\text{number of names},\text{number of clauses}-\text{number of names})$. With our full ternary clauses, all $M$ names already present, and $2M$ clauses, every step leaves the serialization intact. [Canonicalizer and native target entry point](../sources/round5.md#src-round5-native-one-seed-bit-py)
 
-Write $L=w+1$. Each signed literal occupies $L$ bits, least significant bit first, with the $w$-bit integer $|\ell|-1$ followed by its sign bit. The clause stream has $D=6ML$ bits. The field width $h$ is the smallest integer at least two with $2^h\ge 2\lceil D/h\rceil$. Consecutive $h$-bit words, starting at the first literal's low bit, are coefficients of $F(X)$ over $\mathbb F_{2^h}$ in ascending degree. The final word is zero-padded. For $L>4$, the test succeeds at $h=w+4=L+3$ because $2^h=16M$ and $\lceil 6ML/(L+3)\rceil\le6M$. It fails at $h-1$ because $2^{h-1}=8M$ and $6ML/(L+2)>4M$. The test is monotone in the candidate width. [Native field layout, target body and CNF serializer](../../Levin-MCSP-Master-Monograph.md#src-round5-native-fixed-mask-py)
+Write $L=w+1$. Each signed literal occupies $L$ bits, least significant bit first, with the $`w`$-bit integer $|\ell|-1$ followed by its sign bit. The clause stream has $D=6ML$ bits. The field width $h$ is the smallest integer at least two with $2^h\ge 2\lceil D/h\rceil$. Consecutive $`h`$-bit words, starting at the first literal's low bit, are coefficients of $F(X)$ over $`\mathbb F_{2^h}`$ in ascending degree. The final word is zero-padded. For $`L\gt 4`$, the test succeeds at $h=w+4=L+3$ because $2^h=16M$ and $\lceil 6ML/(L+3)\rceil\le6M$. It fails at $h-1$ because $2^{h-1}=8M$ and $`6ML/(L+2)\gt 4M`$. The test is monotone in the candidate width. [Native field layout, target body and CNF serializer](../sources/round5.md#src-round5-native-fixed-mask-py)
 
 Let $\tau F(X)=F(X+1)$. In the field's bit basis, addition is XOR. For a coefficient vector of power-of-two length, the transformed word at position $j$ is the XOR of the words at positions $k$ whose set bits contain those of $j$. Indeed,
 
-$$
+```math
 (X+1)^k=\prod_{r:\,k_r=1}(1+X^{2^r}).
-$$
+```
 
 The same identity applies to vectors padded with zero words. We use $\tau^2=1$.
 
@@ -36,39 +36,39 @@ The same identity applies to vectors padded with zero words. We use $\tau^2=1$.
 
 Choose an odd $p\ge3$ and put
 
-$$
+```math
 B=2^p,\qquad L=3B,\qquad w=L-1,\qquad h=3(B+1),\qquad P=2M.
-$$
+```
 
 Since $Bh=(B+1)L$ and $B\equiv2\pmod3$, a block of $B$ field coefficients occupies exactly $B+1$ literals, or $(B+1)/3$ whole clauses. Every block starts at a clause boundary. Reserve the even **one-based** variable labels for a SAT computation. All odd labels, including variable $1$, can be assigned true. Call a block guarded if its third literal in every clause is positive and has an odd one-based label. This is a homogeneous bit constraint. It sets the sign and the low bit of the **zero-based** ID of each third literal to zero. The set of guarded blocks is therefore closed under coefficientwise XOR.
 
-**Naming lemma.** A block $q$ and its within-block translation $\tau_B q$ can both be guarded while $q$ contains a prescribed sequence of
+**Naming lemma.** A block $q$ and its within-block translation $`\tau_B q`$ can both be guarded while $q$ contains a prescribed sequence of
 
-$$
+```math
 c=\frac{2B-1}{3}
-$$
+```
 
 arbitrary positive literals in designated slots.
 
 Number physical literals from $0$ to $B$. The two protected physical positions of third literal $i\equiv2\bmod 3$ are $iL$ and $iL+L-1$. Their bit lanes modulo $h$ are all distinct. Indeed $\gcd(L,h)=3$ and the progression $iL\bmod h$ has period $h/3=B+1$. Within each of the two progressions, the $B+1$ possible indices give distinct lanes. The low-bit progression is $0\bmod3$ and the sign-bit progression is $2\bmod3$.
 
-Start with zero words and write arbitrary positive names into first and second literal slots of each clause, except slot $B-1$. The final coefficient begins at $(B-1)h=BL-3$ and meets only literals $B-1,B$. It contains none of the designated $2(B+1)/3-1=c$ slots and initially vanishes. Compute $\tau_B q$ for this provisional block. For every protected lane $\lambda$ belonging to coefficient $j$, place its provisional transformed bit $(\tau_Bq)_{j,\lambda}$ in the last coefficient's lane $\lambda$. Since $B-1$ has all index bits set, changing that last bit toggles the transformed bit at every index in the same lane, including $j$. Only one guard uses this lane. If $j=B-1$, the provisional value was zero, so the original guard on the last coefficient stays zero. For $j<B-1$, the original guard is untouched. This proves the lemma.
+Start with zero words and write arbitrary positive names into first and second literal slots of each clause, except slot $B-1$. The final coefficient begins at $(B-1)h=BL-3$ and meets only literals $B-1,B$. It contains none of the designated $2(B+1)/3-1=c$ slots and initially vanishes. Compute $`\tau_B q`$ for this provisional block. For every protected lane $\lambda$ belonging to coefficient $j$, place its provisional transformed bit $`(\tau_Bq)_{j,\lambda}`$ in the last coefficient's lane $\lambda$. Since $B-1$ has all index bits set, changing that last bit toggles the transformed bit at every index in the same lane, including $j$. Only one guard uses this lane. If $j=B-1$, the provisional value was zero, so the original guard on the last coefficient stays zero. For $j\lt B-1$, the original guard is untouched. This proves the lemma.
 
-Take $Q$ of coefficient length $P$. Leave its first $P/8$ coefficients zero. In the remaining $B$-blocks write the positive names $1,\ldots,M$ in order with the lemma. Their available capacity is
+Take $Q$ of coefficient length $P$. Leave its first $P/8$ coefficients zero. In the remaining $`B`$-blocks write the positive names $1,\ldots,M$ in order with the lemma. Their available capacity is
 
-$$
+```math
 \frac{7P}{8B}c
 =\frac{7M(2B-1)}{12B}
 \ge\frac{35}{32}M\qquad(B\ge8).
-$$
+```
 
 All divisions defining block counts are integral. Any unused slots or blocks can start at zero. Each block of $\tau Q$ is the XOR of the within-block translations of certain blocks of $Q$. Indeed, in the binary index $k=Bk'+k''$ the supermask condition factors into the conditions on $k'$ and $k''$. Thus all blocks of $Q$, $\tau Q$, and $Q+\tau Q$ are guarded.
 
 Set
 
-$$
+```math
 I(X)=Q(X)+X^P\bigl(Q(X)+(\tau Q)(X)\bigr).
-$$
+```
 
 Since $P$ is a power of two, $\tau X^P=X^P+1$, and direct expansion gives $\tau I=I$. The low $P$ coefficients equal $Q$ and retain every prescribed name. In particular the first $P/8$ coefficients still vanish. The next $P$ coefficients equal $Q+\tau Q$. Across both halves every clause is guarded. This entire envelope fits the native data allowance because $2Ph=4M(L+3)\le6ML$. Its length is a whole number of clause blocks.
 
@@ -77,44 +77,44 @@ Since $P$ is a power of two, $\tau X^P=X^P+1$, and direct expansion gives $\tau 
 
 #### Placing the two SAT instances in the empty prefix
 
-Use label $2$ as a forced-false variable and $4$ as a selector. Give the variables of $A_0,A_1$ disjoint fresh even labels. Form a common ternary core $C_1,\ldots,C_s$ starting with $(-2,-2,-2)$. Prepend literal $-4$ to each clause of $A_0$ and $+4$ to each clause of $A_1$. A guarded clause of length at most three is filled by repeating its last literal. A four-literal clause $(a,b,c,d)$ is replaced, using a fresh even label $u$, by $(a,b,u)$ and $(-u,c,d)$. This pair has a satisfying extension over $u$ exactly when the original four-literal clause is true. An empty source clause becomes its selector guard alone. An empty source formula contributes no clauses. The two pins are $(4,2,2)$ and $(-4,2,2)$. Since $2$ is false, the first pin activates $A_0$ and the second activates $A_1$. All labels constrained by the core and pins are even.
+Use label $2$ as a forced-false variable and $4$ as a selector. Give the variables of $`A_0,A_1`$ disjoint fresh even labels. Form a common ternary core $`C_1,\ldots,C_s`$ starting with $(-2,-2,-2)$. Prepend literal $-4$ to each clause of $`A_0`$ and $+4$ to each clause of $`A_1`$. A guarded clause of length at most three is filled by repeating its last literal. A four-literal clause $(a,b,c,d)$ is replaced, using a fresh even label $u$, by $(a,b,u)$ and $(-u,c,d)$. This pair has a satisfying extension over $u$ exactly when the original four-literal clause is true. An empty source clause becomes its selector guard alone. An empty source formula contributes no clauses. The two pins are $(4,2,2)$ and $(-4,2,2)$. Since $2$ is false, the first pin activates $`A_0`$ and the second activates $`A_1`$. All labels constrained by the core and pins are even.
 
-For any designated ternary clause $C$, split its $3L$ packed bits into three $h$-bit words $a_0,a_1,a_2$, zero-padded at the top. Define
+For any designated ternary clause $C$, split its $3L$ packed bits into three $`h`$-bit words $`a_0,a_1,a_2`$, zero-padded at the top. Define
 
-$$
+```math
 W_C(X)=a_0+a_1X+a_2X^2+(a_1+a_2)X^4.
-$$
+```
 
-Translation fixes $W_C$, because $X,X^2,X^4$ each acquire the same constant $1$. As a single $B$-block, the first physical clause is exactly $C$. The correction word at coefficient $4$ occupies $[4L+12,5L+15)$, inside physical literals $4,5$ as $L\ge24$. The preceding literal $3$, first in that padding clause, remains positive $1$. All other unoccupied clauses are $(1,1,1)$. Consequently, assigning variable $1$ true satisfies every extra clause. Positive and negative pin blocks differ only by the constant coefficient bit $2^w$.
+Translation fixes $`W_C`$, because $X,X^2,X^4$ each acquire the same constant $1$. As a single $`B`$-block, the first physical clause is exactly $C$. The correction word at coefficient $4$ occupies $`[4L+12,5L+15)`$, inside physical literals $`4,5`$ as $`L\ge24`$. The preceding literal $`3`$, first in that padding clause, remains positive $`1`$. All other unoccupied clauses are $`(1,1,1)`$. Consequently, assigning variable $`1`$ true satisfies every extra clause. Positive and negative pin blocks differ only by the constant coefficient bit $`2^w`$.
 
-Let $d=\lceil\log_2(s+1)\rceil$, $Y=X^B$, and $S=4^d$. For $1\le i\le s$, form
+Let $`d=\lceil\log_2(s+1)\rceil`$, $Y=X^B$, and $S=4^d$. For $1\le i\le s$, form
 
-$$
+```math
 J_i(Y)=\prod_{r:\,i_r=1}\left(Y^{4^r}+Y^{2\cdot4^r}\right).
-$$
+```
 
-Translation sends $Y$ to $Y+1$ and fixes every factor. The monomial exponents of $J_i$ have base-four digits $1$ or $2$ exactly in positions where $i_r=1$, and zero elsewhere. Their block supports are nonempty, mutually disjoint, and strictly between $0$ and $S$. Thus $W_{C_i}(X)J_i(X^B)$ prints copies of $C_i$ at the start of just those blocks. Other bits in those blocks are the harmless corrections above.
+Translation sends $Y$ to $Y+1$ and fixes every factor. The monomial exponents of $`J_i`$ have base-four digits $1$ or $2$ exactly in positions where $`i_r=1`$, and zero elsewhere. Their block supports are nonempty, mutually disjoint, and strictly between $0$ and $S$. Thus $`W_{C_i}(X)J_i(X^B)`$ prints copies of $`C_i`$ at the start of just those blocks. Other bits in those blocks are the harmless corrections above.
 
-Increase $p$ through $3,5,7,\ldots$ until all even labels fit in $[1,M]$ and $B(S+1)\le P/8$. Place the pin in block zero and a switch $2^wX^{BS}$ in block $S$. This switch prints $(-1,1,1)$ followed by ordinary zero padding. For pin $i\in\{0,1\}$, the final coefficient polynomial is
+Increase $p$ through $3,5,7,\ldots$ until all even labels fit in $`[1,M]`$ and $B(S+1)\le P/8$. Place the pin in block zero and a switch $2^wX^{BS}$ in block $S$. This switch prints $(-1,1,1)$ followed by ordinary zero padding. For pin $`i\in\{0,1\}`$, the final coefficient polynomial is
 
-$$
+```math
 F_i=I+W_{\mathrm{pin}_i}
   +\sum_{j=1}^{s}W_{C_j}(X)J_j(X^B)
   +2^wX^{BS}.
-$$
+```
 
 Every addition to the low prefix lands in originally zero, mutually disjoint blocks. In the formula stream, each core clause occurs and the chosen pin occurs. Every other clause is satisfied by setting all odd labels true. The guarded envelope leaves the even-label assignment unrestricted under this extension. Conversely, restriction of any satisfying assignment to the core enforces the pin and the active source. At the end append $(1,1,1)$ to exactly $2M$ clauses. This appends zero data, including any incomplete final coefficient. All $M$ names in the unmodified naming blocks survive. These facts prove both canonicality and SAT equivalence.
 
-The exponent $BS$ is a power of two. Translating the switch adds the constant $2^w$, precisely the difference of the two pins. Every other summand is invariant, so $\tau F_0=F_1$ and $F_0+F_1=2^w$. The two formulas differ only in the first pin sign.
+The exponent $BS$ is a power of two. Translating the switch adds the constant $2^w$, precisely the difference of the two pins. Every other summand is invariant, so $`\tau F_0=F_1`$ and $`F_0+F_1=2^w`$. The two formulas differ only in the first pin sign.
 
 
 <a id="selection-canonicalorbit--row-addresses-size-and-uniformity"></a>
 
 #### Row addresses, size and uniformity
 
-On native rows $z=0,\mathrm{mode}=0$, the target computes $\langle F_i(a),b\rangle$ over $\mathbb F_2$, with the two field vectors in the native bit basis. Row bit zero is $z$, bit one is the mode, and bit two is the low bit of $a$. Replacing $a$ by $a+1$ toggles row bit two. All other row modes are independent of $a$. The same identity holds on every copy of the period at the selected outer arity. One can absorb this input complementation into each directly incident binary gate's four-entry truth table, and into the output sign if the output is the primary itself. The transformed circuit has the same number of gates; reversing the input flip gives equality of minima. In this family the two bodies also differ on exactly one eighth of rows, since the change on encoding rows is the one mask bit $\langle 2^w,b\rangle$. [Native output conventions](../../Levin-MCSP-Master-Monograph.md#src-round5-native-fixed-mask-py) · [Ordinary circuit encoding and input flip](../../Levin-MCSP-Master-Monograph.md#src-round5-native-one-seed-bit-py)
+On native rows $z=0,\mathrm{mode}=0$, the target computes $`\langle F_i(a),b\rangle`$ over $`\mathbb F_2`$, with the two field vectors in the native bit basis. Row bit zero is $z$, bit one is the mode, and bit two is the low bit of $a$. Replacing $a$ by $a+1$ toggles row bit two. All other row modes are independent of $a$. The same identity holds on every copy of the period at the selected outer arity. One can absorb this input complementation into each directly incident binary gate's four-entry truth table, and into the output sign if the output is the primary itself. The transformed circuit has the same number of gates; reversing the input flip gives equality of minima. In this family the two bodies also differ on exactly one eighth of rows, since the change on encoding rows is the one mask bit $\langle 2^w,b\rangle$. [Native output conventions](../sources/round5.md#src-round5-native-fixed-mask-py) · [Ordinary circuit encoding and input flip](../sources/round5.md#src-round5-native-one-seed-bit-py)
 
-If $n$ is the combined binary input length, there are $O(n+1)$ core clauses and $O(n+1)$ fresh labels. Thus $S=4^d\le4(s+1)^2$. For all sufficiently large $n$, the two size tests hold whenever $w\ge c\log_2(n+2)$ for a suitable absolute $c$, using $B=(w+1)/3$ and $P/8=2^w/4$. The next supported value of $w+1$ is at most four times the required value, with the initial allowed width $23$. Consequently the selected $w$ is $O(\log(n+2))$ and $M$ is polynomially bounded. The coefficient array, its XOR subset transform, and its decoding into exactly $2M$ clauses are all deterministic polynomial time. The algorithm chooses the shape from the pair's syntactic length data without deciding either SAT instance.
+If $n$ is the combined binary input length, there are $O(n+1)$ core clauses and $O(n+1)$ fresh labels. Thus $S=4^d\le4(s+1)^2$. For all sufficiently large $n$, the two size tests hold whenever $`w\ge c\log_2(n+2)`$ for a suitable absolute $c$, using $B=(w+1)/3$ and $P/8=2^w/4$. The next supported value of $w+1$ is at most four times the required value, with the initial allowed width $23$. Consequently the selected $w$ is $O(\log(n+2))$ and $M$ is polynomially bounded. The coefficient array, its XOR subset transform, and its decoding into exactly $2M$ clauses are all deterministic polynomial time. The algorithm chooses the shape from the pair's syntactic length data without deciding either SAT instance.
 
 The native target itself can also be printed in polynomial time. At width $w$, the $6M$ variable lookups cost $O(M^2)$ binary gates in total, and the field products in Horner evaluation cost $O(Mh^2)$ gates. The associated field has polynomial cardinality in $M$. For the recursive minimum arity in `one_seed_bit.shape`, each earlier width $v$ has $O(2^{2v}+2^v(v+1)^2)$ gate slots and field width $O(v+1)$. A sufficiently large linear function of $v+1$ bounds its admissible arity, satisfies the capacity test, and exceeds the same bound at width $v-1$ by at least one. By induction the final arity is $O(w+1)$, so even the explicit table has polynomial length. The first arity of the construction already makes full native row enumeration impractical.
 
@@ -125,7 +125,7 @@ The native target itself can also be printed in polynomial time. At width $w$, t
 
 Run `python -B check_canonical_orbit.py` for the standard-library component check. It checks 120 naming/guard and clause-block fixtures over $B=8,32,128$, three small invariant envelopes, and both SAT decisions and translations for 18 source pairs. The independent reference translation enumerates binary submasks.
 
-Run `python -B check_canonical_orbit.py --full` for the exhaustive coefficient check at the first actual width. It uses NumPy and two dense arrays of 128 MiB each, plus temporary batches. The verified mixed fixture is $A_0=(x_1)$, $A_1$ a single empty clause, with $w=23$, $h=27$, $M=8{,}388{,}608$. The test read back every named positive literal, checked the guards throughout both envelope halves, and compared the full translated left coefficient vector against an independently pin-patched right vector. All $33{,}554{,}432$ stored coefficients agreed; the remaining $11{,}184{,}811$ high coefficients of the native serialization are zero by the $4{,}194{,}304$-clause tail. The row identity follows from the verified polynomial identity and the native row order. [Reference construction](../../Levin-MCSP-Master-Monograph.md#src-round6-canonical-canonical-orbit-py) · [Executable checks](../../Levin-MCSP-Master-Monograph.md#src-round6-canonical-check-canonical-orbit-py)
+Run `python -B check_canonical_orbit.py --full` for the exhaustive coefficient check at the first actual width. It uses NumPy and two dense arrays of 128 MiB each, plus temporary batches. The verified mixed fixture is $`A_0=(x_1)`$, $`A_1`$ a single empty clause, with $w=23$, $h=27$, $M=8{,}388{,}608$. The test read back every named positive literal, checked the guards throughout both envelope halves, and compared the full translated left coefficient vector against an independently pin-patched right vector. All $33{,}554{,}432$ stored coefficients agreed; the remaining $11{,}184{,}811$ high coefficients of the native serialization are zero by the $`4{,}194{,}304`$-clause tail. The row identity follows from the verified polynomial identity and the native row order. [Reference construction](../sources/round6.md#src-round6-canonical-canonical-orbit-py) · [Executable checks](../sources/round6.md#src-round6-canonical-check-canonical-orbit-py)
 
 <a id="selection-orbitcutoffs"></a>
 
@@ -360,7 +360,7 @@ under P!=NP. All distances here are counts of truth-table rows.
 | `native_pair` | Changing the pin by $r$ agrees pointwise with translating the field argument by one, for switch monomial $rX^{4^d}$. Constant clause weights are provided by `Term.constant`. |
 | `canonical_pair` | The same equality holds with a naming envelope, corrected three-word pin, any power-of-two block stride, weighted support products, and a power-of-two switch exponent. Canonical clause weights are provided by `Term.corrected`. |
 | `powTwo_add`, `factor_invariant`, `weightedSum_invariant` | Repeated squaring gives Frobenius additivity. Every $X^{4^j}+X^{2\cdot4^j}$, every selected product, and their sum with translation-invariant weights is invariant under $X\mapsto X+1$. |
-| `supportProduct_expansion`, `exponents_nodup`, `expanded_supports_disjoint` | The product evaluates to its base-four monomial expansion. Every exponent occurs once within a mask and distinct equal-width masks have disjoint exponent sets. `choice_exists`, `exponent_positive` and `exponent_lt` give a monomial for every mask and the range $0<e<4^d$ for nonempty masks. |
+| `supportProduct_expansion`, `exponents_nodup`, `expanded_supports_disjoint` | The product evaluates to its base-four monomial expansion. Every exponent occurs once within a mask and distinct equal-width masks have disjoint exponent sets. `choice_exists`, `exponent_positive` and `exponent_lt` give a monomial for every mask and the range $0\lt e\lt 4^d$ for nonempty masks. |
 | `localBlock_invariant_iff` | The polynomial $a+bX+cX^2+eX^4$ is invariant exactly when $e=b+c$. |
 | `Coefficients.eval_translate`, `Coefficients.completed_invariant` | On a tree of $2^h$ coefficients, transform both halves and add the high half entrywise to the low half. The resulting polynomial evaluates to $Q(X+1)$. Appending the high block $Q+Q(X+1)$ to the original low block yields an invariant polynomial. |
 
@@ -372,7 +372,7 @@ With the pinned Lean 4.36.0 installed, issue the following command from this dir
 lean +leanprover/lean4:v4.36.0 CutoffAlgebra.lean
 ```
 
-The supplied audit records a replay with the repository's pinned `lake env lean`. All 19 audited statements depend only on Lean's standard `propext`, `Quot.sound`, and, for some proofs, `Classical.choice`. An exit status of zero checks all definitions and theorems in the file. [Lean source](../../Levin-MCSP-Master-Monograph.md#src-round6-algebra-cutoffalgebra-lean) [Audit](../../Levin-MCSP-Master-Monograph.md#src-round6-algebra-cutoffalgebra-audit-txt)
+The supplied audit records a replay with the repository's pinned `lake env lean`. All 19 audited statements depend only on Lean's standard `propext`, `Quot.sound`, and, for some proofs, `Classical.choice`. An exit status of zero checks all definitions and theorems in the file. [Lean source](../sources/round6.md#src-round6-algebra-cutoffalgebra-lean) [Audit](../sources/round6.md#src-round6-algebra-cutoffalgebra-audit-txt)
 
 <a id="selection-dependencies"></a>
 
@@ -394,8 +394,8 @@ Let $C(H)$ count gates over all two-input Boolean operations, with arbitrary fan
 
 Two deterministic reductions preserve large gate budgets.
 
-* **Exact.** Ordinary MCSP reduces to ordinary scalar minimization on labelled graphs consisting of equally sized, disjoint complete bipartite components. For any fixed $\rho>0$, the target may have at most $M^{1/2+\rho}$ ones in its $M$-bit table. All graphs at each output length are isomorphic, and the circuit size changes by an exactly known additive term.
-* **Additive gap.** For an $N=2^n$-bit input and an effectively fixed constant $K$, distinguishing $C(H)\le s$ from $C(H)>s+K(n+1)$ reduces to one ordinary scalar MCSP query on the graph of a permutation. The table has at most $16N^2$ entries, one positive entry per row and column, and positive entries are separated by Hamming distance $\Omega(n)$ for every payload $H$. The resulting perfect matchings vary only by swaps on a fixed collection of disjoint $2\times2$ blocks.
+* **Exact.** Ordinary MCSP reduces to ordinary scalar minimization on labelled graphs consisting of equally sized, disjoint complete bipartite components. For any fixed $`\rho\gt 0`$, the target may have at most $M^{1/2+\rho}$ ones in its $`M`$-bit table. All graphs at each output length are isomorphic, and the circuit size changes by an exactly known additive term.
+* **Additive gap.** For an $`N=2^n`$-bit input and an effectively fixed constant $K$, distinguishing $C(H)\le s$ from $`C(H)\gt s+K(n+1)`$ reduces to one ordinary scalar MCSP query on the graph of a permutation. The table has at most $16N^2$ entries, one positive entry per row and column, and positive entries are separated by Hamming distance $\Omega(n)$ for every payload $H$. The resulting perfect matchings vary only by swaps on a fixed collection of disjoint $2\times2$ blocks.
 
 The exact result embeds the circuit complexity of an arbitrary labelled payload. The gap result embeds it to within $O(\log N)$. In particular the lower bounds apply to every candidate circuit, including ones unrelated to the exhibited encoder. These reductions do not establish an NP-hard source problem for unrestricted MCSP.
 
@@ -404,19 +404,19 @@ The exact result embeds the circuit complexity of an arbitrary labelled payload.
 
 #### Exact reduction to uniform biclique components
 
-Take a nonconstant $H:\{0,1\}^n\to\{0,1\}$, and $k\ge0$. The left vertex is $(x,t,a)$ and the right vertex is $(z,u,b)$, where $x,z$ have length $n$, $a,b$ have length $k$, and $t,u$ are bits. Declare adjacency when
+Take a nonconstant $`H:\{0,1\}^n\to\{0,1\}`$, and $k\ge0$. The left vertex is $(x,t,a)$ and the right vertex is $(z,u,b)$, where $x,z$ have length $n$, $a,b$ have length $k$, and $t,u$ are bits. Declare adjacency when
 
-$$
- a=b\quad\text{and}\quad t\oplus H(x)=u\oplus\operatorname{Parity}(z).
-$$
+```math
+a=b\quad\text{and}\quad t\oplus H(x)=u\oplus\mathrm{Parity}(z).
+```
 
-Each vertex receives a $(k+1)$-bit label from its side of these equalities. For every label, exactly $2^n$ vertices on each side have that label. Thus the graph is a disjoint union of $2^{k+1}$ copies of $K_{2^n,2^n}$. Its unrestricted scalar size is exactly
+Each vertex receives a $`(k+1)`$-bit label from its side of these equalities. For every label, exactly $2^n$ vertices on each side have that label. Thus the graph is a disjoint union of $2^{k+1}$ copies of $`K_{2^n,2^n}`$. Its unrestricted scalar size is exactly
 
-$$
- C(G_H)=C(H)+n+2+2k .
-$$
+```math
+C(G_H)=C(H)+n+2+2k .
+```
 
-To see this, adjoining one fresh bit to the output by XOR costs exactly one gate for a nonconstant base. At the zero cofactor the old function is recovered. Every circuit must read the essential new bit at a gate, because the output is neither constant nor a literal of the new bit. Fixing that input makes at least one gate unary or constant, which can be bypassed at every consumer. An optional output negation has zero cost. This charges the $n+2$ fresh bits $t,u,z$. Adjoining a fresh equality by $f\land[a_i=b_i]$ costs exactly two more gates. Fix $b_i=0$, giving $f\land\neg a_i$, then fix $a_i=0$, giving $f$. Both cofactors are nonconstant and the fixed input is essential at each step. The two-gate construction computes XNOR and AND. These charges compose for all $k$. The proof works even when some of $H$'s displayed inputs are dummy.
+To see this, adjoining one fresh bit to the output by XOR costs exactly one gate for a nonconstant base. At the zero cofactor the old function is recovered. Every circuit must read the essential new bit at a gate, because the output is neither constant nor a literal of the new bit. Fixing that input makes at least one gate unary or constant, which can be bypassed at every consumer. An optional output negation has zero cost. This charges the $n+2$ fresh bits $t,u,z$. Adjoining a fresh equality by $`f\land[a_i=b_i]`$ costs exactly two more gates. Fix $`b_i=0`$, giving $`f\land\neg a_i`$, then fix $`a_i=0`$, giving $f$. Both cofactors are nonconstant and the fixed input is essential at each step. The two-gate construction computes XNOR and AND. These charges compose for all $k$. The proof works even when some of $`H`$'s displayed inputs are dummy.
 
 Take $k=cn$ for any positive fixed integer $c$. The square table has $M=4N^{2(c+1)}$ entries and $2^{(c+2)n+1}$ ones. Choosing $1/(2(c+1))\le\rho$ gives the promised bound. A square bipartite graph with all vertices nonisolated needs at least $\sqrt M$ edges. The target has exactly known biclique cover number $2^{k+1}$, Boolean rank $2^{k+1}$, and ordinary rank $2^{k+1}$ over every field. Taking $k=0$ even fixes all three quantities to two. Computing the gate minimum on these labelled tables at cutoff $s+n+2+2k$ decides the original instance at cutoff $s$. For a constant source, recognized by scanning its table, emit any fixed YES instance in the target family. Malformed source encodings can be sent to a fixed NO instance.
 
@@ -427,54 +427,54 @@ This is also a lower bound at polynomial gate budgets for the worst and typical 
 
 #### A linearly computable bijection with a distance-separated graph
 
-We need a binary linear permutation $A$ on even $m=2r$ bits such that the graph code $\{(s,As)\}$ has distance at least $\epsilon r$ and a circuit with $O(r)$ full-basis gates computes all its output bits. The construction is deterministic in $2^{O(r)}$ time, sufficient for the explicit-table reduction.
+We need a binary linear permutation $A$ on even $m=2r$ bits such that the graph code $`\{(s,As)\}`$ has distance at least $\epsilon r$ and a circuit with $O(r)$ full-basis gates computes all its output bits. The construction is deterministic in $2^{O(r)}$ time, sufficient for the explicit-table reduction.
 
-Spielman's Theorem 19 constructs binary linear codes of rate $1/4$, positive relative distance, and linear-size encoding circuits, on a geometric family of message lengths. Use the first available message length $r'\ge r$, then set its unused inputs to zero. For all sufficiently large $r$, $r'\le2r$. This gives a linear encoder $E:\{0,1\}^r\to\{0,1\}^{\ell}$ with $4r\le\ell\le8r$, an $O(r)$-gate circuit, and a fixed $\delta>0$ such that each nonzero encoded vector has weight at least $\delta\ell$. Fixed finite gate types and bounded arities in the encoder construction translate into a constant number of full-basis gates. [Spielman, 1996, Theorem 19 and the encoding recursion](https://www.cs.yale.edu/homes/spielman/Research/ITsuperc.pdf)
+Spielman's Theorem 19 constructs binary linear codes of rate $1/4$, positive relative distance, and linear-size encoding circuits, on a geometric family of message lengths. Use the first available message length $r'\ge r$, then set its unused inputs to zero. For all sufficiently large $r$, $r'\le2r$. This gives a linear encoder $`E:\{0,1\}^r\to\{0,1\}^{\ell}`$ with $4r\le\ell\le8r$, an $`O(r)`$-gate circuit, and a fixed $`\delta\gt 0`$ such that each nonzero encoded vector has weight at least $\delta\ell$. Fixed finite gate types and bounded arities in the encoder construction translate into a constant number of full-basis gates. [Spielman, 1996, Theorem 19 and the encoding recursion](https://www.cs.yale.edu/homes/spielman/Research/ITsuperc.pdf)
 
-Select $r$ distinct output coordinates of $E$ uniformly, writing $T$ for this square puncturing. Let $0<\epsilon<1/2$, and let $h_2$ be binary entropy. For a fixed nonzero $w$, the event $|Tw|\le\lfloor\epsilon r\rfloor$ requires some $r-\lfloor\epsilon r\rfloor$ sampled coordinates to all be zero. Exposing positions in random order without replacement bounds its probability by
+Select $r$ distinct output coordinates of $E$ uniformly, writing $T$ for this square puncturing. Let $0\lt \epsilon\lt 1/2$, and let $`h_2`$ be binary entropy. For a fixed nonzero $w$, the event $|Tw|\le\lfloor\epsilon r\rfloor$ requires some $r-\lfloor\epsilon r\rfloor$ sampled coordinates to all be zero. Exposing positions in random order without replacement bounds its probability by
 
-$$
- 2^{r h_2(\epsilon)}(1-\delta)^{(1-\epsilon)r}.
-$$
+```math
+2^{r h_2(\epsilon)}(1-\delta)^{(1-\epsilon)r}.
+```
 
-There are at most $2^{r h_2(\epsilon)}$ nonzero vectors of weight at most $\epsilon r$. Choose $\epsilon>0$ so small that $2h_2(\epsilon)+(1-\epsilon)\log_2(1-\delta)<0$. The union bound gives a puncturing satisfying
+There are at most $`2^{r h_2(\epsilon)}`$ nonzero vectors of weight at most $\epsilon r$. Choose $`\epsilon\gt 0`$ so small that $`2h_2(\epsilon)+(1-\epsilon)\log_2(1-\delta)\lt 0`$. The union bound gives a puncturing satisfying
 
-$$
- |w|+|Tw| \ge \epsilon r \qquad(w\ne0).
-$$
+```math
+|w|+|Tw| \ge \epsilon r \qquad(w\ne0).
+```
 
 Find one by trying all $\binom{\ell}{r}\le2^{8r}$ subsets and checking the $2^r-1$ nonzero vectors. Selecting output wires costs zero gates, so $T$ still costs $O(r)$. The finitely many smaller arities admit a direct treatment or a change in the fixed constants.
 
-On two $r$-bit halves put
+On two $`r`$-bit halves put
 
-$$
- U=L\oplus TR,\qquad V=R\oplus TU,\qquad A(L,R)=(U,V).
-$$
+```math
+U=L\oplus TR,\qquad V=R\oplus TU,\qquad A(L,R)=(U,V).
+```
 
-This is a bijection with inverse $R=V\oplus TU,\ L=U\oplus TR$, using at most two copies of the circuit for $T$ plus $2r$ XOR gates in either direction. Let $a$ be the actual gate count of the exhibited forward circuit. If $R\ne0$, then $|L|+|U|\ge|TR|$, hence $|L|+|R|+|U|+|V|\ge\epsilon r$. Otherwise $U=L\ne0,\ V=TU$, and the same lower bound follows. Linearity gives this distance between any two distinct graph words.
+This is a bijection with inverse $`R=V\oplus TU,\ L=U\oplus TR`$, using at most two copies of the circuit for $T$ plus $2r$ XOR gates in either direction. Let $a$ be the actual gate count of the exhibited forward circuit. If $R\ne0$, then $|L|+|U|\ge|TR|$, hence $|L|+|R|+|U|+|V|\ge\epsilon r$. Otherwise $`U=L\ne0,\ V=TU`$, and the same lower bound follows. Linearity gives this distance between any two distinct graph words.
 
 
 <a id="selection-sparsematchings--embedding-an-arbitrary-table-by-disjoint-switches-of-a-perfect-matching"></a>
 
 #### Embedding an arbitrary table by disjoint switches of a perfect matching
 
-Choose $m$ to be the smallest even integer at least $n+1$, so $m\le n+2$. Fix a standard unit output vector $e$ of length $m$. Set $v=A^{-1}e$ and choose any coordinate $i$ with $v_i=1$. For $s\in\{0,1\}^m$, remove coordinate $i$ from $s\oplus s_i v$, and take the first $n$ remaining bits as $L(s)$. Compute $L(s)$ with at most $m-1$ XOR gates. It is invariant under $s\mapsto s\oplus v$ and admits a section given by fixed zero bits and unchanged primary inputs.
+Choose $m$ to be the smallest even integer at least $n+1$, so $m\le n+2$. Fix a standard unit output vector $e$ of length $m$. Set $v=A^{-1}e$ and choose any coordinate $i$ with $`v_i=1`$. For $`s\in\{0,1\}^m`$, remove coordinate $i$ from $`s\oplus s_i v`$, and take the first $n$ remaining bits as $L(s)$. Compute $L(s)$ with at most $m-1$ XOR gates. It is invariant under $s\mapsto s\oplus v$ and admits a section given by fixed zero bits and unchanged primary inputs.
 
 Define
 
-$$
- \pi_H(s)=As\oplus e\,H(L(s)),\qquad F_H(s,t)=[\,t=\pi_H(s)\,].
-$$
+```math
+\pi_H(s)=As\oplus e\,H(L(s)),\qquad F_H(s,t)=[\,t=\pi_H(s)\,].
+```
 
-On each pair $\{s,s\oplus v\}$, both outputs are either unchanged or interchanged because their original values under $A$ differ by $e$. Different pairs use disjoint output pairs. Hence $\pi_H$ is a permutation. Each difference of two graph words has had at most the single binary output coordinate $e$ changed, so the new minimum distance is at least $\epsilon r-1$. The table has exactly $2^m$ ones in $2^{2m}\le16N^2$ positions. More precisely, two source truth tables differing on $b$ rows yield target matrices differing in exactly $2^{m-n+1}b$ entries, because every source row has exactly $2^{m-n}$ preimages under $L$, and each changed row moves a single one.
+On each pair $`\{s,s\oplus v\}`$, both outputs are either unchanged or interchanged because their original values under $A$ differ by $e$. Different pairs use disjoint output pairs. Hence $`\pi_H`$ is a permutation. Each difference of two graph words has had at most the single binary output coordinate $e$ changed, so the new minimum distance is at least $\epsilon r-1$. The table has exactly $2^m$ ones in $2^{2m}\le16N^2$ positions. More precisely, two source truth tables differing on $b$ rows yield target matrices differing in exactly $2^{m-n+1}b$ entries, because every source row has exactly $2^{m-n}$ preimages under $L$, and each changed row moves a single one.
 
 The unconditional, instance-by-instance scalar complexity bounds are
 
-$$
- C(H)-a\ \le\ C(F_H)\ \le\ C(H)+a+3m-1 .
-$$
+```math
+C(H)-a\ \le\ C(F_H)\ \le\ C(H)+a+3m-1 .
+```
 
-For the upper bound, compute $As$, $L(s)$, $H(L(s))$, and one XOR to change the chosen bit. Compare the two $m$-bit words with $m$ XNOR and $m-1$ AND gates. For the lower bound, given $x$ place it in the fixed section $s(x)$ of $L$, putting zero at coordinate $i$ and in any one spare data coordinate. A circuit for $F_H$ at the inputs $(s(x),A s(x)\oplus e)$ produces exactly $H(x)$. Preparing $A s(x)$ uses at most $a$ gates. Its last output sign, the fixed inputs and the selected wires are free in the specified basis. This extraction applies to every circuit for $F_H$.
+For the upper bound, compute $As$, $L(s)$, $H(L(s))$, and one XOR to change the chosen bit. Compare the two $`m`$-bit words with $m$ XNOR and $m-1$ AND gates. For the lower bound, given $x$ place it in the fixed section $s(x)$ of $L$, putting zero at coordinate $i$ and in any one spare data coordinate. A circuit for $`F_H`$ at the inputs $(s(x),A s(x)\oplus e)$ produces exactly $H(x)$. Preparing $A s(x)$ uses at most $a$ gates. Its last output sign, the fixed inputs and the selected wires are free in the specified basis. This extraction applies to every circuit for $`F_H`$.
 
 Use the target cutoff $s+a+3m-1$. YES follows from the upper bound. If the source requires more than $s+2a+3m-1$ gates, its target exceeds the cutoff by the lower bound. The writer knows $a$ from the constructed circuit and $a=O(n+1)$ with uniform constants. Thus one fixed $K$ suffices in the claimed additive-gap promise. At a fixed multiplicative gap $1+\eta$, the reduction applies as soon as $\eta s\ge 2a+3m-1$, in particular for growing polynomial cutoffs in $N$. The proof leaves an additive interval for exact source instances on matchings. The biclique reduction above has no such interval.
 
@@ -495,20 +495,20 @@ Run `python check_sparse.py`. It verifies the graph components and source projec
 
 Let $G=(U,V,E)$ be a connected simple bipartite graph with at least one edge and $p=|U|+|V|$. The scalar table on $p$ bits is
 
-$$
- f_G(x,y)=\bigoplus_{uv\in E}x_u y_v.
-$$
+```math
+f_G(x,y)=\bigoplus_{uv\in E}x_u y_v.
+```
 
-Use gates from the full binary Boolean basis, unrestricted fanout and free output polarity. All vertices are essential inputs. Merge vertices on the same side with equal neighborhoods until each neighborhood on each side is unique. Write $G_*$ for the resulting graph, and $P_i$ for the path on $i$ vertices.
+Use gates from the full binary Boolean basis, unrestricted fanout and free output polarity. All vertices are essential inputs. Merge vertices on the same side with equal neighborhoods until each neighborhood on each side is unique. Write $`G_*`$ for the resulting graph, and $`P_i`$ for the path on $i$ vertices.
 
-**Theorem.** The ordinary minimum is $p-1$ if $G_*=K_2$. It is $p$ if $G_*$ is $P_4$ or $P_5$. On every other connected graph the minimum is at least $p+1$. The test uses only neighborhood comparison and recognition of two paths.
+**Theorem.** The ordinary minimum is $p-1$ if $`G_*=K_2`$. It is $p$ if $`G_*`$ is $`P_4`$ or $`P_5`$. On every other connected graph the minimum is at least $p+1$. The test uses only neighborhood comparison and recognition of two paths.
 
 
 <a id="selection-bilinear-graphs--folding-a-pair-of-equal-neighborhoods"></a>
 
 #### Folding a pair of equal neighborhoods
 
-Let $u,v$ have the same neighbors. The two contributions to the polynomial depend on them only through $u\oplus v$. Adding one XOR gate to any circuit for $G-v$ computes $f_G$. Conversely set $v=0$ in an optimum circuit for $f_G$. At least one of its gates consumes this essential input. After restriction that gate can be replaced by a constant or signed wire. Signs are absorbed into consuming gate operations or the output. The result is a circuit for $G-v$ with at least one gate removed. Each fold therefore lowers minimum size and arity by exactly one. Removing a duplicate row in an incidence matrix preserves equality and inequality of the remaining columns, as its retained copy has the same entries. This gives the same reduced matrix whichever side is processed first.
+Let $u,v$ have the same neighbors. The two contributions to the polynomial depend on them only through $u\oplus v$. Adding one XOR gate to any circuit for $G-v$ computes $`f_G`$. Conversely set $v=0$ in an optimum circuit for $`f_G`$. At least one of its gates consumes this essential input. After restriction that gate can be replaced by a constant or signed wire. Signs are absorbed into consuming gate operations or the output. The result is a circuit for $G-v$ with at least one gate removed. Each fold therefore lowers minimum size and arity by exactly one. Removing a duplicate row in an incidence matrix preserves equality and inequality of the remaining columns, as its retained copy has the same entries. This gives the same reduced matrix whichever side is processed first.
 
 
 <a id="selection-bilinear-graphs--gates-at-the-essential-variable-lower-bound"></a>
@@ -517,7 +517,7 @@ Let $u,v$ have the same neighbors. The two contributions to the polynomial depen
 
 Trim an optimum circuit to the live single-output cone. Use only gates with two distinct operands and which depend on both operands. Unary operations and constants can be absorbed as above. The cone has $p+g$ nodes and $2g$ operand uses. Every node except the output has at least one outgoing use. Hence $g\ge p-1$, and equality gives a read-once formula.
 
-A read-once formula of polynomial degree at most two has its quadratic interaction graph equal to a disjoint union of complete bipartite graphs and isolated vertices. Here the interaction graph joins two variables when their quadratic coefficient over $\mathbb F_2$ is one. At an XOR-type root, the graphs on the two disjoint sets of inputs simply take disjoint union. Every other essential binary root can be written as the product of two signed child values plus a constant. On disjoint variable sets, the degree of a nonconstant product is the sum of degrees. In this case both children are affine, and their nonzero linear supports form the two sides of a biclique. This proves the claim by induction. For connected $G$ it forces one biclique. Conversely, multiplying the two parity sums for a biclique takes $p-1$ gates. Its reduced graph is $K_2$.
+A read-once formula of polynomial degree at most two has its quadratic interaction graph equal to a disjoint union of complete bipartite graphs and isolated vertices. Here the interaction graph joins two variables when their quadratic coefficient over $`\mathbb F_2`$ is one. At an XOR-type root, the graphs on the two disjoint sets of inputs simply take disjoint union. Every other essential binary root can be written as the product of two signed child values plus a constant. On disjoint variable sets, the degree of a nonconstant product is the sum of degrees. In this case both children are affine, and their nonzero linear supports form the two sides of a biclique. This proves the claim by induction. For connected $G$ it forces one biclique. Conversely, multiplying the two parity sums for a biclique takes $p-1$ gates. Its reduced graph is $`K_2`$.
 
 
 <a id="selection-bilinear-graphs--a-circuit-with-one-extra-gate"></a>
@@ -528,9 +528,9 @@ By folding, assume now that $G$ has distinct neighborhoods. Suppose $g=p$ is opt
 
 A proper group of variables $D$ feeding the rest of the circuit only through one bit $h(D)$ has a useful property here. Write the computed function as
 
-$$
- h(D) A(W)+B(W),\qquad W=(U\cup V)\setminus D .
-$$
+```math
+h(D) A(W)+B(W),\qquad W=(U\cup V)\setminus D .
+```
 
 Connectedness supplies an interaction edge from $D$ to $W$. Both $h$ and $A$ are nonconstant. Their variables are disjoint and no monomial involving $D$ cancels against $B$. Their degrees must therefore be one each. Every variable in $D$ is essential, so it appears in the linear part of $h$. Each has the same nonempty neighborhood in $W$, and there are no edges internal to $D$. Hence a proper such group contains at most one vertex in the reduced graph.
 
@@ -538,11 +538,11 @@ All variables feeding the unique shared node run only through that bit. A shared
 
 Follow its two uses to their first reunion. The two paths cannot split again. If the reunion precedes the output, all inputs below it feed the remaining circuit through its one bit. A proper group of at least two inputs is impossible by the same argument. A group consisting of $z$ alone computes a removable unary function, and a group containing every input would make the suffix removable. Therefore the reunion is the output. Its arms are read-once functions $h(z,D)$ and $k(z,W)$ on disjoint sets of private variables $D,W$.
 
-**XOR-type root.** There are no edges between $D$ and $W$. Set the other arm's private inputs to zero. Each arm then equals the corresponding restriction of $f_G$ up to a unary function of $z$, so its degree is at most two. The preceding read-once result applies to each arm. If an arm has any private vertices, its induced graph together with $z$ is connected, since private vertices have no route to the other arm except at $z$. Each such arm induces one biclique. Within an arm, the side opposite $z$ can have only one vertex, since all of those neighbors would have identical neighborhoods in the whole graph. On $z$'s side there can be at most one private vertex for the same reason. Thus the arms are paths of length one or two starting at $z$, allowing an empty private arm. The connected, non-biclique, reduced possibilities are exactly $P_4,P_5$.
+**XOR-type root.** There are no edges between $D$ and $W$. Set the other arm's private inputs to zero. Each arm then equals the corresponding restriction of $`f_G`$ up to a unary function of $z$, so its degree is at most two. The preceding read-once result applies to each arm. If an arm has any private vertices, its induced graph together with $z$ is connected, since private vertices have no route to the other arm except at $z$. Each such arm induces one biclique. Within an arm, the side opposite $z$ can have only one vertex, since all of those neighbors would have identical neighborhoods in the whole graph. On $`z`$'s side there can be at most one private vertex for the same reason. Thus the arms are paths of length one or two starting at $z$, allowing an empty private arm. The connected, non-biclique, reduced possibilities are exactly $`P_4,P_5`$.
 
-**Product-type root.** Absorb signs to write the output as $h(z,D)k(z,W)+c$. If an arm contains no private variable, one value of $z$ makes the output constant. Every quadratic edge avoiding $z$ would survive this restriction, so $G$ is a star. Assume both private sets are nonempty. If there is a $D$-to-$W$ quadratic edge, its coefficient survives at both values of $z$. In each slice both factors are affine in their private variables, by disjointness and degree two. Their two coefficient vectors have the same nonzero outer product at both $z$-values. Over $\mathbb F_2$ this fixes each vector. Every private input is essential, so each vector is all ones on its own private set. Hence all $D$-to-$W$ edges are present and $z$ joins uniformly to each private side or to none of it. Joining both would form a triangle, and joining neither would isolate $z$ in the graph. Thus $G$ is a biclique.
+**Product-type root.** Absorb signs to write the output as $h(z,D)k(z,W)+c$. If an arm contains no private variable, one value of $z$ makes the output constant. Every quadratic edge avoiding $z$ would survive this restriction, so $G$ is a star. Assume both private sets are nonempty. If there is a $`D`$-to-$`W`$ quadratic edge, its coefficient survives at both values of $z$. In each slice both factors are affine in their private variables, by disjointness and degree two. Their two coefficient vectors have the same nonzero outer product at both $`z`$-values. Over $`\mathbb F_2`$ this fixes each vector. Every private input is essential, so each vector is all ones on its own private set. Hence all $`D`$-to-$`W`$ edges are present and $z$ joins uniformly to each private side or to none of it. Joining both would form a triangle, and joining neither would isolate $z$ in the graph. Thus $G$ is a biclique.
 
-If there is no $D$-to-$W$ edge, at each value of $z$ at least one factor is constant, since two nonconstant factors on disjoint variables produce a mixed monomial. An edge internal to $D$ would survive in both slices and force the $W$ factor to be constant one in both, contrary to essentiality of $W$. The same holds for edges internal to $W$. All edges must meet $z$, giving a star again.
+If there is no $`D`$-to-$`W`$ edge, at each value of $z$ at least one factor is constant, since two nonconstant factors on disjoint variables produce a mixed monomial. An edge internal to $D$ would survive in both slices and force the $W$ factor to be constant one in both, contrary to essentiality of $W$. The same holds for edges internal to $W$. All edges must meet $z$, giving a star again.
 
 Finally a path $a,b,c,d$ is computed by $b(a+c)+cd$ in four gates. A path $a,b,c,d,e$ is computed by $b(a+c)+d(c+e)$ in five. Neither path is a biclique. The folding identity gives all claimed minima.
 
@@ -551,11 +551,11 @@ Finally a path $a,b,c,d$ is computed by $b(a+c)+cd$ in four gates. A path $a,b,c
 
 #### A restriction on deterministic reductions for all cutoffs
 
-On $q$ input bits every homogeneous bipartite bilinear table has size $O(q^2/\log(q+1))$. For $q\ge4$, divide the first side into blocks of $\lfloor\log_2 q\rfloor$ variables and form all subset parities of each block in at most $2^{\lfloor\log_2 q\rfloor}$ XOR gates per block. Each vertex on the opposite side sums at most one precomputed parity per block, multiplies by its own bit and contributes to the output parity. This gives the bound directly, including unbalanced sides.
+On $q$ input bits every homogeneous bipartite bilinear table has size $O(q^2/\log(q+1))$. For $q\ge4$, divide the first side into blocks of $`\lfloor\log_2 q\rfloor`$ variables and form all subset parities of each block in at most $`2^{\lfloor\log_2 q\rfloor}`$ XOR gates per block. Each vertex on the opposite side sums at most one precomputed parity per block, multiplies by its own bit and contributes to the output parity. This gives the bound directly, including unbalanced sides.
 
 At size $s$ there are at most $2^{O(s\log(q+s)+\log(q+s))}$ syntactic circuits, by listing each gate's opcode and two operands and choosing an output. Enumerating up to the synthesis bound gives the *exact* optimum on every such table in $2^{O(q^2)}$ time for all input cutoffs. The table can be evaluated in the same time bound. The algorithm only needs the promise that there is some bipartition giving such a bilinear form. It may enumerate unrestricted circuits without receiving the partition.
 
-If a polynomial-time SAT reduction emitted only these tables, their explicitly printed length gives $q=O(\log n)$ for source length $n$. SAT would have a deterministic $2^{O((\log n)^2)}$-time algorithm and $\mathrm{NP}$ would be contained in quasipolynomial time. The conclusion applies at polynomial YES gate budgets too. It leaves the case of arbitrary total tables open.
+If a polynomial-time SAT reduction emitted only these tables, their explicitly printed length gives $q=O(\log n)$ for source length $n$. SAT would have a deterministic $`2^{O((\log n)^2)}`$-time algorithm and $\mathrm{NP}$ would be contained in quasipolynomial time. The conclusion applies at polynomial YES gate budgets too. It leaves the case of arbitrary total tables open.
 
 
 <a id="selection-bilinear-graphs--finite-verification"></a>

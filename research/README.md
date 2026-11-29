@@ -1,10 +1,10 @@
 # Research reports and executable evidence
 
-The master cites the proofs and programs by result. All commands below run from a repository checkout. Python 3.10 or later suffices for the standard-library runs. The exact-multiplexer replay also uses NumPy for its three-gate equation scan. Run Python with assertions enabled. [Master monograph](../docs/Levin-MCSP-Master-Monograph.md) · [Verification ledger](../docs/monograph/verification.md)
+The master cites the proofs and programs by result. All commands below run from a repository checkout. Use Python 3.10 or later with assertions enabled. Running all portable groups also requires NumPy 2.0 or later for the exact-multiplexer three-gate equation scan. [Master monograph](../docs/Levin-MCSP-Master-Monograph.md) · [Verification ledger](../docs/monograph/verification.md)
 
 ## Reports and replays
 
-The sixteen Markdown editions contain 231 numbered source sections. Their statements, tables, diagrams and citations come from the original authoring text and layout data. The 6,561-case report includes its eight-section appendix on the one-fixed-datum proof. Part 10 of the master includes the full text of every report. [Complete supplements](../docs/Levin-MCSP-Master-Monograph.md#supplements) · [Edition inventory and source hashes](reports/index.json)
+The sixteen Markdown editions contain 231 numbered source sections. Their statements, tables, diagrams and citations come from the original authoring text and layout data. The 6,561-case report includes its eight-section appendix on the one-fixed-datum proof. Part 10 of the master includes the full text of every report. [Complete supplements](../docs/monograph/read/supplements-01.md#supplements) · [Edition inventory and source hashes](reports/index.json)
 
 | Research question | Written reports | Replay entry point |
 |---|---|---|

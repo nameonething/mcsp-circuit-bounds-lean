@@ -31,13 +31,13 @@ A circuit receiving a binary word can decide whether it belongs to a code. How s
 
 ### Theorem 1. Equality in the code membership bound
 
-Let $S$ be a set of $2^{k}$ binary words of length $p$, where $k \ge 1$, at pairwise distance at least three. Write $C ( 1_{S})$ for the fewest gates computing its indicator on all $2^{p}$ inputs. Allow every two-input Boolean operation, arbitrary fan-out, free constants and output polarity. A wire sign can be absorbed into its consuming gates.
+Let $S$ be a set of $2^{k}$ binary words of length $p$, where $k \ge 1$, at pairwise distance at least three. Write $`C ( 1_{S})`$ for the fewest gates computing its indicator on all $2^{p}$ inputs. Allow every two-input Boolean operation, arbitrary fan-out, free constants and output polarity. A wire sign can be absorbed into its consuming gates.
 
-$$
+```math
 C ( 1_{S}) \ge p + k - 1
-$$
+```
 
-Equality holds exactly when $S$ is a translate of a binary linear space with an ordered basis $v_{1}$, …, $v_{k}$ having the following property. Each basis vector has precisely three ones. For every $j$, one of its three positions, $i_{j}$, occurs in none of the later basis vectors. These positions serve as distinct pivots. The characterization includes coordinates that are constant across the accepted words.
+Equality holds exactly when $S$ is a translate of a binary linear space with an ordered basis $`v_{1}`$, …, $`v_{k}`$ having the following property. Each basis vector has precisely three ones. For every $j$, one of its three positions, $`i_{j}`$, occurs in none of the later basis vectors. These positions serve as distinct pivots. The characterization includes coordinates that are constant across the accepted words.
 
 The bound counts how many circuit signals are used more than once. At equality, their values index the accepted words bijectively. The proof shows that flipping one such signal flips the *same three input positions* at every setting of the other signals. This forces an affine parametrization and gives the pivots.
 
@@ -56,7 +56,7 @@ For both codes, the radius-one Hamming balls about accepted words partition all 
 
 Take a minimum circuit and keep its output cone. Unary gates, gates with a constant operand, and gates with equal operands up to sign can be bypassed. Every primary input is essential because flipping any single coordinate of an accepted word leaves the support. Suppose the trimmed circuit has $g$ gates. Count the two operand wires at each gate, including all uses of primary inputs.
 
-> $\sum_{v \ne output}$ (fan-out($v$) − 1) = $2g$ − ($p + g - 1$) = $g - p + 1$.
+> $`\sum_{v \ne output}`$ (fan-out($v$) − 1) = $2g$ − ($p + g - 1$) = $g - p + 1$.
 
 Call a primary input or gate $shared$ if its signal has at least two uses. Let $d$ count these signals and fix one proposed value for each. Cut their outgoing wires and put the proposed bit at each cut occurrence. The circuit becomes one rooted tree for each shared signal and one for the output. A shared primary input gives a one-leaf tree. Each original input appears as a private variable in exactly one tree. The other leaves are the fixed cut occurrences.
 
@@ -66,11 +66,11 @@ Require each shared tree to produce its proposed bit and the output tree to prod
 
 Fix all cut occurrences in one tree. If a level of its Boolean output has at least two private assignments, some two have distance at most two. To prove this, induct on the tree. At a binary root, take the union over accepted pairs of child values. Each nonempty pair contributes a product of child levels. A nonsingleton product supplies a close pair by induction in one child. If every product is a singleton, choose two different products. In each child whose value changes, both Boolean levels are singletons, so that child has only one private bit. The two products therefore differ in at most two bits. A leaf satisfies the claim directly.
 
-Consequently every nonempty product in the cut circuit is a singleton. Its $2^{d}$ possible patterns must cover $2^{k}$ words, giving $k \le d \le g - p + 1$. This proves the lower bound. At equality there are exactly $k$ shared signals, each has exactly two outgoing uses, and $every$ pattern is feasible. Write $x$(σ) for its unique accepted input.
+Consequently every nonempty product in the cut circuit is a singleton. Its $2^{d}$ possible patterns must cover $2^{k}$ words, giving $k \le d \le g - p + 1$. This proves the lower bound. At equality there are exactly $k$ shared signals, each has exactly two outgoing uses, and $every$ pattern is feasible. Write $`x`$(σ) for its unique accepted input.
 
 ### Each shared signal has one private input
 
-Order the shared signals topologically. Fix the earlier bits entering a shared tree. Both choices of its required output extend to full patterns. Each output level has exactly one private assignment, since substituting a second assignment in a feasible product would produce a second accepted word there. The two levels exhaust the private cube, which thus has exactly two assignments. Its sole input is the pivot $i_{j}$. This also covers a shared primary input.
+Order the shared signals topologically. Fix the earlier bits entering a shared tree. Both choices of its required output extend to full patterns. Each output level has exactly one private assignment, since substituting a second assignment in a feasible product would produce a second accepted word there. The two levels exhaust the private cube, which thus has exactly two assignments. Its sole input is the pivot $`i_{j}`$. This also covers a shared primary input.
 
 <a id="section-3"></a>
 
@@ -86,15 +86,15 @@ At the first split, both children must attain both Boolean values. Otherwise a p
 
 ### Necessity
 
-Flip $\sigma_{j}$ while holding the other shared bits fixed. Its own root demand changes its pivot bit. Its two outgoing occurrences can affect at most two further private coordinates, each in a fixed position by the lemma. The two accepted words are distinct and have distance at least three. Thus all three positions are distinct and flip at every setting. Write $v_{j}$ for their indicator vector. Traversing the pattern cube gives
+Flip $`\sigma_{j}`$ while holding the other shared bits fixed. Its own root demand changes its pivot bit. Its two outgoing occurrences can affect at most two further private coordinates, each in a fixed position by the lemma. The two accepted words are distinct and have distance at least three. Thus all three positions are distinct and flip at every setting. Write $`v_{j}`$ for their indicator vector. Traversing the pattern cube gives
 
-$x$(σ) = $x$(0) + $\sum_{j}$ $\sigma_{j}$ $v_{j}$ over the binary field.
+$`x`$(σ) = $`x`$(0) + $`\sum_{j}`$ $`\sigma_{j}`$ $`v_{j}`$ over the binary field.
 
-The parametrization is injective, so the vectors are independent. A later signal cannot enter an earlier tree. Hence no later vector contains $i_{j}$, proving the pivot condition.
+The parametrization is injective, so the vectors are independent. A later signal cannot enter an earlier tree. Hence no later vector contains $`i_{j}`$, proving the pivot condition.
 
 ### Sufficiency
 
-Translate the input by the coset offset using wire signs. For each pivot in order, recover $\sigma_{j}$ by XORing the pivot input with the contributions of earlier vectors in that position. At each nonpivot, XOR its input with all incident contributions and require zero. Besides its own pivot, each vector has two ones, so all updates together cost $2k$ XOR gates. Conjoin the $p - k$ residual tests with $p - k - 1$ gates. The pivots fix the only possible message and the tests check every other coordinate. The total is $p + k - 1$.
+Translate the input by the coset offset using wire signs. For each pivot in order, recover $`\sigma_{j}`$ by XORing the pivot input with the contributions of earlier vectors in that position. At each nonpivot, XOR its input with all incident contributions and require zero. Besides its own pivot, each vector has two ones, so all updates together cost $2k$ XOR gates. Conjoin the $p - k$ residual tests with $p - k - 1$ gates. The pivots fix the only possible message and the tests check every other coordinate. The total is $p + k - 1$.
 
 <a id="section-4"></a>
 
@@ -122,9 +122,9 @@ More generally, for a nonconstant affine membership test with repeated nonzero c
 
 ## 5. One gate above the lower bound
 
-**Theorem 2.** Keep the hypotheses of Theorem 1 and set $L = p + k - 1$. The inequality $C ( 1_{S}) \le L + 1$ holds exactly for affine sets with the following property. From a basis of their original parity-check columns one can generate every column by two-term sums, using at most one additional vector in the column span. A missing auxiliary vector may be taken to be the sum of two original columns. Every nonlinear support satisfying the hypotheses requires at least $L + 2$ gates.
+**Theorem 2.** Keep the hypotheses of Theorem 1 and set $L = p + k - 1$. The inequality $`C ( 1_{S}) \le L + 1`$ holds exactly for affine sets with the following property. From a basis of their original parity-check columns one can generate every column by two-term sums, using at most one additional vector in the column span. A missing auxiliary vector may be taken to be the sum of two original columns. Every nonlinear support satisfying the hypotheses requires at least $L + 2$ gates.
 
-The code test first tries the original column set. If that fails, it tries each of at most $p ( p - 1)$/2 pair sums as an auxiliary column. It still runs in $2^{p}$ poly($p$) time on the explicit table. The converse direction is immediate from Theorem 1. Adjoining a distinct nonzero column increases length and dimension by one and yields a code at its floor $L + 2$. Set the extra coordinate to zero. This recovers the original coset and removes at least one gate reading the essential new input.
+The code test first tries the original column set. If that fails, it tries each of at most $`p ( p - 1)`$/2 pair sums as an auxiliary column. It still runs in $2^{p}$ poly($p$) time on the explicit table. The converse direction is immediate from Theorem 1. Adjoining a distinct nonzero column increases length and dimension by one and yields a code at its floor $L + 2$. Set the extra coordinate to zero. This recovers the original coset and removes at least one gate reading the essential new input.
 
 ### A stronger read-once lemma
 
@@ -144,37 +144,37 @@ If the circuit has $L + 1$ gates, its excess fan-out is $k + 1$. With $k$ shared
 
 It remains to treat $d = k + 1$ shared signals, each with two outgoing uses. Exactly half of the $2^{d}$ patterns are feasible. Call this set $P$. A pattern belongs to $P$ exactly when every tree has a unique private solution. A nonempty product cannot have a second assignment because its words have distance at least three. The validity tests of the stronger lemma therefore describe $P$ exactly.
 
-Each shared bit $\sigma_{j}$ has three formal occurrences, one root demand and two boundary leaves. Let $B$ contain every index that has an occurrence assigned to validity. Membership in $P$ depends only on these bits. For $j$ in $B$, at most two occurrences can affect private coordinates, so two patterns differing only at $j$ cannot both be feasible. Exactly half of the cube is feasible, hence each pair along each such direction has exactly one member in $P$. It follows that $B$ is nonempty and
+Each shared bit $`\sigma_{j}`$ has three formal occurrences, one root demand and two boundary leaves. Let $B$ contain every index that has an occurrence assigned to validity. Membership in $P$ depends only on these bits. For $j$ in $B$, at most two occurrences can affect private coordinates, so two patterns differing only at $j$ cannot both be feasible. Exactly half of the cube is feasible, hence each pair along each such direction has exactly one member in $P$. It follows that $B$ is nonempty and
 
-> $P$ = { σ | $\oplus_{j \in B}$ $\sigma_{j} = b$ } for a constant $b$.
+> $P$ = { σ | $`\oplus_{j \in B}`$ $`\sigma_{j} = b`$ } for a constant $b$.
 
 Indeed its indicator toggles along every direction in $B$ and stays fixed along the others. Write $A$ for those other indices. Each flip in $A$ stays feasible, so it changes a fixed triple of private coordinates. Subtract those constant linear contributions, equivalently examine the slice on which the $A$ bits are zero.
 
 ### The constrained bits enter each private coordinate as at most one literal
 
-For $j$ in $B$, let $D_{j}$ be the set of private coordinates to which its occurrences were assigned. It has size at most two. Flipping any two distinct $B$ bits stays feasible. If both were assigned to coordinate $i$, the union of their destinations has at most three positions. Distance forces the pair flip to change all three, including $i$, on every feasible pattern.
+For $j$ in $B$, let $`D_{j}`$ be the set of private coordinates to which its occurrences were assigned. It has size at most two. Flipping any two distinct $B$ bits stays feasible. If both were assigned to coordinate $i$, the union of their destinations has at most three positions. Distance forces the pair flip to change all three, including $i$, on every feasible pattern.
 
 Three distinct $B$ bits cannot be assigned to one coordinate. The three pair flips among them compose to the identity, yet that coordinate would toggle three times. Thus a coordinate depends on at most two of these bits. For $\lvert B\rvert \ge 3$, the projection of the parity hyperplane onto any two bits is full. If two occur at the coordinate, their local function satisfies $f ( x$ ⊕ 1, $y$ ⊕ 1) = 1 ⊕ $f ( x , y)$. Its two independent truth values give just the four signed projections. With $\lvert B\rvert = 2$, the feasible pair has only one free bit, so any varying coordinate can use a literal of an assigned member of the pair. With one constrained bit its value is fixed.
 
-We have proved affinity of the entire decoded word. More precisely, it has the form $c$ + ∑ $\sigma_{j} v_{j}$ on $P$. For $j$ in $A$ the vector has weight three. The $B$ vectors have weight at most two, their supports are disjoint, and any selected coordinate lies among the destinations of that bit’s occurrences.
+We have proved affinity of the entire decoded word. More precisely, it has the form $c$ + ∑ $`\sigma_{j} v_{j}`$ on $P$. For $j$ in $A$ the vector has weight three. The $B$ vectors have weight at most two, their supports are disjoint, and any selected coordinate lies among the destinations of that bit’s occurrences.
 
 <a id="section-7"></a>
 
 ## 7. Where the auxiliary column comes from
 
-Order the shared signals topologically and let $h$ be the last index in $B$. All indices except $h$ have distinct private pivots. For $j$ in $A$, flip its bit alone. For $j$ in $B$ other than $h$, flip its bit together with $h$. In either case all settings earlier than $j$ are fixed, yet both demands of its private tree occur with unique solutions. That tree has exactly one private input, and that input toggles. Call it $i_{j}$.
+Order the shared signals topologically and let $h$ be the last index in $B$. All indices except $h$ have distinct private pivots. For $j$ in $A$, flip its bit alone. For $j$ in $B$ other than $h$, flip its bit together with $h$. In either case all settings earlier than $j$ are fixed, yet both demands of its private tree occur with unique solutions. That tree has exactly one private input, and that input toggles. Call it $`i_{j}`$.
 
-The tree for $j$ sees only earlier boundary signals and its own demand. The formula for its pivot therefore uses no later index. For a constrained $j$ the paired flip forces its pivot’s chosen literal to be $\sigma_{j}$ up to sign, since $h$ is absent. For a free $j$ the single flip puts its pivot in $v_{j}$. Substituting the parity equation for $\sigma_{h}$ gives a triangular basis of $k$ directions for the affine code. They are $v_{j}$ for free $j$ and $v_{j} + v_{h}$ for constrained $j \ne h$. The added summand has no pivot earlier than $h$. Thus the original nonpivot check columns are a basis by the same first-pivot argument as before.
+The tree for $j$ sees only earlier boundary signals and its own demand. The formula for its pivot therefore uses no later index. For a constrained $j$ the paired flip forces its pivot’s chosen literal to be $`\sigma_{j}`$ up to sign, since $h$ is absent. For a free $j$ the single flip puts its pivot in $`v_{j}`$. Substituting the parity equation for $`\sigma_{h}`$ gives a triangular basis of $k$ directions for the affine code. They are $`v_{j}`$ for free $j$ and $`v_{j} + v_{h}`$ for constrained $j \ne h$. The added summand has no pivot earlier than $h$. Thus the original nonpivot check columns are a basis by the same first-pivot argument as before.
 
 ### Generate the columns in reverse order
 
-Let $H$ be the parity-check matrix of the direction space. A free vector $v_{j}$ has zero syndrome. All constrained vectors have the same syndrome $t$ = *H v*${}_{h}$, since flipping any two gives a code direction. Start with the nonpivot columns and run the signal order backwards.
+Let $H$ be the parity-check matrix of the direction space. A free vector $`v_{j}`$ has zero syndrome. All constrained vectors have the same syndrome $t$ = *H v*$`{}_{h}`$, since flipping any two gives a code direction. Start with the nonpivot columns and run the signal order backwards.
 
-A free pivot is the sum of its two previously available partners. At index $h$, every position of $v_{h}$ is already available. Produce $t$ as their sum. There are at most two such positions. Each remaining constrained pivot is then $t$ or the sum of $t$ and one available column. If $\lvert B\rvert = 1$, take $v_{h} = 0$ and there is no constrained pivot to generate. If $\lvert B\rvert \ge 2 , v_{h}$ cannot be zero because the paired flip with any other constrained bit must have weight at least three. The simplicity of $H$ then gives $t \ne 0$. A sum already present can simply be reused. This proves necessity in Theorem 2 with an original basis and at most one missing pair sum.
+A free pivot is the sum of its two previously available partners. At index $h$, every position of $`v_{h}`$ is already available. Produce $t$ as their sum. There are at most two such positions. Each remaining constrained pivot is then $t$ or the sum of $t$ and one available column. If $\lvert B\rvert = 1$, take $`v_{h} = 0`$ and there is no constrained pivot to generate. If $`\lvert B\rvert \ge 2 , v_{h}`$ cannot be zero because the paired flip with any other constrained bit must have weight at least three. The simplicity of $H$ then gives $t \ne 0$. A sum already present can simply be reused. This proves necessity in Theorem 2 with an original basis and at most one missing pair sum.
 
 ### A family that needs the extra gate
 
-Take two copies of every bit of an even-parity $s$-bit word, for $s \ge 3$. The resulting code has length $2s$, dimension $s - 1$ and minimum distance four. Its code directions all have weight at least four, so Theorem 1 excludes the floor. A circuit checks $s$ pairs for equality, calculates parity in $s - 1$ gates and conjoins all conditions with $s$ gates. Its exact size is $3s - 1$. An ordered basis with all but one vector of weight three would miss this entire family.
+Take two copies of every bit of an even-parity $`s`$-bit word, for $s \ge 3$. The resulting code has length $2s$, dimension $s - 1$ and minimum distance four. Its code directions all have weight at least four, so Theorem 1 excludes the floor. A circuit checks $s$ pairs for equality, calculates parity in $s - 1$ gates and conjoins all conditions with $s$ gates. Its exact size is $3s - 1$. An ordered basis with all but one vector of weight three would miss this entire family.
 
 <a id="section-8"></a>
 
@@ -202,9 +202,9 @@ Of the 728 connected labelled graphs on five vertices, 556 reach the floor. The 
 
 The distance assumption gives a second estimate for supports of arbitrary cardinality. Let $M \ge 2$ words of length $p$ form a set $S$ of minimum distance δ ≥ 3. Then
 
-$$
+```math
 C ( 1_{S}) \ge p + \lceil log_{2} M\rceil  + \delta  - 4
-$$
+```
 
 For δ = 3 this recovers the cardinality bound. The estimate is exact for every two-word support at distance at least three.
 
@@ -214,7 +214,7 @@ Start with a minimum circuit. While more than two words remain, first remove any
 
 Now each remaining coordinate takes both values among the words. For any two coordinates, the four sets of suffixes allowed by their four settings are pairwise disjoint. A suffix shared by two settings would give two words at distance at most two. At least two of the four sets are nonempty. If just two are nonempty, the empty set gives a third distinct residual. If three or four are nonempty, there are already three distinct residuals.
 
-Take a first gate of the normalized circuit. If its two primary inputs each fed only that gate, their four settings could transmit only two different residuals. Thus one of them feeds at least two distinct gates. Fix this input to retain the larger half of the accepted words. Its two readers become unary or constant, saving at least two gates. Renormalize and repeat. Each such step strictly decreases the number of words, and the larger half of at least three contains at least two. If $t$ steps of this kind occur before two words remain, then 2 ≥ $M$/$2^{t}$, so $t$ ≥ ⌈$log_{2}$ $M$⌉ − 1.
+Take a first gate of the normalized circuit. If its two primary inputs each fed only that gate, their four settings could transmit only two different residuals. Thus one of them feeds at least two distinct gates. Fix this input to retain the larger half of the accepted words. Its two readers become unary or constant, saving at least two gates. Renormalize and repeat. Each such step strictly decreases the number of words, and the larger half of at least three contains at least two. If $t$ steps of this kind occur before two words remain, then 2 ≥ $`M`$/$`2^{t}`$, so $t$ ≥ ⌈$`log_{2}`$ $`M`$⌉ − 1.
 
 Suppose the final pair differs in $h$ ≥ δ of its $p′$ remaining positions. Fixing its common coordinates costs at least $p′ - h$ gates. On the differing coordinates, input signs turn the pair into the all-zero and all-one words. Schnorr’s exact all-equal bound is $2h - 3$. Conjoining the common literals attains the resulting pair bound $p′ + h - 3$. The preceding restrictions have saved at least $p - p′ + t$ gates, which proves the estimate. [Schnorr, The combinational complexity of equivalence](https://www.sciencedirect.com/science/article/pii/0304397576900736).
 
@@ -228,11 +228,11 @@ For the binary simplex code taking all nonzero linear forms on $d$ message bits,
 
 ## 10. A bound from both a code and its projections
 
-**Theorem 3.** Let $S$ contain at least two length-$p$ words at minimum distance at least five. Suppose its projection onto any set of fewer than $h$ coordinates is the entire cube there, with integer $h \ge 2$. Put $k$ = ⌈$log_{2} \lvert S\rvert$⌉. Then
+**Theorem 3.** Let $S$ contain at least two length-$`p`$ words at minimum distance at least five. Suppose its projection onto any set of fewer than $h$ coordinates is the entire cube there, with integer $h \ge 2$. Put $k$ = ⌈$`log_{2} \lvert S\rvert`$⌉. Then
 
-$$
+```math
 C ( 1_{S}) \ge 2p - 1 - \lfloor (p - k)/h\rfloor
-$$
+```
 
 For a linear code one can take its dual minimum distance as $h$. A missing pattern in a projection means that the projected linear space is proper. A nonzero linear form vanishes on it, giving a dual word supported on those coordinates. Translation preserves the conclusion for cosets.
 
@@ -240,9 +240,9 @@ For a linear code one can take its dual minimum distance as $h$. A missing patte
 
 In the stronger read-once lemma, the validity predicate itself is read-once in its formal occurrences. For a tree with no private variables, compare its boundary formula with the root demand. At a private leaf validity is constant. At a one-private-child XOR pass the XOR of the demand and the disjoint sibling formula downwards. At a one-private-child nonlinear gate conjoin the sibling’s enabling test with the child test and pass a signed demand. At a two-private-child nonlinear split conjoin the demand test with both fixed-corner child tests. At a two-private-child XOR validity is identically false. Each step uses the demand at most once and combines tests on disjoint formal occurrences. Taking the conjunction over all cut trees preserves this read-once property.
 
-For donor $j$ write $r_{j}$ = fan-out − 1. Its root demand and its uses supply $r_{j} + 2$ tokens. Let $b_{j}$ count tokens allocated to validity and $a_{j}$ those allocated to decoded coordinates. Their sum is at most $r_{j} + 2$. If $b_{j} = 0$ its bit may be flipped in any feasible pattern. Its two decoded words must be distinct, so $a_{j} \ge 5$.
+For donor $j$ write $`r_{j}`$ = fan-out − 1. Its root demand and its uses supply $`r_{j} + 2`$ tokens. Let $`b_{j}`$ count tokens allocated to validity and $`a_{j}`$ those allocated to decoded coordinates. Their sum is at most $`r_{j} + 2`$. If $`b_{j} = 0`$ its bit may be flipped in any feasible pattern. Its two decoded words must be distinct, so $`a_{j} \ge 5`$.
 
-Fix every donor except those with $r_{j} = b_{j} = 1$. The remaining validity formula is read-once in the actual donor bits. If it had two satisfying patterns, it would have a pair differing in at most two bits by the lemma on §2. Each of those bits affects at most two private coordinates. The two decoded words would differ in at most four positions. Thus each fixing yields at most one word. At least $k$ donors have ($r_{j} , b_{j}$) different from (1, 1).
+Fix every donor except those with $`r_{j} = b_{j} = 1`$. The remaining validity formula is read-once in the actual donor bits. If it had two satisfying patterns, it would have a pair differing in at most two bits by the lemma on §2. Each of those bits affects at most two private coordinates. The two decoded words would differ in at most four positions. Thus each fixing yields at most one word. At least $k$ donors have ($`r_{j} , b_{j}`$) different from (1, 1).
 
 ### Why the bound needs information in both directions
 
@@ -252,29 +252,29 @@ Minimum distance limits how many accepted words the validity formula can encode 
 
 ## 11. Counting the bits that decode a projection
 
-Group each donor’s $a$ data occurrences into pairs and a possible singleton. Allow one separate bit for each such group. The original decoded values occur when all copies of the same donor agree. This relaxation supplies $B$ = ∑⌈$a_{j}$/2⌉ bits, each affecting at most two output coordinates. There are $P$ = ∑⌊$a_{j}$/2⌋ pairs.
+Group each donor’s $a$ data occurrences into pairs and a possible singleton. Allow one separate bit for each such group. The original decoded values occur when all copies of the same donor agree. This relaxation supplies $B$ = ∑⌈$`a_{j}`$/2⌉ bits, each affecting at most two output coordinates. There are $P$ = ∑⌊$`a_{j}`$/2⌋ pairs.
 
 Make a graph on the $p$ decoded coordinates. A bit used at two different coordinates is an edge. Charge a bit used at only one coordinate to that vertex, and disregard unused bits. A component with $v$ vertices uses at least $v - 1$ bits from distinct edges. If the number is below $v$, the component is a tree, using exactly $v - 1$ bits. Its coordinates can realize at most $2^{v-1}$ patterns, so the projection hypothesis forces $v \ge h$. Such a component consumes at least $h - 1$ of the pairs. There are at least $p - B$ such components, since each contributes a deficit of exactly one. Hence
 
-$$
+```math
 (h - 1 ) p \le  (h - 1 ) B + P
-$$
+```
 
-A donor with $a$ data slots contributes ($h - 1$)⌈$a$/2⌉ + ⌊$a$/2⌋ to the right side. A (1, 1) donor has $a \le 2$ and contributes at most $h$. Any other donor with $r = 1$ has $b \ge 2$ and $a \le 1$. With $r = 2$ it must have $b \ge 1$ since four slots cannot change five coordinates. It has $a \le 3$. For $r \ge 3 , a \le r + 2 \le 2r - 1$. In all three cases its contribution is at most $hr - 1$. At least $k$ such discounts occur. Since ∑$r_{j} = g - p + 1$, rearranging and rounding proves Theorem 3.
+A donor with $a$ data slots contributes ($h - 1$)⌈$`a`$/2⌉ + ⌊$`a`$/2⌋ to the right side. A (1, 1) donor has $a \le 2$ and contributes at most $h$. Any other donor with $r = 1$ has $b \ge 2$ and $a \le 1$. With $r = 2$ it must have $b \ge 1$ since four slots cannot change five coordinates. It has $a \le 3$. For $r \ge 3 , a \le r + 2 \le 2r - 1$. In all three cases its contribution is at most $hr - 1$. At least $k$ such discounts occur. Since ∑$`r_{j} = g - p + 1`$, rearranging and rounding proves Theorem 3.
 
 ### A 46-gate lower bound for the 24-input benchmark
 
 The 12 generating rows in the polynomial construction are pairwise orthogonal, including each row with itself. Their dimension is 12, so the code equals its dual. The weight counts on §9 give both minimum distances equal to eight. Thus the indicator needs at least **48 − 1 − ⌊12/8⌋ = 46 gates**.
 
-More generally a proposed binary generator matrix and coset offset require O($p$²) proof bits. A deterministic verifier computes the primal and dual weight minima by enumeration, compares membership with every supplied table row and applies Theorem 3. Its time is $2^{p}$ poly($p$), polynomial in the explicit input size. This verifies a global lower bound on unrestricted circuits without enumerating circuit descriptions. Its cutoff grows linearly in $p$.
+More generally a proposed binary generator matrix and coset offset require O($`p`$²) proof bits. A deterministic verifier computes the primal and dual weight minima by enumeration, compares membership with every supplied table row and applies Theorem 3. Its time is $2^{p}$ poly($p$), polynomial in the explicit input size. This verifies a global lower bound on unrestricted circuits without enumerating circuit descriptions. Its cutoff grows linearly in $p$.
 
 <a id="section-12"></a>
 
 ## 12. Excluding a 46-gate circuit
 
-For the 24-bit code, assume equality at 46 gates. The total excess $e$ = ∑$r_{j}$ is 23. Write $Q ( a)$ = 7⌈$a$/2⌉ + ⌊$a$/2⌋. Then 168 ≤ ∑$Q ( a_{j})$. A (1, 1) donor in the previous proof has allowance $8r$, every other donor has allowance $8r - 1$, and at least 12 donors have the latter allowance. The total slack over 168 is therefore at most 8 · 23 − 12 − 168 = 4.
+For the 24-bit code, assume equality at 46 gates. The total excess $e$ = ∑$`r_{j}`$ is 23. Write $Q ( a)$ = 7⌈$`a`$/2⌉ + ⌊$`a`$/2⌋. Then 168 ≤ ∑$`Q ( a_{j})`$. A (1, 1) donor in the previous proof has allowance $8r$, every other donor has allowance $8r - 1$, and at least 12 donors have the latter allowance. The total slack over 168 is therefore at most 8 · 23 − 12 − 168 = 4.
 
-In this paragraph $r , b , a$ refer to one donor. A donor with $b = 0$ must change at least eight coordinates. For $r = 1$ the only possible profiles are ($b , a$) = (1,2), (1,1) or (2,1). Any remaining profile loses at least seven from its allowance. For $r = 2$ only (1,3) survives, since $Q$(2) = 8 and the allowance is 15. For $r = 3$ a zero-guard donor has only five slots and is impossible. With a guard it has at most four data slots, losing at least seven. For $r \ge 4 , a \le r + 2 \le 2r - 2$, so $Q ( a)$ ≤ 8($r - 1$), again losing at least seven.
+In this paragraph $r , b , a$ refer to one donor. A donor with $b = 0$ must change at least eight coordinates. For $r = 1$ the only possible profiles are ($b , a$) = (1,2), (1,1) or (2,1). Any remaining profile loses at least seven from its allowance. For $r = 2$ only (1,3) survives, since $`Q`$(2) = 8 and the allowance is 15. For $r = 3$ a zero-guard donor has only five slots and is impossible. With a guard it has at most four data slots, losing at least seven. For $r \ge 4 , a \le r + 2 \le 2r - 2$, so $Q ( a)$ ≤ 8($r - 1$), again losing at least seven.
 
 | Type | Excess r | Validity b | Data a | Count |
 | --- | --- | --- | --- | --- |
@@ -282,7 +282,7 @@ In this paragraph $r , b , a$ refer to one donor. A donor with $b = 0$ must chan
 | One occurrence in validity | 1 | 1 | 2 or 1 | of which $u$ have one data slot |
 | Three data slots | 2 | 1 | 3 | $m$ |
 
-The surviving profiles give ∑$Q = 184 - H - m - u$, so $H + m + u \le 16$. Call all noncontrollers middle signals. Fix the $H$ controller bits. The global validity formula is read-once in the middle signals. Two distinct feasible patterns in this fiber would give a feasible pair differing in at most two middle signals, hence in at most six decoded coordinates. Distance eight forbids this. There is at most one solution per controller setting, and exactly 4,096 controller settings are feasible.
+The surviving profiles give ∑$`Q = 184 - H - m - u`$, so $H + m + u \le 16$. Call all noncontrollers middle signals. Fix the $H$ controller bits. The global validity formula is read-once in the middle signals. Two distinct feasible patterns in this fiber would give a feasible pair differing in at most two middle signals, hence in at most six decoded coordinates. Distance eight forbids this. There is at most one solution per controller setting, and exactly 4,096 controller settings are feasible.
 
 ### Decode the middle signals a second time
 
@@ -308,7 +308,7 @@ The scalar indicator of the supplied 24-bit code therefore needs at least **47 g
 
 ## 14. Perfect codes at the minimum
 
-A binary one-error-perfect code has disjoint radius-one balls covering its ambient cube. If its length is $p \ge 3$, the ball size $p + 1$ divides $2^{p}$, hence $p = 2^{r} - 1$. Its cardinality is $2^{p-r}$ and its minimum distance is at least three. Any affine such code has exactly $2^{r} - 1$ distinct nonzero parity-check columns in binary $r$-space. They are all the nonzero vectors, which identifies a Hamming code up to coordinate permutation and translation. [Hamming’s construction](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x).
+A binary one-error-perfect code has disjoint radius-one balls covering its ambient cube. If its length is $p \ge 3$, the ball size $p + 1$ divides $2^{p}$, hence $p = 2^{r} - 1$. Its cardinality is $2^{p-r}$ and its minimum distance is at least three. Any affine such code has exactly $2^{r} - 1$ distinct nonzero parity-check columns in binary $`r`$-space. They are all the nonzero vectors, which identifies a Hamming code up to coordinate permutation and translation. [Hamming’s construction](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x).
 
 Starting from the $r$ units, split off one nonzero coordinate of each vector of weight at least two. Both summands have lower weight. The closure test therefore succeeds at every Hamming length. Theorem 1 also gives the converse among all perfect codes of that length.
 
@@ -318,13 +318,13 @@ For length seven, begin with columns 1, 2 and 4. The sums 1 ⊕ 2, 1 ⊕ 4, 2 �
 
 ### How a perfect code can carry an arbitrary Boolean function
 
-Put $m = 2^{r} - 1$ and let $H_{m}$ be the Hamming code whose check columns are the numbers 1 through $m$ in binary. The $m - r$ nonunit positions are information coordinates. Their values can be assigned freely and determine the unit positions uniquely. Choose $n \le m - r$ of these, indexed by $I$. For any Boolean $f$ on $n$ bits define a length-($2m + 1$) code by the Vasil’ev construction. [Hergert on Vasil’ev codes](https://doi.org/10.1007/BFb0062993).
+Put $m = 2^{r} - 1$ and let $`H_{m}`$ be the Hamming code whose check columns are the numbers 1 through $m$ in binary. The $m - r$ nonunit positions are information coordinates. Their values can be assigned freely and determine the unit positions uniquely. Choose $n \le m - r$ of these, indexed by $I$. For any Boolean $f$ on $n$ bits define a length-($2m + 1$) code by the Vasil’ev construction. [Hergert on Vasil’ev codes](https://doi.org/10.1007/BFb0062993).
 
-$S_{f}$ = { ($u , u + y$, parity($u$) + $f ( y_{I})$) | $u$ ∈ {0,1}${}^{m} , y \in H_{m}$ }.
+$`S_{f}`$ = { ($u , u + y$, parity($u$) + $`f ( y_{I})`$) | $u$ ∈ {0,1}$`{}^{m} , y \in H_{m}`$ }.
 
-Two distinct words with equal $y$ differ twice in each changed $u$ position and also in the last bit for an odd number of changes. Their distance is at least three. For different $y$, the total distance in the first two blocks is at least the distance between the two $y$ words, already at least three. There are $2^{2m-r}$ centers. Multiplying by the ball size $2m + 2 = 2^{r+1}$ gives the whole cube. Allowing $f$(0) = 1 merely translates the last coordinate.
+Two distinct words with equal $y$ differ twice in each changed $u$ position and also in the last bit for an odd number of changes. Their distance is at least three. For different $y$, the total distance in the first two blocks is at least the distance between the two $y$ words, already at least three. There are $2^{2m-r}$ centers. Multiplying by the ball size $2m + 2 = 2^{r+1}$ gives the whole cube. Allowing $`f`$(0) = 1 merely translates the last coordinate.
 
-If $f$ is affine, this parametrization is affine. Conversely, intersect an affine $S_{f}$ with $u = 0$ and project onto $y_{I}$ and the last bit. This gives the graph of $f$, so affinity of the code forces affinity of $f$. In particular, for $m = 7$ and the product of the bits at column labels 3 and 5, the length-15 code is nonlinear. Its floor is 25, so Theorem 2 gives at least 27 gates. The construction on the next page attains 27.
+If $f$ is affine, this parametrization is affine. Conversely, intersect an affine $`S_{f}`$ with $u = 0$ and project onto $`y_{I}`$ and the last bit. This gives the graph of $f$, so affinity of the code forces affinity of $f$. In particular, for $m = 7$ and the product of the bits at column labels 3 and 5, the length-15 code is nonlinear. Its floor is 25, so Theorem 2 gives at least 27 gates. The construction on the next page attains 27.
 
 Four rows witness the obstruction. Encode ($u , v , t$) by $u + 128 v + 16 , 384t$. Rows 0, 896 and 3,200 are accepted. Their binary XOR is 3,840, which is rejected. An affine set contains the XOR of any three of its points. Together with the size and distance checks, these four values rule out every 26-gate circuit.
 
@@ -332,13 +332,13 @@ Four rows witness the obstruction. Encode ($u , v , t$) by $u + 128 v + 16 , 384
 
 ## 15. An additive-gap reduction to one perfect code
 
-Given the explicit $2^{n}$-bit table of $f$, choose the least $r \ge 2$ with $m - r \ge n$, where $m = 2^{r} - 1$. Then $m$ = O($n$) for $n \ge 1$. Let $F$ be the membership bit of $S_{f}$. Its complete table is produced by evaluating the definition on all $2^{2m+1}$ rows, in polynomial time in the source table length.
+Given the explicit $`2^{n}`$-bit table of $f$, choose the least $r \ge 2$ with $m - r \ge n$, where $m = 2^{r} - 1$. Then $m$ = O($n$) for $n \ge 1$. Let $F$ be the membership bit of $`S_{f}`$. Its complete table is produced by evaluating the definition on all $2^{2m+1}$ rows, in polynomial time in the source table length.
 
-$$
+```math
 C ( f) - m + 2 r + 1 \le C ( F) \le C ( f) + 4m - r + 1
-$$
+```
 
-**Upper bound.** On an input ($u , v , t$), form $y = u + v$ in $m$ XORs. Check membership in $H_{m}$ in $2m - r - 1$ gates and compute $f ( y_{I})$ using $C ( f)$ gates. Parity of $u$ takes $m - 1$ XORs. Two further binary gates test $t$ = parity($u$) + $f ( y_{I})$, and one AND combines the tests. Every nonlinear function of two information bits costs one gate, so these twists attain exactly two gates above the perfect-code minimum at every base Hamming length $m \ge 7$.
+**Upper bound.** On an input ($u , v , t$), form $y = u + v$ in $m$ XORs. Check membership in $`H_{m}`$ in $2m - r - 1$ gates and compute $`f ( y_{I})`$ using $C ( f)$ gates. Parity of $u$ takes $m - 1$ XORs. Two further binary gates test $t$ = parity($u$) + $`f ( y_{I})`$, and one AND combines the tests. Every nonlinear function of two information bits costs one gate, so these twists attain exactly two gates above the perfect-code minimum at every base Hamming length $m \ge 7$.
 
 **Lower bound.** For nonconstant $f$, fix $u = 0$ and $t = 1$. Some codeword survives. At every intermediate restriction, flipping a still-to-be-fixed coordinate of that word gives a rejected word by distance. Thus the coordinate is essential and setting it removes at least one reading gate. All intermediate cofactors remain nonconstant, since some free $v$ bit can also be flipped. The restricted circuit costs at most $C ( F)$ − ($m + 1$).
 
@@ -346,7 +346,7 @@ To use it on an arbitrary input $x$ of $f$, put $x$ into the chosen information 
 
 ### The source promise and its limit
 
-An input with $C ( f) \le s$ maps to YES at cutoff $s + 4 m - r + 1$. If $C ( f)$ > $s + 5 m - 3 r$, the same query is NO. This is a deterministic many-one reduction from additive-gap MCSP to ordinary scalar MCSP with perfect-code support. Taking $n = m - r$, a counting argument gives some $f$ with $C ( f)$ = Ω($2^{n}$/$n$), since size-$g$ gate lists use O(($g + 1$) log($n + g + 2$)) bits. At the same length $2m + 1$, some perfect-code indicators therefore need Ω($2^{m}$/$m^{2}$) gates.
+An input with $C ( f) \le s$ maps to YES at cutoff $s + 4 m - r + 1$. If $C ( f)$ > $s + 5 m - 3 r$, the same query is NO. This is a deterministic many-one reduction from additive-gap MCSP to ordinary scalar MCSP with perfect-code support. Taking $n = m - r$, a counting argument gives some $f$ with $C ( f)$ = Ω($`2^{n}`$/$`n`$), since size-$`g`$ gate lists use O(($g + 1$) log($n + g + 2$)) bits. At the same length $2m + 1$, some perfect-code indicators therefore need Ω($`2^{m}`$/$`m^{2}`$) gates.
 
 ### What remains open for Levin’s question
 

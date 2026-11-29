@@ -6,11 +6,11 @@ import McspLean.SharpR0Boundary
 Zero-dependency Lean 4 kernel verification that the 5-bit Ascon S-box has multiplicative
 complexity (number of nonlinear $B_2$ gates, with arbitrary XOR/affine gates free) equal to
 **exactly `5`**:
-- Lower bound (`ascon_multiplicative_lower_bound`): any `Circuit 5 g` with 5 independently
+- Lower bound (`Ascon.lower_bound`): any `Circuit 5 g` with 5 independently
   signed output taps computing the Ascon S-box requires at least `5` nonlinear gates, proved
   via second-order directional derivative signatures in `𝔽₂⁵` (vanishing on affine maps and
   additive under XOR).
-- Upper bound (`ascon_upper_five_nonlinear`, `ascon_upper_correct`): an explicit 16-gate
+- Upper bound (`Ascon.five_gates`, `Ascon.upper_correct`): an explicit 16-gate
   `B₂` circuit with exactly `5` nonlinear gates matches the NIST SP 800-232 Table 6 lookup
   table on all 32 inputs (kernel `decide`, zero `native_decide`).
 -/
