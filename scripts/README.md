@@ -10,14 +10,15 @@ Run every command from the repository root. The Python scripts need Python 3.10 
 |---|---|---|
 | [`check_trust_base.py`](check_trust_base.py) | No proof escapes in either Lean library, every module is imported, the archived-source inventory matches the files, and the counts in the README and the verification ledger match the checkout. | `python3 scripts/check_trust_base.py` |
 | …with `--check-axioms` | Also runs the three audit files below and rejects any axiom other than `propext`, `Classical.choice` and `Quot.sound`. Needs a finished `lake build`. | `python3 scripts/check_trust_base.py --check-axioms` |
-| [`check_monograph.py`](check_monograph.py) | The chapter pages match the single-file master, the 76 embedded sources and the report and replay files match their hash manifests, and all Markdown passes `check_markdown.py`. | `python3 scripts/check_monograph.py` |
+| [`check_monograph.py`](check_monograph.py) | Every monograph page has current navigation and stays under the formula limit, the contents page is current, the 76 embedded sources and the report and replay files match their hash manifests, and all Markdown passes `check_markdown.py`. | `python3 scripts/check_monograph.py` |
 | [`check_markdown.py`](check_markdown.py) | Local links, anchors and GitHub's equation conventions in every Markdown file. | `python3 scripts/check_markdown.py` |
 
-`check_monograph.py` takes three options.
+`check_monograph.py` takes four options.
 
 | Option | Effect |
 |---|---|
-| `--write-reader` | Synchronize Part 10 with the reports, then regenerate the chapter pages, the source pages and the contents page. |
+| `--write-reader` | Rewrite the navigation blocks of every monograph page, the Part 10 report table and the contents page. The text of the pages is never changed. |
+| `--write-single-file PATH` | Also build the whole monograph, with its 76 embedded sources, as one Markdown file for offline reading or for the replay driver. |
 | `--run-replays` | Also run the fourteen portable replay suites, each on a verified temporary copy. Needs NumPy: `pip install -r requirements.txt`. |
 | `--extract-to PATH` | Also write the 76 embedded source files to a new directory. |
 

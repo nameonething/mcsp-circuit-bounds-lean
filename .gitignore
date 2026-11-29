@@ -25,3 +25,6 @@ Thumbs.db
 !research/replays/**/*.log
 __pycache__/
 *.pyc
+
+# One-file copy of the monograph, built on demand by scripts/check_monograph.py
+/Levin-MCSP-Master-Monograph.md
