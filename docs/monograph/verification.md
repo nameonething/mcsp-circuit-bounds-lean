@@ -11,7 +11,10 @@ The repository builds two zero-external-dependency libraries with Lean 4.36.0. T
 | [32-vertex Möbius ladder](#mobius-ladder) | Lean theorems and exhaustive replay |
 | [Polynomial-time exact cutoff for the fixed tagged writer at every cover budget iff $\mathrm P=\mathrm{NP}$](#all-budgets-cutoff) | Written theorem · Lean components · Finite replay |
 | [The same cutoff equivalence on connected triangle-free cubic graphs](#cubic-graphs) | Written theorem · Lean components · Finite replay |
+| [Single-budget connected cubic cutoff at $`K(N)=N/2+\lfloor\sqrt N\rfloor`$ and sublinear-wrapper meta-theorem](#single-budget-cubic-cutoff) | Written theorems · Lean components · Finite replay |
 | [Polynomial–Hadamard graph encoding](#polynomial-hadamard) | Earlier written theorem · Open |
+| [Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, and switch barrier](#polynomial-hadamard-frontier) | Written theorems · Finite replay |
+| [Product-masked disperser barrier and 4-way pincer on $`4n`$ circuits](#product-masked-barrier) | Written theorems · Finite replay |
 | [Pascal support and translation distance](#pascal-support) | Lean theorem |
 | [Distinct grammar factors and order reversal](#grammar-factors) | Lean theorem · Written proofs |
 | [A verified cover from a public forward evaluator](#forward-evaluator-cover) | Lean theorem · Written proofs |
@@ -147,9 +150,35 @@ Sources: [Formal inventory](../../Monograph/LegacySources.md) · [LRAT evidence]
 
 Sources: [Construction](parts/02-conditional-reduction/page-1.md#records) · [Open obligations](parts/11-open-problems.md#open)
 
+<a id="single-budget-cubic-cutoff"></a>
+
+### Single-budget connected cubic cutoff at $`K(N)=N/2+\lfloor\sqrt N\rfloor`$ and sublinear-wrapper meta-theorem
+
+- **Written theorems.** Cross-wire swap $`e_0\leftrightarrow f_0`$ breaks Whitney's line-graph invariance across connected simple cubic pairs while preserving all variable-symmetric circuit measures; matched $`Q_3-(000,001)`$ zero-excess splices lift interval pruning to a single connected simple triangle-free cubic budget $`K(N)`$ across `FP`, `FP/poly`, and two-sided `BPP`, and extend to $`O(\log^2|V|)`$ windows, polynomial promise slack, lexicographic sorting, and local-neighborhood canonization.
+- **Lean components.** Interval pruning (`IntervalPruning.lean`) and local cubic cell kernels (`EdgeCellKernels.lean`).
+- **Finite replay.** Bit-sliced verification across $274.8\text{B}$ table entries, connected cubic invariants, and exact witness costs.
+
+Sources: [Proof](../../research/proofs/single-budget-cubic-cutoff.md) · [Replay](../../research/replays/single-budget-cubic/check_single_budget_cubic.py)
+
+<a id="polynomial-hadamard-frontier"></a>
+
+### Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, and switch barrier
+
+- **Written theorems and finite replay.** Proves exact self-closure of Band 2 (`512..575`) under row-512 translation, strict sorting survival rate $`2{,}790/39{,}711`$, two-term asymptotic count $`\log_2|\mathcal P_N|=\frac98 N\log_2 N-1.924912\,N+O(\log N)`$ for twice-subdivided simple cubic graphs, and the degree-$`(D-2)`$ switch barrier separating controlled from uncontrolled PH reductions.
+
+Sources: [Proof](../../research/proofs/polynomial-hadamard-obstructions-and-frontier.md) · [Replay](../../research/replays/polynomial-hadamard-frontier/check_ph_obstructions.py)
+
+<a id="product-masked-barrier"></a>
+
+### Product-masked disperser barrier and 4-way pincer on $`4n`$ circuits
+
+- **Written theorems and finite replay.** Proves the universal $t\ge2$ bridge restriction lemma, canalizing-$`H`$ pincer law, $`\mathrm{AGL}(I_t,2)`$-orbit minimality collapses (including the canonical $`\le 9`$-gate witness census across all $206$ $`\mathrm{AGL}(5,2)\times\mathbb Z_2`$ orbits), and the product-masked disperser barrier where every 1-step constructive pincer move plus promise-semantic wire deduplication retains $\sigma_t=0$ across $`(n-O(\log n))/2`$ steps while $`\mathbb F_2`$-bilinear factoring collapses size from $4n-1$ to $`2.5n+O(1)`$.
+
+Sources: [Proof](../../research/proofs/minimal-circuit-4n-analysis.md) · [Eight-part replay](../../research/replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) · [Orbit census](../../research/replays/minimal-circuit-4n/agl5_206_check.py)
+
 ## Running the checks
 
-For this edition, all 14 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](parts/12-replay-and-sources.md#verification) · [LRAT instances](../../research/lrat/README.md)
+For this edition, all 17 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](parts/12-replay-and-sources.md#verification) · [LRAT instances](../../research/lrat/README.md)
 
 ~~~sh
 lake build

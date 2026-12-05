@@ -7,9 +7,9 @@ This folder holds the studies behind the monograph and the programs that reprodu
 | Folder | Contents |
 |---|---|
 | [`reports/`](#reports-and-replays) | Sixteen standalone reports with 231 numbered sections. Together they form [Part 10 of the monograph](../docs/monograph/parts/10-research-reports.md#supplements). |
-| [`replays/`](#reproduction) | Fourteen groups of programs, inputs and logs. Every file is pinned by SHA-256. |
+| [`replays/`](#reproduction) | Seventeen groups of programs, inputs and logs. Every file is pinned by SHA-256. |
 | [`lrat/`](lrat/README.md) | Ten LRAT certificates and the generators that rebuild their formulas. |
-| [`proofs/`](proofs/signed-isolation.md) | The written proof on isolated signed labelings. |
+| [`proofs/`](proofs/signed-isolation.md) | Written proofs on isolated signed labelings, single-budget cubic cutoffs, Polynomial–Hadamard collision obstructions, and the $4n$ product-mask barrier. |
 
 **Requirements.** Python 3.10 or later with assertions enabled. Running all the portable groups also needs NumPy, for the exact-multiplexer three-gate equation scan: `pip install -r requirements.txt`. All commands below run from a repository checkout.
 
@@ -30,6 +30,9 @@ Each row pairs the reports on one question with the program that replays its fin
 | Fixed square-root budget on the polynomial–Hadamard writer | [Graph access](reports/Graph-access-lower-bounds-for-one-MCSP-table.md) · [Global queries and polynomial masks](reports/Global-graph-queries-and-polynomial-mask-bounds.md) | [Local queries](replays/graph-cutoffs/run_checks.py) · [Global queries](replays/global-queries/run_checks.py) |
 | Original hard NO outputs, substring equality, graph rigidity, and the tagged table | [Hard restrictions for ordinary MCSP](reports/Hard-restrictions-for-ordinary-MCSP.md) · [Isolated signed labelings](proofs/signed-isolation.md) | [Hard restrictions](replays/hard-restrictions/run_checks.py) · [Möbius gate lists](replays/mobius-ladder/verify.py) |
 | Connected triangle-free cubic graphs at all budgets | [Exact cover prices, numbering, and pruning proof](replays/connected-edge-grids/connected-cubic.md) | [Build grids, compute covers, and evaluate the gates](replays/connected-edge-grids/check_connected.py) |
+| Single-budget $`K(N)=N/2+\lfloor\sqrt N\rfloor`$ connected cubic cutoffs and sublinear wrappers | [Cross-wire transposition and sublinear-wrapper meta-theorem](proofs/single-budget-cubic-cutoff.md) | [Bit-sliced paired cubic selector and SAT tournament](replays/single-budget-cubic/check_single_budget_cubic.py) |
+| Polynomial–Hadamard collision obstructions and Levin frontier laws | [Band-2 closure, entropy deficit, and structural reduction laws](proofs/polynomial-hadamard-obstructions-and-frontier.md) | [Exact Band-2, Stirling, and switch checks](replays/polynomial-hadamard-frontier/check_ph_obstructions.py) |
+| Minimum-circuit, $\mathrm{AGL}(n,2)$-orbit, and product-mask analysis of $4n-10d$ | [4-way pincer, `206`-orbit census, and product-mask barrier](proofs/minimal-circuit-4n-analysis.md) | [Eight-part self-contained synthesis and pincer replay](replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) |
 
 ## Written proofs
 
@@ -44,6 +47,9 @@ The proofs that Lean does not check are Markdown files, most of them kept beside
 | A verified cover from a public forward evaluator | [Alternating recovery](replays/hard-restrictions/alternating-recovery.md) · [Symmetric recovery](replays/hard-restrictions/symmetric-recovery.md) |
 | Conditional generators of hard NO outputs | [Assumption and generator](replays/hard-restrictions/hard-no-generators.md) · [Universal sequence](replays/hard-restrictions/universal-sequence.md) |
 | Exact eight-data multiplexer | [Census and proof](replays/masked-keys/README.md) |
+| Single-budget connected cubic cutoff iff P = NP | [Single-budget cubic cutoff](proofs/single-budget-cubic-cutoff.md) |
+| Polynomial–Hadamard collision obstructions & reduction laws | [Polynomial–Hadamard obstructions and frontier](proofs/polynomial-hadamard-obstructions-and-frontier.md) |
+| Product-masked disperser barrier & $\mathrm{AGL}(n,2)$ pincer for $4n-10d$ | [Minimum-circuit $4n$ analysis](proofs/minimal-circuit-4n-analysis.md) |
 
 The [verification ledger](../docs/monograph/verification.md) states, claim by claim, which parts are Lean theorems, which are written proofs and which are finite checks.
 

@@ -56,7 +56,7 @@ The method is Golovnev and Kulikov’s weighted gate elimination. The contributi
 
 A fixed construction writes a graph `G` as a truth table `T_G`. Its *rectangle cost* is the least number of all-ones blocks, each a set of rows times a set of columns, that cover its ones. Lean proves that on a triangle-free graph with `m` edges and minimum vertex cover `τ` this cost is exactly `m + τ`. Gates count differently: a 32-edge matching needs exactly 64 rectangles and exactly 11 gates.
 
-The written theorem considers a polynomial-time rule giving, for every triangle-free graph of maximum degree three and every budget `k`, a cutoff `s` with `τ(G) ≤ k` exactly when `C(T_G) ≤ s`. Such a rule exists if and only if P = NP, even restricted to connected cubic graphs. Lean checks only that proof’s arithmetic and gadget lemmas. The table is easy to write, so the difficulty lies in the cutoff. This is about one construction, not NP-hardness of MCSP. [Ledger](docs/monograph/verification.md#all-budgets-cutoff) · [General proof](research/replays/hard-restrictions/edge-numbered-writer.md) · [Connected cubic proof](research/replays/connected-edge-grids/connected-cubic.md) · [Lean](McspLean/TaggedRectangles.lean)
+The written theorem considers a polynomial-time rule giving, for every triangle-free graph of maximum degree three and every budget `k`, a cutoff `s` with `τ(G) ≤ k` exactly when `C(T_G) ≤ s`. Such a rule exists if and only if P = NP, even restricted to connected cubic graphs—and even restricted to the single square-root-shifted budget `K(N) = N/2 + ⌊√N⌋` via a cross-wire parity swap `e_0 ↔ f_0` and zero-excess cubic padding. Lean checks only that proof’s arithmetic and gadget lemmas. The table is easy to write, so the difficulty lies in the cutoff. This is about one construction, not NP-hardness of MCSP. [Ledger](docs/monograph/verification.md#all-budgets-cutoff) · [General proof](research/replays/hard-restrictions/edge-numbered-writer.md) · [Connected cubic proof](research/replays/connected-edge-grids/connected-cubic.md) · [Single-budget cubic proof](research/proofs/single-budget-cubic-cutoff.md) · [Lean](McspLean/TaggedRectangles.lean)
 
 **3. A conditional reduction from SAT to one MCSP instance** (written)
 
@@ -108,7 +108,7 @@ python3 scripts/check_monograph.py                  # monograph pages, links, eq
 python3 -B research/lrat/replay.py                  # ten LRAT certificates
 ```
 
-The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the fourteen replay suites. [What each script checks](scripts/README.md)
+The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the seventeen replay suites. [What each script checks](scripts/README.md)
 
 ## Contributing and citing
 

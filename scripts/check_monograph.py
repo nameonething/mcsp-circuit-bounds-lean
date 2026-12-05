@@ -111,6 +111,9 @@ REPLAY_RUNNERS = {
     "code-membership": "code_membership.py",
     "mobius-ladder": "verify.py",
     "signed-isolation": "check_signed_isolation.py",
+    "single-budget-cubic": "check_single_budget_cubic.py",
+    "polynomial-hadamard-frontier": "check_ph_obstructions.py",
+    "minimal-circuit-4n": "probe_4n_minimal_cycles.py",
 }
 
 
