@@ -969,16 +969,37 @@
   "polynomial-hadamard-frontier": {
     "runner": "check_ph_obstructions.py",
     "files": {
-      "check_ph_obstructions.py": "75a01beca974c4bcef4b97a51c475e0cd16e09f03c7e8c648a2151f49f856e03",
-      "README.md": "449cee930e79ed9b70e415a4ba94cfadfe8ece6afeea9cd91af6b8614a7e85cf"
+      "check_ph_obstructions.py": "013dd46cf98674580f0b36054dd9453da382a94c6be82d0fdbfbab2803a2e92e",
+      "README.md": "0e03592af9759ee7cbe77334f07373ecbc017d641aed3b7e435515ff90d68d83"
     }
   },
   "minimal-circuit-4n": {
     "runner": "probe_4n_minimal_cycles.py",
     "files": {
       "agl5_206_check.py": "1d5c195a073cd66f5fdf89bb761e695d90fc390b89d61068c1b0b4dce31719e3",
-      "probe_4n_minimal_cycles.py": "fe66951055131ffc95b6cd1359679c68fec10ec8e49cd66b93848e443fb013e8",
-      "README.md": "94c529c8c26f9f299678ff8261e1046429a5aa50120ab07cddda62de137259cf"
+      "probe_4n_minimal_cycles.py": "eb9d0e925cb6377d873a74c59746478ba716def36d2bb71b805b45127d2c9277",
+      "README.md": "dfdc72445cd7255fbbc41910c02d949bdaeda17fd3cda3959278fdbf3f59586c"
+    }
+  },
+  "six-input-r0": {
+    "runner": "check_no_six_r0.py",
+    "files": {
+      "check_no_six_r0.py": "c2f1b5380e3d748d6cff6b7da43eec6c27b8626bc2e8a95222c94452a2b0f1e9",
+      "README.md": "a8a72b948e5aac4423113fb5737f7724a410c0e365530fdfe44acacb01ad7cdd"
+    }
+  },
+  "anisotropic-cutwidth": {
+    "runner": "check_cutwidth_bound.py",
+    "files": {
+      "check_cutwidth_bound.py": "829915c57c581b8a48c1ae41ab1924daef2a80fd13e669708b5e7318692cc886",
+      "README.md": "54f037db44ec556ec21dfe988104cfa41e0120ab846ba518385c4392918752ca"
+    }
+  },
+  "randomness-and-circuits": {
+    "runner": "check_randomness_monograph.py",
+    "files": {
+      "check_randomness_monograph.py": "a39c48760a35419e4ee641b005c9cc932ffe45dccf0a1cea42ca2358c4ffafa8",
+      "README.md": "8773ac25623148eb33e108d35f1cecbde1a27233ce3ae168917332d86bd748d1"
     }
   }
 }

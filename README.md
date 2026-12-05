@@ -67,13 +67,16 @@ Under four unproved assumptions, a deterministic polynomial-time algorithm maps 
 | Result | Label |
 |---|---|
 | `C(f) ≥ 2n + t - 2` when `t + 2 ≤ n` and `f` passes the affine pair test `R_t`, a condition on all affine subspaces of codimension up to `t`. Formalizes Demenkov–Kulikov gate elimination. [Scope](McspLean/README.md#affine-pair-test) | Lean |
+| No six-input function passes `R_0` (every `f : F_2^6 -> F_2` misses at least one direction pair on parity squares alone), fixing the exact onset of `R_0` to `n* = 7` and sharpening `t + 7 ≤ n` (`2n + t - 2 ≤ 3n - 9`) via Lean's `seven_remaining_of_no_six`. [Proof](research/proofs/six-input-r0-impossibility.md) · [Ledger](docs/monograph/verification.md#six-input-r0) | Written, computed (Lean bridge) |
 | `C(f) ≥ 3n - 4d + 1` for *affine dispersers*, non-constant on every `d`-dimensional affine subspace. For small `d`, existence is by counting only. [Scope](McspLean/README.md#affine-dispersers) | Lean |
+| `C(f) > 4.6177n` (`4.6178n - O(log^C n)`) for Xin Li’s polynomial-time sumset affine extractor, via anisotropic `(41/59, 30/41)` tree weights in McGuire–Schlesinger–Williams cubic-kernel cutwidth and an outward-rounded rational certificate. [Proof](research/proofs/anisotropic-cutwidth-46177.md) · [Ledger](docs/monograph/verification.md#anisotropic-cutwidth) | Written, computed |
 | Inverse trace, the field trace of `1/x`: at least `2n + ⌊n/2⌋ - 7` gates for `n ≥ 10` under an assumed Kloosterman-sum bound, and at least 38 gates at `n = 18` unconditionally. [Scope](McspLean/README.md#inverse-trace-family) | Lean (first conditional) |
 | Ascon S-box: *multiplicative complexity*, the least number of non-linear gates with XOR free, is exactly 5. [Scope](McspLean/README.md#ascon) | Lean |
 | Limits on exact 3-SAT reductions of restricted shape: local, low degree or rank, uniform parameters. No running time is modelled, and the local limit assumes a size bound on one unsatisfiable image. [Scope](McspLean/README.md#mcsp-barriers) | Lean |
 | An exact MCSP decider for explicit tables, and Shannon’s counting lower bound. [Modules](McspLean/README.md#module-reference-27-module-milestone) | Lean |
 | Möbius ladder on 32 vertices: vertex cover 17, rectangle cost 65, between 13 and 52 gates. [Ledger](docs/monograph/verification.md#mobius-ladder) | Lean, computed |
 | Eight-data multiplexer over AND, OR and free negations: exactly 21 gates, with exact sizes of all 6,561 restrictions. [Ledger](docs/monograph/verification.md#eight-data-multiplexer) | Written, computed |
+| Eighteen-chapter companion monograph on `P` vs. `BPP`, quotient-rank Gauss sums, Horn and witness-gate thresholds, planar Max-Cut Pfaffians, weak-gate activity cutoff `3/2`, and routing entropy `D_2` around `ln(3/2)`. [Monograph](docs/randomness-and-circuits/README.md) · [Ledger](docs/monograph/verification.md#randomness-and-circuits) | Written, computed |
 
 Every other result, with its label: [verification ledger](docs/monograph/verification.md#status-at-a-glance) · [circuit-library scope notes](McspLean/README.md#scope-of-each-result)
 
@@ -82,7 +85,6 @@ Every other result, with its label: [verification ledger](docs/monograph/verific
 - **Levin’s question:** unconditional NP-hardness of MCSP under deterministic many-one reductions.
 - An explicit family of quadratic dispersers at the parameters the `3.05n` bound needs.
 - The cutoff question at one square-root budget, for a different graph encoding. [Ledger](docs/monograph/verification.md#polynomial-hadamard)
-- Whether a six-input function passes the affine pair test `R_0`.
 
 [All open proof obligations](docs/monograph/parts/11-open-problems.md)
 
@@ -92,6 +94,7 @@ Every other result, with its label: [verification ledger](docs/monograph/verific
 |---|---|
 | Understand the question | [The question and the circuit model](docs/monograph/parts/00-introduction.md) |
 | Read the monograph | [Contents](docs/monograph/README.md) |
+| Read the companion monograph on `P` vs. `BPP` | [How Much Does Randomness Buy?](docs/randomness-and-circuits/README.md) |
 | See the newest results | [Part 9 of the monograph](docs/monograph/parts/09-current-results.md) |
 | Check a claim against Lean | [Verification ledger](docs/monograph/verification.md) |
 | Browse the Lean modules | [`McspLean` reference](McspLean/README.md) · [`Monograph` proofs](Monograph/README.md) |
@@ -108,7 +111,7 @@ python3 scripts/check_monograph.py                  # monograph pages, links, eq
 python3 -B research/lrat/replay.py                  # ten LRAT certificates
 ```
 
-The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the seventeen replay suites. [What each script checks](scripts/README.md)
+The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the twenty replay suites. [What each script checks](scripts/README.md)
 
 ## Contributing and citing
 
@@ -121,6 +124,7 @@ McspLean/        Circuit library, with its reference in McspLean/README.md
 Monograph/       Lean proofs that support the monograph
 docs/
   monograph/     The monograph, its verification ledger and its sources
+  randomness-and-circuits/  Companion 18-chapter monograph on P vs. BPP and noisy circuits
 research/        Reports, replay programs and LRAT certificates
 scripts/         Audits and documentation checks
 ```

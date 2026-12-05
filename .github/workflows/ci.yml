@@ -68,5 +68,5 @@ jobs:
           python-version: "3.12"
       - name: Install NumPy for the three-gate equation census
         run: python -m pip install -r requirements.txt
-      - name: Run the fourteen portable research suites
+      - name: Run the twenty portable research suites
         run: python -B scripts/check_monograph.py --run-replays

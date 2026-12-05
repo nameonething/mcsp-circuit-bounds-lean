@@ -7,9 +7,9 @@ This folder holds the studies behind the monograph and the programs that reprodu
 | Folder | Contents |
 |---|---|
 | [`reports/`](#reports-and-replays) | Sixteen standalone reports with 231 numbered sections. Together they form [Part 10 of the monograph](../docs/monograph/parts/10-research-reports.md#supplements). |
-| [`replays/`](#reproduction) | Seventeen groups of programs, inputs and logs. Every file is pinned by SHA-256. |
+| [`replays/`](#reproduction) | Twenty groups of programs, inputs and logs. Every file is pinned by SHA-256. |
 | [`lrat/`](lrat/README.md) | Ten LRAT certificates and the generators that rebuild their formulas. |
-| [`proofs/`](proofs/signed-isolation.md) | Written proofs on isolated signed labelings, single-budget cubic cutoffs, Polynomial–Hadamard collision obstructions, and the $4n$ product-mask barrier. |
+| [`proofs/`](proofs/signed-isolation.md) | Written proofs on isolated signed labelings, single-budget cubic cutoffs, Polynomial–Hadamard collision obstructions, six-input $`R_0`$ impossibility, the $4n$ product-mask barrier, anisotropic $>4.6177n$ cutwidth, and the unified MCSP/BPP synthesis. |
 
 **Requirements.** Python 3.10 or later with assertions enabled. Running all the portable groups also needs NumPy, for the exact-multiplexer three-gate equation scan: `pip install -r requirements.txt`. All commands below run from a repository checkout.
 
@@ -31,8 +31,11 @@ Each row pairs the reports on one question with the program that replays its fin
 | Original hard NO outputs, substring equality, graph rigidity, and the tagged table | [Hard restrictions for ordinary MCSP](reports/Hard-restrictions-for-ordinary-MCSP.md) · [Isolated signed labelings](proofs/signed-isolation.md) | [Hard restrictions](replays/hard-restrictions/run_checks.py) · [Möbius gate lists](replays/mobius-ladder/verify.py) |
 | Connected triangle-free cubic graphs at all budgets | [Exact cover prices, numbering, and pruning proof](replays/connected-edge-grids/connected-cubic.md) | [Build grids, compute covers, and evaluate the gates](replays/connected-edge-grids/check_connected.py) |
 | Single-budget $`K(N)=N/2+\lfloor\sqrt N\rfloor`$ connected cubic cutoffs and sublinear wrappers | [Cross-wire transposition and sublinear-wrapper meta-theorem](proofs/single-budget-cubic-cutoff.md) | [Bit-sliced paired cubic selector and SAT tournament](replays/single-budget-cubic/check_single_budget_cubic.py) |
-| Polynomial–Hadamard collision obstructions and Levin frontier laws | [Band-2 closure, entropy deficit, and structural reduction laws](proofs/polynomial-hadamard-obstructions-and-frontier.md) | [Exact Band-2, Stirling, and switch checks](replays/polynomial-hadamard-frontier/check_ph_obstructions.py) |
-| Minimum-circuit, $\mathrm{AGL}(n,2)$-orbit, and product-mask analysis of $4n-10d$ | [4-way pincer, `206`-orbit census, and product-mask barrier](proofs/minimal-circuit-4n-analysis.md) | [Eight-part self-contained synthesis and pincer replay](replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) |
+| Polynomial–Hadamard collision obstructions and Levin frontier laws | [Band-2 closure, entropy deficit, $`N=2^k`$ Lucas invariant, and tight-adversary drift barrier](proofs/polynomial-hadamard-obstructions-and-frontier.md) | [Exact Band-2, Stirling, $`N=16`$ $`c=1`$, and drift checks](replays/polynomial-hadamard-frontier/check_ph_obstructions.py) |
+| Six-input affine pair test $`R_0`$ impossibility and exact onset $`n^*=7`$ | [Quotient hitting-set bound, shear group, and universal $`3n-9`$ ceiling](proofs/six-input-r0-impossibility.md) | [Exact $`\mathrm{AGL}(5,2)`$ orbit and bit-sliced lift verifier](replays/six-input-r0/check_no_six_r0.py) |
+| Minimum-circuit, $\mathrm{AGL}(n,2)$-orbit, and product-mask analysis of $4n-10d$ | [4-way pincer, `206`-orbit census, product-mask barrier, and multi-step domino/spine laws](proofs/minimal-circuit-4n-analysis.md) | [Nine-part self-contained synthesis and pincer replay](replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) |
+| Anisotropic cubic-kernel cutwidth $>4.6177n$ on Xin Li's affine extractor | [Anisotropic `(41/59, 30/41)` tree weights and covering-fiber Cauchy–Schwarz proof](proofs/anisotropic-cutwidth-46177.md) | [Outward-rounded 16,384-subinterval rational cutwidth certificate](replays/anisotropic-cutwidth/check_cutwidth_bound.py) |
+| Eighteen-chapter companion monograph on `P` vs. `BPP`, planar Max-Cut, weak gates, activity & routing entropy | [How Much Does Randomness Buy? (`docs/randomness-and-circuits/`)](../docs/randomness-and-circuits/README.md) | [Seven-suite finite synchronization, Gauss-sum, Pfaffian, `#W[1]`, and entropy replay](replays/randomness-and-circuits/check_randomness_monograph.py) |
 
 ## Written proofs
 
@@ -49,7 +52,11 @@ The proofs that Lean does not check are Markdown files, most of them kept beside
 | Exact eight-data multiplexer | [Census and proof](replays/masked-keys/README.md) |
 | Single-budget connected cubic cutoff iff P = NP | [Single-budget cubic cutoff](proofs/single-budget-cubic-cutoff.md) |
 | Polynomial–Hadamard collision obstructions & reduction laws | [Polynomial–Hadamard obstructions and frontier](proofs/polynomial-hadamard-obstructions-and-frontier.md) |
+| Six-input $`R_0`$ impossibility, onset $`n^*=7`$, and $`3n-9`$ ceiling | [Six-input $`R_0`$ impossibility](proofs/six-input-r0-impossibility.md) |
 | Product-masked disperser barrier & $\mathrm{AGL}(n,2)$ pincer for $4n-10d$ | [Minimum-circuit $4n$ analysis](proofs/minimal-circuit-4n-analysis.md) |
+| Anisotropic `(41/59, 30/41)` cubic-kernel cutwidth bound $`s_n \gt 4.6177n`$ | [Anisotropic cutwidth proof](proofs/anisotropic-cutwidth-46177.md) |
+| Eighteen-chapter companion monograph on `P` vs. `BPP` and noisy circuits | [Randomness and Circuits monograph](../docs/randomness-and-circuits/README.md) |
+| Unified synthesis of MCSP bounds, cutoffs, randomized phase transitions & breakthrough roadmap | [Unified monograph and breakthrough plan](proofs/unified-mcsp-bpp-monograph-and-roadmap.md) |
 
 The [verification ledger](../docs/monograph/verification.md) states, claim by claim, which parts are Lean theorems, which are written proofs and which are finite checks.
 

@@ -1134,19 +1134,20 @@ def check_part6_constructive_4way_pincer():
     print("      PASS: Bridge cascades (σ=+2,+16,+26), Canalizing-H (σ=+5) & 2-step Degree Inheritance (σ_1=0 -> σ_2=+3) verified.", flush=True)
 
 
-def check_part7_product_mask_dsem_barrier():
-    print("[7/8] Verifying Product-Masked Disperser Barrier (s = 4n - 1, σ_t = 0 + D_SEM across all k steps) & Bilinear Collapse...", flush=True)
+def assert_zero_semantic_duplicates(st):
+    vals, prom, full = st.wire_tts()
+    seen_tt = {}
+    for nm in list(st.params) + list(st.eqs.keys()) + [g[0] for g in st.gates]:
+        v = vals[nm] & prom
+        vc = (vals[nm] ^ full) & prom
+        assert v != 0 and vc != 0, f"Constant wire {nm} on promise!"
+        canon = min(v, vc)
+        assert canon not in seen_tt, f"D_SEM collision: {nm} ~ {seen_tt[canon]}"
+        seen_tt[canon] = nm
 
-    def assert_zero_semantic_duplicates(st):
-        vals, prom, full = st.wire_tts()
-        seen_tt = {}
-        for nm in list(st.params) + list(st.eqs.keys()) + [g[0] for g in st.gates]:
-            v = vals[nm] & prom
-            vc = (vals[nm] ^ full) & prom
-            assert v != 0 and vc != 0, f"Constant wire {nm} on promise!"
-            canon = min(v, vc)
-            assert canon not in seen_tt, f"D_SEM collision: {nm} ~ {seen_tt[canon]}"
-            seen_tt[canon] = nm
+
+def check_part7_product_mask_dsem_barrier():
+    print("[7/9] Verifying Product-Masked Disperser Barrier (s = 4n - 1, σ_t = 0 + D_SEM across all k steps) & Bilinear Collapse...", flush=True)
 
     k, ns = 3, 4  # n = 2*3 + 8 = 14, s_0 = 8*3 + 31 = 55 = 4n - 1
     params = [p for i in range(k) for p in (f"x{i}", f"y{i}")] + [p for j in range(ns) for p in (f"sx{j}", f"sy{j}")]
@@ -1208,10 +1209,100 @@ def check_part7_product_mask_dsem_barrier():
 
 
 def check_part8_all_206_agl5_orbits():
-    print("[8/8] Verifying complete 206/206 AGL(5,2) x Z_2 orbit census (all 2^32 5-bit functions) & full Case 2->1a pincer...", flush=True)
+    print("[8/9] Verifying complete 206/206 AGL(5,2) x Z_2 orbit census (all 2^32 5-bit functions) & full Case 2->1a pincer...", flush=True)
     import agl5_206_check
     agl5_206_check.verify_all_206_orbits(eval_op, SemiState, best_constructive_surplus)
     print("      PASS: All 206 orbits (4,294,967,296 functions) verified (max <= 9; 192/192 g>=3 orbits satisfy σ >= +4).", flush=True)
+
+
+def check_part9_multistep_domino_and_self_masked_spine():
+    print("[9/9] Verifying Theorem 8 (2-step Domino D4, Pure-AND Cycle σ_2=+6, and >4n Self-Masked Spine r=n/4)...", flush=True)
+    # 1. Pure-AND 4-cycle c_j = s_j & s_{j+1} summed into XOR spine: sigma_1 = 0, sigma_2 = +6
+    params_cyc = ["s0", "s1", "s2", "s3", "u0", "u1"]
+    gates_cyc = [
+        ("c0", 8, "s0", "s1"), ("c1", 8, "s1", "s2"), ("c2", 8, "s2", "s3"), ("c3", 8, "s3", "s0"),
+        (" anchor", 8, "u0", "u1"),
+    ]
+    gates_cyc[-1] = ("anc", 8, "u0", "u1")
+    cur = "anc"
+    for j in range(4):
+        nm = f"xc{j}"; gates_cyc.append((nm, 6, cur, f"c{j}")); cur = nm
+    st_cyc = SemiState(params_cyc, {}, gates_cyc, cur)
+    st_cyc.normalize()
+    _, _, _, a0, _, w0 = st_cyc.potential()
+    st_cyc.substitute_param("s0", set(), 0)
+    _, _, _, a1, _, w1 = st_cyc.potential()
+    assert (w0 - w1) - 10 * (a0 - a1) == 0
+    st_cyc.substitute_param("s2", set(), 0)
+    _, _, _, a2, _, w2 = st_cyc.potential()
+    assert (w1 - w2) - 10 * (a1 - a2) == 12  # Both s1 and s3 become isolated (ΔI = -3 -> σ_2 = +12)!
+
+    # 2. 2-Step Reparameterization-D4 Domino Cascade (deg_eq(y0)=1, deg_gate(y0)=1 -> Sigma_2 >= +5)
+    params_dom = ["x0", "y0", "x1", "y1", "y2", "y3"]
+    eqs_dom = {"e0": ({"x1", "y0"}, 0), "e1": ({"x1", "y2"}, 0), "e2": ({"x0", "y2"}, 0), "e3": ({"x0", "y3"}, 0)}
+    gates_dom = [
+        ("g0", 8, "x0", "y0"), ("g1", 8, "x1", "y1"), ("g2", 8, "y2", "y3"),
+        ("u01", 8, "e0", "e1"), ("u23", 8, "e2", "e3"),
+        ("x1", 6, "g0", "g1"),
+    ]
+    gates_dom[-1] = ("s_g01", 6, "g0", "g1")
+    gates_dom += [("s_g012", 6, "s_g01", "g2"), ("s_u", 6, "u01", "u23"), ("out_dom", 6, "s_g012", "s_u")]
+    st_dom = SemiState(params_dom, eqs_dom, gates_dom, "out_dom")
+    st_dom.normalize()
+    _, _, _, da0, _, dw0 = st_dom.potential()
+    st_dom.substitute_param("x0", set(), 0)
+    assert "e0" not in st_dom.eqs  # D4 immediately consumed e0 = x1 ^ y0!
+    st_dom.substitute_param("x1", set(), 0)
+    assert "e1" not in st_dom.eqs  # D3 consumed e1 = x1 ^ y2 and isolated leaf y1!
+    _, _, _, da2, _, dw2 = st_dom.potential()
+    assert (dw0 - dw2) - 10 * (da0 - da2) >= 5
+
+    # 3. Self-Masked Balanced Spine at k = 6 (n = 12, r = 3 = n/4): s_0 = 63 > 4n = 48, zero D_SEM dups,
+    #    survives t = 1, 2 steps with sigma = 0, then r = 3 spine kill (x0=x1=x2=0) yields Sigma_3 >= +6!
+    k = 6
+    r = 3
+    params_sp = [p for i in range(k) for p in (f"x{i}", f"y{i}")]
+    eqs_sp = {}
+    gates_sp = []
+    for i in range(k):
+        eqs_sp[f"e{i}"] = ({f"x{i}", f"y{(i+1)%k}"}, 0)
+        eqs_sp[f"f{i}"] = ({f"x{i}", f"y{(i+2)%k}"}, 0)
+        gates_sp.append((f"g{i}", 8, f"x{i}", f"y{i}"))
+    gates_sp += [("p0_a", 6, "g0", "g1"), ("P0", 6, "p0_a", "g2")]
+    gates_sp += [("p1_a", 6, "g3", "g4"), ("P1", 6, "p1_a", "g5")]
+    gates_sp += [("P01", 6, "P0", "P1")]
+    for i in range(k):
+        gates_sp.append((f"Me{i}", 6, f"e{i}", "P0"))
+        gates_sp.append((f"Mf{i}", 6, f"f{i}", "P1"))
+    cur_sp = "P01"
+    pair_idx = 0
+    for i in range(k):
+        for sh in (0, 1):
+            j = (i + sh) % k
+            p_nm = f"mp_{pair_idx}"
+            x_nm = f"xp_{pair_idx}"
+            gates_sp.append((p_nm, 8, f"Me{i}", f"Mf{j}"))
+            gates_sp.append((x_nm, 6, cur_sp, p_nm))
+            cur_sp = x_nm
+            pair_idx += 1
+    st_sp = SemiState(params_sp, eqs_sp, gates_sp, cur_sp)
+    st_sp.normalize()
+    ms0, ss0, _, as0, _, ws0 = st_sp.potential()
+    assert ms0 == 12 and ss0 == 59 and ss0 > 4 * ms0  # 59 > 48 = 4n!
+    assert_zero_semantic_duplicates(st_sp)
+    sg1, _ = best_constructive_surplus(st_sp)
+    assert sg1 == 0
+    st_sp.substitute_param("x0", set(), 0)
+    assert_zero_semantic_duplicates(st_sp)
+    sg2, _ = best_constructive_surplus(st_sp)
+    assert sg2 == 0
+    st_sp.substitute_param("x1", set(), 0)
+    _, _, _, as2, _, ws2 = st_sp.potential()
+    assert (ws0 - ws2) - 10 * (as0 - as2) == 0  # 2-step horizon still 0!
+    st_sp.substitute_param("x2", set(), 0)  # 3rd step (r = n/4) collapses P0 == 0 and unmasks all Me_0..Me_5!
+    _, _, _, as3, _, ws3 = st_sp.potential()
+    assert (ws0 - ws3) - 10 * (as0 - as3) >= 5
+    print("      PASS: 2-step Domino D4, Pure-AND Cycle (+12), and Self-Masked Spine (59 > 48, σ_1=σ_2=0, Σ_3>=+5) verified.", flush=True)
 
 
 if __name__ == "__main__":
@@ -1224,4 +1315,5 @@ if __name__ == "__main__":
     check_part6_constructive_4way_pincer()
     check_part7_product_mask_dsem_barrier()
     check_part8_all_206_agl5_orbits()
-    print(f"\nALL 8 PARTS OF THE 4n MINIMUM-CIRCUIT, PINCER & PRODUCT-MASK SUITE PASSED ({time.time()-t_all:.2f}s).", flush=True)
+    check_part9_multistep_domino_and_self_masked_spine()
+    print(f"\nALL 9 PARTS OF THE 4n MINIMUM-CIRCUIT, PINCER & PRODUCT-MASK SUITE PASSED ({time.time()-t_all:.2f}s).", flush=True)

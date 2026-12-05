@@ -13,8 +13,11 @@ The repository builds two zero-external-dependency libraries with Lean 4.36.0. T
 | [The same cutoff equivalence on connected triangle-free cubic graphs](#cubic-graphs) | Written theorem · Lean components · Finite replay |
 | [Single-budget connected cubic cutoff at $`K(N)=N/2+\lfloor\sqrt N\rfloor`$ and sublinear-wrapper meta-theorem](#single-budget-cubic-cutoff) | Written theorems · Lean components · Finite replay |
 | [Polynomial–Hadamard graph encoding](#polynomial-hadamard) | Earlier written theorem · Open |
-| [Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, and switch barrier](#polynomial-hadamard-frontier) | Written theorems · Finite replay |
-| [Product-masked disperser barrier and 4-way pincer on $`4n`$ circuits](#product-masked-barrier) | Written theorems · Finite replay |
+| [Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, $`N=2^k`$ Lucas invariant, and tight-adversary drift barrier](#polynomial-hadamard-frontier) | Written theorems · Finite replay |
+| [Six-input $`R_0`$ impossibility, exact onset $`n^*=7`$, and universal $`3n-9`$ ceiling](#six-input-r0) | Written proof · Exhaustive replay · Lean bridge |
+| [Product-masked disperser barrier, multi-step domino/spine laws, and 4-way pincer on $`4n`$ circuits](#product-masked-barrier) | Written theorems · Finite replay |
+| [Anisotropic `(41/59, 30/41)` cubic-kernel cutwidth bound $`s_n \gt 4.6177n`$ on Li's extractor](#anisotropic-cutwidth) | Written theorem · Rational interval replay |
+| [Eighteen-chapter companion monograph on `P` vs. `BPP`, planar Max-Cut, weak gates, activity & routing entropy](#randomness-and-circuits) | Written theorems · Finite replay |
 | [Pascal support and translation distance](#pascal-support) | Lean theorem |
 | [Distinct grammar factors and order reversal](#grammar-factors) | Lean theorem · Written proofs |
 | [A verified cover from a public forward evaluator](#forward-evaluator-cover) | Lean theorem · Written proofs |
@@ -33,7 +36,7 @@ The circuit-library results have their own scope notes in the [`McspLean` refere
 | [Reed–Muller rank certificates for $`R_t`$ and affine dispersion](../../McspLean/README.md#reed-muller-certificates) | Certificate soundness |
 | [18-bit inverse trace over the full binary basis](../../McspLean/README.md#inverse-trace-18) | Unconditionally proved |
 | [Inverse-trace family bound $`2n + \lfloor n/2 \rfloor - 7`$](../../McspLean/README.md#inverse-trace-family) | Conditional on the ordinary Kloosterman bound |
-| [Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary](../../McspLean/README.md#affine-pair-test) | Lean theorems, with the six-input exclusion open |
+| [Demenkov–Kulikov $2n+t-2$ bound and the finite $`R_0`$ boundary](../../McspLean/README.md#affine-pair-test) | Lean theorems up to five inputs and conditional $`3n-9`$ bridge; [six-input exclusion proved by written quotient argument and exhaustive replay](#six-input-r0) |
 | [NIST SP 800-232 Ascon 5-bit S-box multiplicative complexity = 5](../../McspLean/README.md#ascon) | Unconditionally proved |
 | [Partial multi-output $`B_2`$-MCSP & structural barriers for reductions to Explicit Total $`B_2`$-MCSP](../../McspLean/README.md#mcsp-barriers) | Proved as stated; no complexity classes formalized |
 
@@ -162,23 +165,47 @@ Sources: [Proof](../../research/proofs/single-budget-cubic-cutoff.md) · [Replay
 
 <a id="polynomial-hadamard-frontier"></a>
 
-### Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, and switch barrier
+### Polynomial–Hadamard Band-2 collision, $0.75\times$ entropy deficit, $`N=2^k`$ Lucas invariant, and tight-adversary drift barrier
 
-- **Written theorems and finite replay.** Proves exact self-closure of Band 2 (`512..575`) under row-512 translation, strict sorting survival rate $`2{,}790/39{,}711`$, two-term asymptotic count $`\log_2|\mathcal P_N|=\frac98 N\log_2 N-1.924912\,N+O(\log N)`$ for twice-subdivided simple cubic graphs, and the degree-$`(D-2)`$ switch barrier separating controlled from uncontrolled PH reductions.
+- **Written theorems and finite replay.** Proves exact self-closure of Band 2 (`512..575`) under row-512 translation, strict sorting survival rate $`2{,}790/39{,}711`$, two-term asymptotic count $`\log_2|\mathcal P_N|=\frac98 N\log_2 N-1.924912\,N+O(\log N)`$ for twice-subdivided simple cubic graphs, the degree-$`(D-2)`$ switch barrier, the exact MSB bit-slice Lucas and modulo-$`4`$ top-row invariant at all $`N=2^k`$ alongside exhaustive $`c=1`$ collision exclusion at $`N=16`$ and $`N=24`$, the tight-adversary single-budget drift barrier ($`s^*(H)=C_{B_2}(T_H)-\mathbf 1_{[\tau(H)\gt K(N)]}`$), and the writer-injectivity barrier on short negative exact-size certificates.
 
 Sources: [Proof](../../research/proofs/polynomial-hadamard-obstructions-and-frontier.md) · [Replay](../../research/replays/polynomial-hadamard-frontier/check_ph_obstructions.py)
 
+<a id="six-input-r0"></a>
+
+### Six-input $`R_0`$ impossibility, exact onset $`n^*=7`$, and universal $`3n-9`$ ceiling
+
+- **Written proof, exhaustive replay, and Lean conditional bridge.** Proves across all $`2^{64}`$ six-input Boolean functions that every $`f:\mathbb F_2^6\to\mathbb F_2`$ misses at least one unordered direction pair on parity squares alone ($`\mathrm{parDef}(f)\ge1`$, hence $`\neg R_0(f)`$), analytically eliminating minimum monochromatic chord counts $`b_0\le2`$ (forcing $`k\ge20`$) and $`(b_0=3,k\in\{21,22\})`$ and exhausting all $`12`$ shift-free $`\mathrm{AGL}(5,2)`$ quotient orbits, $`3{,}011`$ canonical hitting-set pairs, and $`4{,}590{,}592`$ shear-reduced lifts. Combined with Lean's `witness7_R0` and `seven_remaining_of_no_six` (`McspLean/FiniteWitness.lean`), this fixes the exact onset dimension of $`R_0`$ to $`n^*=7`$ and sharpens $`t+7\le n`$ ($`2n+t-2\le 3n-9`$) for all $`n\ge2`$.
+
+Sources: [Proof](../../research/proofs/six-input-r0-impossibility.md) · [Replay](../../research/replays/six-input-r0/check_no_six_r0.py) · [Lean conditional bridge](../../McspLean/FiniteWitness.lean)
+
 <a id="product-masked-barrier"></a>
 
-### Product-masked disperser barrier and 4-way pincer on $`4n`$ circuits
+### Product-masked disperser barrier, multi-step domino/spine laws, and 4-way pincer on $`4n`$ circuits
 
-- **Written theorems and finite replay.** Proves the universal $t\ge2$ bridge restriction lemma, canalizing-$`H`$ pincer law, $`\mathrm{AGL}(I_t,2)`$-orbit minimality collapses (including the canonical $`\le 9`$-gate witness census across all $206$ $`\mathrm{AGL}(5,2)\times\mathbb Z_2`$ orbits), and the product-masked disperser barrier where every 1-step constructive pincer move plus promise-semantic wire deduplication retains $\sigma_t=0$ across $`(n-O(\log n))/2`$ steps while $`\mathbb F_2`$-bilinear factoring collapses size from $4n-1$ to $`2.5n+O(1)`$.
+- **Written theorems and finite replay.** Proves the universal $t\ge2$ bridge restriction lemma, canalizing-$`H`$ pincer law, $`\mathrm{AGL}(I_t,2)`$-orbit minimality collapses (including the canonical $`\le 9`$-gate witness census across all $206$ $`\mathrm{AGL}(5,2)\times\mathbb Z_2`$ orbits), the 2-step reparameterization–D4 domino cascade and pure-`AND` cycle collapse, the seed-free $>4n$ self-masked balanced spine ($`r=n/4`$), and the product-masked disperser barrier where every 1-step constructive pincer move plus promise-semantic wire deduplication retains $\sigma_t=0$ across $`(n-O(\log n))/2`$ steps while $`\mathbb F_2`$-bilinear factoring collapses size from $4n-1$ to $`2.5n+O(1)`$.
 
-Sources: [Proof](../../research/proofs/minimal-circuit-4n-analysis.md) · [Eight-part replay](../../research/replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) · [Orbit census](../../research/replays/minimal-circuit-4n/agl5_206_check.py)
+Sources: [Proof](../../research/proofs/minimal-circuit-4n-analysis.md) · [Nine-part replay](../../research/replays/minimal-circuit-4n/probe_4n_minimal_cycles.py) · [Orbit census](../../research/replays/minimal-circuit-4n/agl5_206_check.py)
+
+<a id="anisotropic-cutwidth"></a>
+
+### Anisotropic `(41/59, 30/41)` cubic-kernel cutwidth bound $`s_n \gt 4.6177n`$ on Li's extractor
+
+- **Written theorem and outward-rounded rational replay.** Optimizes anisotropic universal-cover tree weights $`(\alpha,\beta)=(41/59,30/41)`$ ($`(\mu,\nu)=(3319/3481,3000/3481)`$) inside the McGuire–Schlesinger–Williams cubic-kernel cutwidth inequality, proving via covering-fiber Cauchy–Schwarz and a $`16{,}384`$-subinterval outward-rounded rational certificate that $`M \in [0.2764100204, 0.2764118240]`$ and $`1 + 1/M \in [4.6177902436, 4.6178138491] \gt 4.6177`$, so Xin Li's polynomial-time sumset affine extractor requires $`s_n \gt 4.6177n`$ unrestricted $`B_2`$ gates for all sufficiently large $`n`$ (improving on the isotropic $`p=q=1/\sqrt 2`$ point $`4.61554n`$).
+
+Sources: [Proof](../../research/proofs/anisotropic-cutwidth-46177.md) · [Rational interval replay](../../research/replays/anisotropic-cutwidth/check_cutwidth_bound.py)
+
+<a id="randomness-and-circuits"></a>
+
+### Eighteen-chapter companion monograph on `P` vs. `BPP`, planar Max-Cut, weak gates, activity & routing entropy
+
+- **Written theorems and seven-suite finite replay.** Covers anchored grammar cutoff reversals (`73,728` bit windows), $`6`$-query cycle decoding, quotient-rank $`K=\mathrm{rank}[A\;B]-\mathrm{rank}\,A`$ Gauss-sum simulation vs. 4-vertex path cubics, expander SoS collapses, $`2^{1-g}`$ gate-error filters, bipartite $`[1/3,2/3]`$ dispersal, degree-$`6`$ vs. degree-$`7`$ Horn marginals, strength-$`1/2/3`$ witness channels & `#P` virtual NAND interpolation, $`W/200`$ local privacy, weak-bias $`H=\sum t_v^2`$ expansion vs. torus amplification, planar-plus-one-reference Max-Cut Pfaffians & $`\frac{3}{2\cdot 64^k}`$ filter optimality, weak-gate formula vs. shared-wire compilers, $`O(1+H)`$ input exploration vs. `#W[1]` $`k`$-matching recovery, critical activity rate $`a=1/2`$, exact moment cutoff $`\mathbb E_0[e^{V/4}]=3/2`$, reverse-entropy endpoint $`D_{\mathrm{KL}}(P_0\Vert P_t)\le\ln(3/2)`$, and optimized two-gate routing $`D_2`$ around $`\ln(3/2)`$.
+
+Sources: [Companion monograph](../randomness-and-circuits/README.md) · [Unified roadmap](../../research/proofs/unified-mcsp-bpp-monograph-and-roadmap.md) · [Seven-suite replay](../../research/replays/randomness-and-circuits/check_randomness_monograph.py)
 
 ## Running the checks
 
-For this edition, all 17 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](parts/12-replay-and-sources.md#verification) · [LRAT instances](../../research/lrat/README.md)
+For this edition, all 20 portable replay groups, all 45 finite programs embedded in the original master, and all ten regenerated LRAT instances passed. Independent native runs rebuilt the eight-data multiplexer cofactor census, checked the endpoint with both solvers, and reproduced all 2,286 field-shift rows. The 76 embedded source files match the supplied master's SHA-256 manifest. [Replay programs](../../research/README.md) · [Historical driver](parts/12-replay-and-sources.md#verification) · [LRAT instances](../../research/lrat/README.md)
 
 ~~~sh
 lake build

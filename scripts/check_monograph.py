@@ -114,6 +114,9 @@ REPLAY_RUNNERS = {
     "single-budget-cubic": "check_single_budget_cubic.py",
     "polynomial-hadamard-frontier": "check_ph_obstructions.py",
     "minimal-circuit-4n": "probe_4n_minimal_cycles.py",
+    "six-input-r0": "check_no_six_r0.py",
+    "anisotropic-cutwidth": "check_cutwidth_bound.py",
+    "randomness-and-circuits": "check_randomness_monograph.py",
 }
 
 

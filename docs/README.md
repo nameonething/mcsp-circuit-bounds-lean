@@ -5,6 +5,7 @@
 | | What it is | Read it when you want… |
 |---|---|---|
 | 📖 | **[Monograph](monograph/README.md)** | the mathematics: the question, the constructions and the proofs |
+| 📘 | **[Randomness & Circuits monograph](randomness-and-circuits/README.md)** | an 18-chapter companion monograph on `P` versus `BPP`, noisy circuits, planar Max-Cut and entropy thresholds |
 | ✅ | **[Verification ledger](monograph/verification.md)** | to know whether a claim is a Lean theorem, a written proof, a computation or open |
 | 🧮 | **[Lean library reference](../McspLean/README.md)** | the exact scope of each formal result and an index of the modules |
 | 🔁 | **[Reports and replays](../research/README.md)** | the supporting studies and the programs that reproduce their checks |
