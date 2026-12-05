@@ -4,17 +4,19 @@
 
 ### How small can a Boolean circuit be — and how hard is it to find out?
 
-Machine-checked circuit lower bounds in Lean 4, and a research monograph on Levin’s question.
+Machine-checked circuit lower bounds in Lean 4, a research monograph on Levin’s question,<br>
+and an 18-chapter companion monograph on `P` versus `BPP`.
 
 [![Lean 4 Build & Axiom Audit](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml/badge.svg)](https://github.com/nameonething/mcsp-circuit-bounds-lean/actions/workflows/ci.yml)
 [![Lean 4](https://img.shields.io/badge/Lean-v4.36.0-blue)](./lean-toolchain)
 [![Dependencies](https://img.shields.io/badge/dependencies-zero%20(no%20Mathlib)-brightgreen)](./lakefile.toml)
 [![License](https://img.shields.io/badge/license-Apache%202.0-lightgrey)](./LICENSE)
 
-**[📖 Read the monograph](docs/monograph/README.md)** &nbsp;·&nbsp;
-**[✅ What Lean verifies](docs/monograph/verification.md)** &nbsp;·&nbsp;
-**[🧮 Lean library](McspLean/README.md)** &nbsp;·&nbsp;
-**[🔁 Reproduce](research/README.md)**
+**[📖 MCSP Monograph](docs/monograph/README.md)** &nbsp;·&nbsp;
+**[📘 `P` vs. `BPP` Monograph](docs/randomness-and-circuits/README.md)** &nbsp;·&nbsp;
+**[✅ Verification Ledger](docs/monograph/verification.md)** &nbsp;·&nbsp;
+**[🧮 Lean Library](McspLean/README.md)** &nbsp;·&nbsp;
+**[🔁 20 Replay Suites](research/README.md)**
 
 | 73 | 1,854 | 456 | 0 |
 |:---:|:---:|:---:|:---:|
@@ -22,113 +24,129 @@ Machine-checked circuit lower bounds in Lean 4, and a research monograph on Levi
 
 </div>
 
-## The problem
+---
 
-The **Minimum Circuit Size Problem (MCSP)** asks: given the complete truth table of a Boolean function and a number `s`, is there a circuit with at most `s` gates that computes it?
+## Overview
 
-A proposed circuit is easy to check, so MCSP is in NP. **Levin’s question** is whether it is NP-complete. It has been open since the 1970s.
+The **Minimum Circuit Size Problem (MCSP)** asks: given the complete truth table of a Boolean function and an integer `s`, is there a Boolean circuit with at most `s` gates that computes it? A candidate circuit is easy to evaluate, so MCSP lies in `NP`. **Levin’s question**—open since the 1970s—asks whether MCSP is `NP`-complete. Alongside it sits **`P` versus `BPP`**: whether every fast bounded-error randomized algorithm admits a fast deterministic simulation.
 
-This project works on that question from two directions:
-
-- **Proofs a computer has checked.** A Lean 4 library, with no Mathlib and no other dependency, that proves lower bounds on circuit size and limits on reductions to MCSP.
-- **A monograph.** A full written treatment of the question: a conditional reduction from SAT to a single MCSP instance, exact results for graph encodings, and a precise account of what is still missing.
+| Pillar | Scope | Entry Point |
+|---|---|---|
+| **1. Zero-Dependency Lean 4 Library** | Kernel-checked unrestricted $`B_2`$ circuit lower bounds (`3.05n`, `3n - 4d + 1`, `2n + t - 2`, `n = 18` inverse trace), Ascon S-box `MC = 5`, rectangle-cover dualities, and reduction barriers—with no Mathlib and no custom axioms. | [`McspLean/`](McspLean/README.md) · [`Monograph/`](Monograph/README.md) |
+| **2. MCSP Research Monograph & Explicit Bounds** | Conditional 1-query SAT-to-MCSP reduction, all-budget and single-budget (`K(N) = N/2 + ⌊√N⌋`) cubic graph cutoff equivalences (`P = NP`), six-input `R_0` exclusion (`n* = 7`), and an explicit `C(f) > 4.6177n` cutwidth bound on Xin Li’s affine extractor. | [`docs/monograph/`](docs/monograph/README.md) · [`research/proofs/`](research/README.md#written-proofs) |
+| **3. Companion Monograph (*How Much Does Randomness Buy?*)** | Eighteen-chapter course and research monograph mapping sharp deterministic-vs.-`PromiseBPP` / `#P` / `#W[1]` thresholds across algebraic slice rank, Horn marginals, planar Max-Cut Pfaffians, shared weak gates, gate activity, and routing entropy. | [`docs/randomness-and-circuits/`](docs/randomness-and-circuits/README.md) |
 
 > [!IMPORTANT]
-> **Levin’s question remains open, and nothing here claims to settle it.** Every result is labeled as a Lean theorem, a written proof, a finite computation, or an open problem.
+> **Both Levin’s question and `P` versus `BPP` remain open, and nothing here claims to settle either.** Every claim is explicitly labeled **Lean** (checked by the Lean kernel), **written** (proved on paper; complexity classes and polynomial time are not formalized in Lean), **computed** (reproducible finite replay), or **open**.
 
-## What we formalized and proved
+---
 
-Each result is labeled **Lean** (checked by the Lean kernel), **written** (proved on paper only), **computed** (a finite check you can [re-run](research/README.md#reproduction)) or **open**. The library has no formal notion of polynomial time, so anything about P, NP or polynomial-time reductions is written, even where Lean checks its lemmas.
+## Headline Contributions
 
-Circuits are unrestricted: all sixteen two-input gates (the full binary basis $`B_2`$), free negations and unbounded fan-out. `C(f)` is the least number of gates computing `f`.
+Circuits are unrestricted unless noted otherwise: all sixteen two-input operations (the full binary basis $`B_2`$), free negations, and unbounded fan-out. `C(f)` denotes the minimum gate count of `f`.
 
-### The three main contributions
+### 1. Machine-checked `3.05n` quadratic-disperser lower bound · `Lean`
+If `f` on `n` inputs is non-constant on every common zero set of at most `K` quadratic polynomials (`ab + c = 0` with affine `a, b, c` suffices) containing at least `s` points, with `102n + 50 ≤ 50K`, `s ≥ 1`, and `4s ≤ 2^t`, then **`C(f) ≥ 3.05n - 5.1t`**. Lean also proves existence by counting for `K(n² + n + 1) + 1 < s ≤ 2^n`, allowing `t = O(log n)` (non-explicit). Formalizes Golovnev–Kulikov weighted gate elimination from first principles.  
+→ [Scope](McspLean/README.md#quadratic-dispersers) · [Lean module](McspLean/WeightedQuadElim.lean) · [Context](docs/monograph/parts/00-introduction.md#model-difficulty)
 
-The first formalizes a known method. The other two are results of the monograph.
+### 2. Explicit `C(f) > 4.6177n` bound via anisotropic cutwidth & the `4n` local-elimination barrier · `Written, computed`
+Replacing top-down local gate elimination (which provably saturates at coefficient `4` on product-masked and `r = n/4` self-masked spines without global minimality) with McGuire–Schlesinger–Williams cubic-kernel cutwidth and anisotropic universal-cover tree weights `(41/59, 30/41)` certifies $`1 + 1/M \in [4.617790, 4.617814]`$ via `16,384` outward-rounded rational subintervals—proving **`C(f) > 4.6177n`** eventually for Xin Li’s polynomial-time sumset affine extractor.  
+→ [Anisotropic cutwidth proof](research/proofs/anisotropic-cutwidth-46177.md) · [Rational replay](research/replays/anisotropic-cutwidth/check_cutwidth_bound.py) · [`4n` pincer & spine barrier](research/proofs/minimal-circuit-4n-analysis.md) · [Ledger](docs/monograph/verification.md#anisotropic-cutwidth)
 
-**1. A machine-checked `3.05n` circuit lower bound** (Lean)
+### 3. Exact tagged-graph costs and single-budget cubic cutoff `⟺ P = NP` · `Lean + Written + Computed`
+On any triangle-free graph `G` with `m` edges and minimum vertex cover `τ(G)`, Lean proves the tagged incidence table `T_G` has exact rectangle partition cost **`m + τ(G)`**—whereas on a 32-edge matching, exact rectangle cost is `64` and exact circuit size is `11` gates. On paper (with Lean-checked interval-pruning and cubic-cell lemmas), a polynomial-time rule outputting a cutoff `s` with `τ(G) ≤ k ⟺ C(T_G) ≤ s` exists **if and only if `P = NP`**, even on connected simple cubic graphs and even at the **single** square-root-shifted budget `K(N) = N/2 + ⌊√N⌋` via cross-wire parity transposition `e_0 ↔ f_0`. *(Applies to this fixed writer, not unconditional NP-hardness of MCSP.)*  
+→ [Single-budget cubic proof](research/proofs/single-budget-cubic-cutoff.md) · [Connected cubic proof](research/replays/connected-edge-grids/connected-cubic.md) · [General proof](research/replays/hard-restrictions/edge-numbered-writer.md) · [Lean](McspLean/TaggedRectangles.lean) · [Ledger](docs/monograph/verification.md#all-budgets-cutoff)
 
-Let `f` on `n` inputs be a *quadratic disperser*: non-constant on every common zero set of at most `K` quadratic polynomials that has at least `s` points. If `102n + 50 ≤ 50K`, `s ≥ 1` and `4s ≤ 2^t`, then `C(f) ≥ 3.05n - 5.1t`. Equations `ab + c = 0` with affine `a`, `b`, `c` suffice. Lean also proves by counting that such functions exist for `K(n² + n + 1) + 1 < s ≤ 2^n`, which allows `t = O(log n)`. No explicit family is constructed.
+### 4. Conditional SAT-to-MCSP gap reduction · `Written`
+Under four explicit hardness and proof-system assumptions (locally accessible hard key, independent hitting word, nondeterministically secure one-bit-stretch generator, and compact NIWI proof), a deterministic polynomial-time reduction maps each SAT formula to a single explicit truth table `T` and cutoff `s` separating `C(T) ≤ s` from `C(T) > hs` for any fixed `h ≥ 1`.  
+→ [Part 2 of the monograph](docs/monograph/parts/02-conditional-reduction/page-1.md#records-conditional-reduction) · [Unified roadmap](research/proofs/unified-mcsp-bpp-monograph-and-roadmap.md)
 
-The method is Golovnev and Kulikov’s weighted gate elimination. The contribution is a complete formal proof of a bound of the strongest known kind, linear in `n`. Larger constants are published for explicit functions and are not formalized here. [Scope](McspLean/README.md#quadratic-dispersers) · [Lean](McspLean/WeightedQuadElim.lean) · [Context](docs/monograph/parts/00-introduction.md#model-difficulty)
+---
 
-**2. A graph encoding with exact costs, and a cutoff theorem equivalent to P = NP** (Lean for the costs, written for the theorem)
+## Circuit Lower Bounds, Exact Synthesis & Barrier Results
 
-A fixed construction writes a graph `G` as a truth table `T_G`. Its *rectangle cost* is the least number of all-ones blocks, each a set of rows times a set of columns, that cover its ones. Lean proves that on a triangle-free graph with `m` edges and minimum vertex cover `τ` this cost is exactly `m + τ`. Gates count differently: a 32-edge matching needs exactly 64 rectangles and exactly 11 gates.
+| Result | Key Statement | Status |
+|---|---|---|
+| **Demenkov–Kulikov affine pair test `R_t`** | `C(f) ≥ 2n + t - 2` whenever `t + 2 ≤ n` and `f` passes `R_t` on codimension-`≤ t` flats. [Scope](McspLean/README.md#affine-pair-test) | `Lean` |
+| **Six-input `R_0` exclusion & `3n - 9` ceiling** | Every `f : F_2^6 → F_2` fails `R_0` on parity squares alone (`3,011` orbits, `4,590,592` lifts), fixing exact onset `n* = 7` and `t + 7 ≤ n` (`2n + t - 2 ≤ 3n - 9`) via `seven_remaining_of_no_six`. [Proof](research/proofs/six-input-r0-impossibility.md) · [Ledger](docs/monograph/verification.md#six-input-r0) | `Written, computed` *(Lean bridge)* |
+| **Affine & period-free dispersers** | `C(f) ≥ 3n - 4d + 1` for dimension-`d` affine dispersers (existence by counting in Lean). [Scope](McspLean/README.md#affine-dispersers) | `Lean` |
+| **Finite-field inverse trace `Tr(1/x)`** | Unconditional `C(f) ≥ 38` at `n = 18`; conditional `2n + ⌊n/2⌋ - 7` for `n ≥ 10` under Kloosterman bound. [Scope](McspLean/README.md#inverse-trace-family) | `Lean` *(general case conditional)* |
+| **NIST SP 800-232 Ascon 5-bit S-box** | Multiplicative complexity (`AND` count with free `XOR`/`NOT`) is **exact: `5`**. [Scope](McspLean/README.md#ascon) | `Lean` |
+| **32-vertex Möbius ladder** | Vertex cover `17`, rectangle cost `65`, ordinary circuit size `13 ≤ C(T_G) ≤ 52`. [Ledger](docs/monograph/verification.md#mobius-ladder) | `Lean, computed` |
+| **Eight-data De Morgan multiplexer** | Exact size **`21` gates** over `AND`/`OR` with free negations (`19` with one fixed datum), plus exact minima across all `3^8 = 6,561` restrictions. [Ledger](docs/monograph/verification.md#eight-data-multiplexer) | `Written, computed` |
+| **Polynomial–Hadamard frontier laws** | Band-2 linear closure, `0.75×` entropy deficit, `N = 2^k` Lucas invariant, `N = 16, 24` `c = 1` collision exclusion, and `s*(H)` drift barrier. [Proof](research/proofs/polynomial-hadamard-obstructions-and-frontier.md) | `Written, computed` |
+| **MCSP decider, Shannon & local barriers** | Kernel-verified exact MCSP decider, Shannon counting bound, and structural limits on local / low-degree / uniform 3-SAT reductions. [Scope](McspLean/README.md#mcsp-barriers) | `Lean` |
 
-The written theorem considers a polynomial-time rule giving, for every triangle-free graph of maximum degree three and every budget `k`, a cutoff `s` with `τ(G) ≤ k` exactly when `C(T_G) ≤ s`. Such a rule exists if and only if P = NP, even restricted to connected cubic graphs—and even restricted to the single square-root-shifted budget `K(N) = N/2 + ⌊√N⌋` via a cross-wire parity swap `e_0 ↔ f_0` and zero-excess cubic padding. Lean checks only that proof’s arithmetic and gadget lemmas. The table is easy to write, so the difficulty lies in the cutoff. This is about one construction, not NP-hardness of MCSP. [Ledger](docs/monograph/verification.md#all-budgets-cutoff) · [General proof](research/replays/hard-restrictions/edge-numbered-writer.md) · [Connected cubic proof](research/replays/connected-edge-grids/connected-cubic.md) · [Single-budget cubic proof](research/proofs/single-budget-cubic-cutoff.md) · [Lean](McspLean/TaggedRectangles.lean)
+Full claim-by-claim breakdown: [Verification ledger](docs/monograph/verification.md#status-at-a-glance) · [`McspLean` scope notes](McspLean/README.md#scope-of-each-result)
 
-**3. A conditional reduction from SAT to one MCSP instance** (written)
+---
 
-Under four unproved assumptions, a deterministic polynomial-time algorithm maps each formula to one fully written table `T` and one cutoff `s`, with `C(T) ≤ s` if the formula is satisfiable and `C(T) > hs` if not, for any fixed `h ≥ 1`. The assumptions are a locally accessible hard key, an independent hard hitting word, a one-bit-stretch generator exponentially secure against nondeterministic tests, and a compact non-interactive witness-indistinguishable proof. Part 2 states each one precisely. This is the output format Levin’s question asks for. [Part 2](docs/monograph/parts/02-conditional-reduction/page-1.md#records-conditional-reduction)
+## Companion Monograph: *How Much Does Randomness Buy?* (`P` vs. `BPP`)
 
-### Further results
+The [18-chapter companion monograph](docs/randomness-and-circuits/README.md) ([7-suite replay](research/replays/randomness-and-circuits/check_randomness_monograph.py)) maps exact algorithmic-to-hardness boundaries across randomized circuit models:
 
-| Result | Label |
-|---|---|
-| `C(f) ≥ 2n + t - 2` when `t + 2 ≤ n` and `f` passes the affine pair test `R_t`, a condition on all affine subspaces of codimension up to `t`. Formalizes Demenkov–Kulikov gate elimination. [Scope](McspLean/README.md#affine-pair-test) | Lean |
-| No six-input function passes `R_0` (every `f : F_2^6 -> F_2` misses at least one direction pair on parity squares alone), fixing the exact onset of `R_0` to `n* = 7` and sharpening `t + 7 ≤ n` (`2n + t - 2 ≤ 3n - 9`) via Lean's `seven_remaining_of_no_six`. [Proof](research/proofs/six-input-r0-impossibility.md) · [Ledger](docs/monograph/verification.md#six-input-r0) | Written, computed (Lean bridge) |
-| `C(f) ≥ 3n - 4d + 1` for *affine dispersers*, non-constant on every `d`-dimensional affine subspace. For small `d`, existence is by counting only. [Scope](McspLean/README.md#affine-dispersers) | Lean |
-| `C(f) > 4.6177n` (`4.6178n - O(log^C n)`) for Xin Li’s polynomial-time sumset affine extractor, via anisotropic `(41/59, 30/41)` tree weights in McGuire–Schlesinger–Williams cubic-kernel cutwidth and an outward-rounded rational certificate. [Proof](research/proofs/anisotropic-cutwidth-46177.md) · [Ledger](docs/monograph/verification.md#anisotropic-cutwidth) | Written, computed |
-| Inverse trace, the field trace of `1/x`: at least `2n + ⌊n/2⌋ - 7` gates for `n ≥ 10` under an assumed Kloosterman-sum bound, and at least 38 gates at `n = 18` unconditionally. [Scope](McspLean/README.md#inverse-trace-family) | Lean (first conditional) |
-| Ascon S-box: *multiplicative complexity*, the least number of non-linear gates with XOR free, is exactly 5. [Scope](McspLean/README.md#ascon) | Lean |
-| Limits on exact 3-SAT reductions of restricted shape: local, low degree or rank, uniform parameters. No running time is modelled, and the local limit assumes a size bound on one unsatisfiable image. [Scope](McspLean/README.md#mcsp-barriers) | Lean |
-| An exact MCSP decider for explicit tables, and Shannon’s counting lower bound. [Modules](McspLean/README.md#module-reference-27-module-milestone) | Lean |
-| Möbius ladder on 32 vertices: vertex cover 17, rectangle cost 65, between 13 and 52 gates. [Ledger](docs/monograph/verification.md#mobius-ladder) | Lean, computed |
-| Eight-data multiplexer over AND, OR and free negations: exactly 21 gates, with exact sizes of all 6,561 restrictions. [Ledger](docs/monograph/verification.md#eight-data-multiplexer) | Written, computed |
-| Eighteen-chapter companion monograph on `P` vs. `BPP`, quotient-rank Gauss sums, Horn and witness-gate thresholds, planar Max-Cut Pfaffians, weak-gate activity cutoff `3/2`, and routing entropy `D_2` around `ln(3/2)`. [Monograph](docs/randomness-and-circuits/README.md) · [Ledger](docs/monograph/verification.md#randomness-and-circuits) | Written, computed |
+| Chapters | Model & Parameter | Deterministic `P` Regime | Matching Hardness / Information Barrier |
+|---|---|---|---|
+| **[Ch. 1–6](docs/randomness-and-circuits/02-descriptions-and-quadratic-slices.md)** | Grammar words, quotient rank `K`, SoS & gate-error filters | Exact count in `2^K poly` (`K = rank[A B] - rank A`); density-`1/2` filter keeps bias `2^{1-g}μ` | Cycle words invert grammar cutoffs; 4-vertex path encodes cubics; SoS admits `[0,1]` for `6(d+1)Δ < hN` |
+| **[Ch. 7–11](docs/randomness-and-circuits/03-horn-marginals-and-gate-strength.md)** | Horn degree `Δ`, witness strength `k`, weak bias `H = ∑ t_v²` | `Δ ≤ 6` FPTAS; `k = 2` (`u = 4`) gap in `P`; bounded `H ≤ B` spin truncation in `P` | `Δ = 7` tree bistability & `Δ ≤ 672` `PromiseBPP`-hard; `k = 1` exact count `#P`-hard; `t ≤ G^{-1/2+ε}` `PromiseBPP`-hard |
+| **[Ch. 12](docs/randomness-and-circuits/04-planar-counting-and-shared-wires.md#planar-counting)** | Planar + 1-reference subcubic Max-Cut (`f` faces) | Single Walsh coeff in `P`; `f`-face conditioning in `2^{O(f)} poly` | `8k+1`-gate pair agrees through degree `2k`; sharp common-filter density `3/(2·64^k)` & `≥ (64/13)^k / (3(8k+1))` queries |
+| **[Ch. 13–14](docs/randomness-and-circuits/04-planar-counting-and-shared-wires.md#formula-ancestry)** | Weak-gate formulas vs. shared wires & input exploration | `E[K] ≤ 1 + 3q + 50H` primary bits (`O(q + H + log(1/η) + log log m)` seed) | 1-`NAND` formula error `Θ(N^{log_2(1-t)})`; **one** `H = k - 1` prob or `H = 0` Walsh coeff is `#W[1]`-hard (`k`-matchings) |
+| **[Ch. 15–18](docs/randomness-and-circuits/05-activity-entropy-and-priorities.md)** | Private activity `V = ∑ t_v² I_v` & two-gate routing `D_2` | Rate `a ≥ 1/2` (`P`), fixed `E_0[e^{V/4}] ≤ M < 3/2` (`P`), and `D_2 ≤ ln(3/2) + 2^{-CN}` (`P`) | `PromiseBPP`-hard **at `E_0[e^{V/4}] ≤ 3/2`**, at `0 < D_2 - ln(3/2) ≤ 2^{-N^η}` (`∀ η < 1`), and `2^{-κ√N}` under `P_0` |
 
-Every other result, with its label: [verification ledger](docs/monograph/verification.md#status-at-a-glance) · [circuit-library scope notes](McspLean/README.md#scope-of-each-result)
+---
 
-### Still open
+## Still Open
 
-- **Levin’s question:** unconditional NP-hardness of MCSP under deterministic many-one reductions.
-- An explicit family of quadratic dispersers at the parameters the `3.05n` bound needs.
-- The cutoff question at one square-root budget, for a different graph encoding. [Ledger](docs/monograph/verification.md#polynomial-hadamard)
+- **Levin’s question:** Unconditional `NP`-hardness of MCSP under deterministic many-one reductions.
+- **`P` versus `BPP` & intermediate weak-gate regimes:** Closing weak-gate `n`-bit parity (`Ω(n log n)` vs. `O(n log² n)` at `t = 1/⌈√(log_2 n)⌉`) and shared-wire gap decision at `t ≤ (log_2 G)/√G` (which would imply a `2^{O(√(S log S))}` deterministic simulation for size-`S` `BPP` circuits).
+- **Explicit `3.05n` quadratic dispersers** at the full rank-two equation budget `K ≈ 2.04n`.
+- **Single-budget Polynomial–Hadamard cutoff** at `K(N) = N/2 + ⌊√N⌋` for unrestricted label-dependent rules. [Ledger](docs/monograph/verification.md#polynomial-hadamard)
 
-[All open proof obligations](docs/monograph/parts/11-open-problems.md)
+Full list of open obligations: [MCSP open problems](docs/monograph/parts/11-open-problems.md) · [Randomness & Circuits priorities](docs/randomness-and-circuits/05-activity-entropy-and-priorities.md#research-directions)
 
-## Where to go
+---
 
-| If you want to… | Start here |
-|---|---|
-| Understand the question | [The question and the circuit model](docs/monograph/parts/00-introduction.md) |
-| Read the monograph | [Contents](docs/monograph/README.md) |
-| Read the companion monograph on `P` vs. `BPP` | [How Much Does Randomness Buy?](docs/randomness-and-circuits/README.md) |
-| See the newest results | [Part 9 of the monograph](docs/monograph/parts/09-current-results.md) |
-| Check a claim against Lean | [Verification ledger](docs/monograph/verification.md) |
-| Browse the Lean modules | [`McspLean` reference](McspLean/README.md) · [`Monograph` proofs](Monograph/README.md) |
-| Re-run the computations | [Reports and replays](research/README.md) |
+## Build and Verify
 
-## Build and verify
-
-You need [elan](https://github.com/leanprover/elan), which installs the pinned Lean 4.36.0 toolchain, and Python 3.10 or later. The full replay run also needs NumPy (`pip install -r requirements.txt`). Where the interpreter is named `python`, as on Windows, use that in place of `python3`.
+Requires [elan](https://github.com/leanprover/elan) (installs pinned Lean `4.36.0`) and Python `3.10+` (`pip install -r requirements.txt` adds NumPy for the multiplexer three-gate census; use `python` on Windows).
 
 ```bash
-lake build                                          # both Lean libraries
-python3 scripts/check_trust_base.py --check-axioms  # proof-escape scan and axiom audit
-python3 scripts/check_monograph.py                  # monograph pages, links, equations, manifests
-python3 -B research/lrat/replay.py                  # ten LRAT certificates
+lake build                                            # compile both zero-dependency Lean libraries
+python3 scripts/check_trust_base.py --check-axioms    # static token scan + kernel axiom audit
+python3 scripts/check_monograph.py                    # links, formulas, navigation & SHA-256 manifests
+python3 scripts/check_monograph.py --run-replays      # run all 20 portable research replay suites
+python3 -B research/lrat/replay.py                    # verify all 10 LRAT certificates
 ```
 
-The audit confirms that the proofs use no `sorry`, no custom axioms and no `native_decide`, and that every audited declaration depends only on Lean’s three standard axioms. Add `--run-replays` to the monograph check to run the twenty replay suites. [What each script checks](scripts/README.md)
+The trust audit confirms zero `sorry`, zero custom axioms, and zero `native_decide`: every audited declaration depends only on Lean’s standard axioms (`propext`, `Classical.choice`, `Quot.sound`). See [scripts/README.md](scripts/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Contributing and citing
+---
 
-[CONTRIBUTING.md](CONTRIBUTING.md) lists the rules the checks enforce. To cite the project, use GitHub’s **Cite this repository** button, which reads [CITATION.cff](CITATION.cff).
+## Where to Go & Repository Layout
 
-## Repository layout
+| Goal | Start Here |
+|---|---|
+| Gentle introduction to MCSP & circuit models | [Part 0: The question and the circuit model](docs/monograph/parts/00-introduction.md) |
+| First-principles course & 18-chapter `P` vs. `BPP` monograph | [How Much Does Randomness Buy?](docs/randomness-and-circuits/README.md) |
+| Latest graph-cutoff, `R_0`, and cutwidth results | [Part 9: Current results](docs/monograph/parts/09-current-results.md) · [Unified roadmap](research/proofs/unified-mcsp-bpp-monograph-and-roadmap.md) |
+| Claim-by-claim verification status | [Verification ledger](docs/monograph/verification.md) |
+| Browse Lean modules & theorem inventories | [`McspLean` reference](McspLean/README.md) · [`Monograph` proofs](Monograph/README.md) |
+| Run standalone reports & finite replays | [Research reports and 20 replay suites](research/README.md) |
 
 ```text
-McspLean/        Circuit library, with its reference in McspLean/README.md
-Monograph/       Lean proofs that support the monograph
+McspLean/                       Core Boolean circuit lower-bound & MCSP library (Lean 4)
+Monograph/                      Lean 4 modules formalizing monograph gadgets and lemmas
 docs/
-  monograph/     The monograph, its verification ledger and its sources
-  randomness-and-circuits/  Companion 18-chapter monograph on P vs. BPP and noisy circuits
-research/        Reports, replay programs and LRAT certificates
-scripts/         Audits and documentation checks
+  monograph/                    13-part MCSP monograph, verification ledger & embedded sources
+  randomness-and-circuits/      18-chapter companion monograph on P vs. BPP and noisy circuits
+research/
+  proofs/                       Standalone written proofs (>4.6177n cutwidth, n=6 R_0, cubic K(N), 4n)
+  replays/                      20 SHA-256-pinned portable verification suites
+  reports/                      16 research reports (Part 10 of the MCSP monograph)
+  lrat/                         10 DIMACS generators and Lean-verified LRAT refutations
+scripts/                        Trust-base, axiom, Markdown/LaTeX, and monograph auditors
 ```
 
-## License
+## Citing & License
 
-[Apache License 2.0](./LICENSE)
+Use GitHub’s **Cite this repository** button ([CITATION.cff](CITATION.cff)) · Licensed under [Apache License 2.0](./LICENSE).
